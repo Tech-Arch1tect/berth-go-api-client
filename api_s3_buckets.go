@@ -149,7 +149,7 @@ type ApiApiV1AdminS3BucketsIdDeleteRequest struct {
 	id int32
 }
 
-func (r ApiApiV1AdminS3BucketsIdDeleteRequest) Execute() (*ResponseEmpty, *http.Response, error) {
+func (r ApiApiV1AdminS3BucketsIdDeleteRequest) Execute() (*ResponseDeleteResponse, *http.Response, error) {
 	return r.ApiService.ApiV1AdminS3BucketsIdDeleteExecute(r)
 }
 
@@ -171,13 +171,13 @@ func (a *S3BucketsAPIService) ApiV1AdminS3BucketsIdDelete(ctx context.Context, i
 }
 
 // Execute executes the request
-//  @return ResponseEmpty
-func (a *S3BucketsAPIService) ApiV1AdminS3BucketsIdDeleteExecute(r ApiApiV1AdminS3BucketsIdDeleteRequest) (*ResponseEmpty, *http.Response, error) {
+//  @return ResponseDeleteResponse
+func (a *S3BucketsAPIService) ApiV1AdminS3BucketsIdDeleteExecute(r ApiApiV1AdminS3BucketsIdDeleteRequest) (*ResponseDeleteResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseEmpty
+		localVarReturnValue  *ResponseDeleteResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "S3BucketsAPIService.ApiV1AdminS3BucketsIdDelete")

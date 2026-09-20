@@ -75,7 +75,7 @@ Other parameters are passed through a pointer to a apiApiV1AdminS3BucketsGetRequ
 
 ## ApiV1AdminS3BucketsIdDelete
 
-> ResponseEmpty ApiV1AdminS3BucketsIdDelete(ctx, id).Execute()
+> ResponseDeleteResponse ApiV1AdminS3BucketsIdDelete(ctx, id).Execute()
 
 Delete an S3 bucket configuration
 
@@ -103,7 +103,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `S3BucketsAPI.ApiV1AdminS3BucketsIdDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ApiV1AdminS3BucketsIdDelete`: ResponseEmpty
+	// response from `ApiV1AdminS3BucketsIdDelete`: ResponseDeleteResponse
 	fmt.Fprintf(os.Stdout, "Response from `S3BucketsAPI.ApiV1AdminS3BucketsIdDelete`: %v\n", resp)
 }
 ```
@@ -127,7 +127,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseEmpty**](ResponseEmpty.md)
+[**ResponseDeleteResponse**](ResponseDeleteResponse.md)
 
 ### Authorization
 
@@ -233,7 +233,7 @@ import (
 
 func main() {
 	id := int32(56) // int32 | Bucket configuration ID
-	updateRequest := *openapiclient.NewUpdateRequest("AccessKeyId_example", "BucketName_example", "Endpoint_example", "Label_example", "Region_example", "SecretAccessKey_example") // UpdateRequest | Bucket configuration; empty secret access key keeps the stored secret
+	updateRequest := *openapiclient.NewUpdateRequest("AccessKeyId_example", "BucketName_example", "Endpoint_example", "Label_example", "Region_example") // UpdateRequest | Bucket configuration; empty secret access key keeps the stored secret
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

@@ -554,6 +554,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Admin access required
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: A role with this name already exists
         "500":
           content:
             application/json:
@@ -935,7 +941,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Response_Empty"
+                $ref: "#/components/schemas/Response_DeleteResponse"
           description: Bucket configuration deleted
         "401":
           content:
@@ -1369,6 +1375,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Admin access required
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: A server with this name already exists
         "500":
           content:
             application/json:
@@ -1396,6 +1408,17 @@ paths:
         schema:
           type: integer
         style: simple
+      - description: Set to true to delete even when backup storage status cannot
+          be verified. A known remaining backup history or a running backup that the
+          agent reports still blocks the delete. The backup repository data is left
+          in place and the encryption password stored with the server row is lost.
+        explode: true
+        in: query
+        name: force
+        required: false
+        schema:
+          type: boolean
+        style: form
       responses:
         "200":
           content:
@@ -1538,6 +1561,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Server not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: A server with this name already exists
         "500":
           content:
             application/json:
@@ -4157,7 +4186,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Response_DeleteResponse"
+                $ref: "#/components/schemas/Response_DeleteResponse2"
           description: Backup deleted
         "400":
           content:
@@ -8933,6 +8962,15 @@ components:
       required:
       - message
       type: object
+    DeleteResponse2:
+      example:
+        message: message
+      properties:
+        message:
+          type: string
+      required:
+      - message
+      type: object
     DeleteResult:
       example:
         error: error
@@ -13403,6 +13441,30 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/DeleteResponse"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_DeleteResponse2:
+      example:
+        data:
+          message: message
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/DeleteResponse2"
         error:
           allOf:
           - $ref: "#/components/schemas/Error"
@@ -20241,7 +20303,6 @@ components:
       - endpoint
       - label
       - region
-      - secret_access_key
       type: object
     UpdateRoleRequest:
       example:

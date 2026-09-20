@@ -1959,6 +1959,17 @@ func (a *AdminAPIService) ApiV1AdminRolesPostExecute(r ApiApiV1AdminRolesPostReq
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ResponseEmpty
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v ResponseEmpty
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -3268,6 +3279,13 @@ type ApiApiV1AdminServersIdDeleteRequest struct {
 	ctx context.Context
 	ApiService *AdminAPIService
 	id int32
+	force *bool
+}
+
+// Set to true to delete even when backup storage status cannot be verified. A known remaining backup history or a running backup that the agent reports still blocks the delete. The backup repository data is left in place and the encryption password stored with the server row is lost.
+func (r ApiApiV1AdminServersIdDeleteRequest) Force(force bool) ApiApiV1AdminServersIdDeleteRequest {
+	r.force = &force
+	return r
 }
 
 func (r ApiApiV1AdminServersIdDeleteRequest) Execute() (*ResponseMessageData2, *http.Response, error) {
@@ -3313,6 +3331,9 @@ func (a *AdminAPIService) ApiV1AdminServersIdDeleteExecute(r ApiApiV1AdminServer
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.force != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "force", r.force, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3711,6 +3732,17 @@ func (a *AdminAPIService) ApiV1AdminServersIdPutExecute(r ApiApiV1AdminServersId
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ResponseEmpty
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v ResponseEmpty
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -4001,6 +4033,17 @@ func (a *AdminAPIService) ApiV1AdminServersPostExecute(r ApiApiV1AdminServersPos
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ResponseEmpty
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
 			var v ResponseEmpty
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

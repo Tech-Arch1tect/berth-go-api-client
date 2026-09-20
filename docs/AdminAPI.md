@@ -1465,7 +1465,7 @@ Name | Type | Description  | Notes
 
 ## ApiV1AdminServersIdDelete
 
-> ResponseMessageData2 ApiV1AdminServersIdDelete(ctx, id).Execute()
+> ResponseMessageData2 ApiV1AdminServersIdDelete(ctx, id).Force(force).Execute()
 
 Delete a server
 
@@ -1485,10 +1485,11 @@ import (
 
 func main() {
 	id := int32(56) // int32 | Server ID
+	force := true // bool | Set to true to delete even when backup storage status cannot be verified. A known remaining backup history or a running backup that the agent reports still blocks the delete. The backup repository data is left in place and the encryption password stored with the server row is lost. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminAPI.ApiV1AdminServersIdDelete(context.Background(), id).Execute()
+	resp, r, err := apiClient.AdminAPI.ApiV1AdminServersIdDelete(context.Background(), id).Force(force).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminAPI.ApiV1AdminServersIdDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1514,6 +1515,7 @@ Other parameters are passed through a pointer to a apiApiV1AdminServersIdDeleteR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **force** | **bool** | Set to true to delete even when backup storage status cannot be verified. A known remaining backup history or a running backup that the agent reports still blocks the delete. The backup repository data is left in place and the encryption password stored with the server row is lost. | 
 
 ### Return type
 

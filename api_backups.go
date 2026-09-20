@@ -689,7 +689,7 @@ type ApiApiV1ServersServeridStacksStacknameBackupsBackupidDeleteRequest struct {
 	backupid string
 }
 
-func (r ApiApiV1ServersServeridStacksStacknameBackupsBackupidDeleteRequest) Execute() (*ResponseDeleteResponse, *http.Response, error) {
+func (r ApiApiV1ServersServeridStacksStacknameBackupsBackupidDeleteRequest) Execute() (*ResponseDeleteResponse2, *http.Response, error) {
 	return r.ApiService.ApiV1ServersServeridStacksStacknameBackupsBackupidDeleteExecute(r)
 }
 
@@ -715,13 +715,13 @@ func (a *BackupsAPIService) ApiV1ServersServeridStacksStacknameBackupsBackupidDe
 }
 
 // Execute executes the request
-//  @return ResponseDeleteResponse
-func (a *BackupsAPIService) ApiV1ServersServeridStacksStacknameBackupsBackupidDeleteExecute(r ApiApiV1ServersServeridStacksStacknameBackupsBackupidDeleteRequest) (*ResponseDeleteResponse, *http.Response, error) {
+//  @return ResponseDeleteResponse2
+func (a *BackupsAPIService) ApiV1ServersServeridStacksStacknameBackupsBackupidDeleteExecute(r ApiApiV1ServersServeridStacksStacknameBackupsBackupidDeleteRequest) (*ResponseDeleteResponse2, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseDeleteResponse
+		localVarReturnValue  *ResponseDeleteResponse2
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupsAPIService.ApiV1ServersServeridStacksStacknameBackupsBackupidDelete")

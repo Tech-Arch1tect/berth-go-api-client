@@ -9,13 +9,13 @@ Name | Type | Description | Notes
 **Endpoint** | **string** |  | 
 **Label** | **string** |  | 
 **Region** | **string** |  | 
-**SecretAccessKey** | **string** |  | 
+**SecretAccessKey** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
 ### NewUpdateRequest
 
-`func NewUpdateRequest(accessKeyId string, bucketName string, endpoint string, label string, region string, secretAccessKey string, ) *UpdateRequest`
+`func NewUpdateRequest(accessKeyId string, bucketName string, endpoint string, label string, region string, ) *UpdateRequest`
 
 NewUpdateRequest instantiates a new UpdateRequest object
 This constructor will assign default values to properties that have it defined,
@@ -149,6 +149,11 @@ and a boolean to check if the value has been set.
 
 SetSecretAccessKey sets SecretAccessKey field to given value.
 
+### HasSecretAccessKey
+
+`func (o *UpdateRequest) HasSecretAccessKey() bool`
+
+HasSecretAccessKey returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

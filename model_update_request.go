@@ -26,7 +26,7 @@ type UpdateRequest struct {
 	Endpoint string `json:"endpoint"`
 	Label string `json:"label"`
 	Region string `json:"region"`
-	SecretAccessKey string `json:"secret_access_key"`
+	SecretAccessKey *string `json:"secret_access_key,omitempty"`
 }
 
 type _UpdateRequest UpdateRequest
@@ -35,14 +35,13 @@ type _UpdateRequest UpdateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateRequest(accessKeyId string, bucketName string, endpoint string, label string, region string, secretAccessKey string) *UpdateRequest {
+func NewUpdateRequest(accessKeyId string, bucketName string, endpoint string, label string, region string) *UpdateRequest {
 	this := UpdateRequest{}
 	this.AccessKeyId = accessKeyId
 	this.BucketName = bucketName
 	this.Endpoint = endpoint
 	this.Label = label
 	this.Region = region
-	this.SecretAccessKey = secretAccessKey
 	return &this
 }
 
@@ -174,28 +173,36 @@ func (o *UpdateRequest) SetRegion(v string) {
 	o.Region = v
 }
 
-// GetSecretAccessKey returns the SecretAccessKey field value
+// GetSecretAccessKey returns the SecretAccessKey field value if set, zero value otherwise.
 func (o *UpdateRequest) GetSecretAccessKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.SecretAccessKey) {
 		var ret string
 		return ret
 	}
-
-	return o.SecretAccessKey
+	return *o.SecretAccessKey
 }
 
-// GetSecretAccessKeyOk returns a tuple with the SecretAccessKey field value
+// GetSecretAccessKeyOk returns a tuple with the SecretAccessKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UpdateRequest) GetSecretAccessKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SecretAccessKey) {
 		return nil, false
 	}
-	return &o.SecretAccessKey, true
+	return o.SecretAccessKey, true
 }
 
-// SetSecretAccessKey sets field value
+// HasSecretAccessKey returns a boolean if a field has been set.
+func (o *UpdateRequest) HasSecretAccessKey() bool {
+	if o != nil && !IsNil(o.SecretAccessKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretAccessKey gets a reference to the given string and assigns it to the SecretAccessKey field.
 func (o *UpdateRequest) SetSecretAccessKey(v string) {
-	o.SecretAccessKey = v
+	o.SecretAccessKey = &v
 }
 
 func (o UpdateRequest) MarshalJSON() ([]byte, error) {
@@ -213,7 +220,9 @@ func (o UpdateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["endpoint"] = o.Endpoint
 	toSerialize["label"] = o.Label
 	toSerialize["region"] = o.Region
-	toSerialize["secret_access_key"] = o.SecretAccessKey
+	if !IsNil(o.SecretAccessKey) {
+		toSerialize["secret_access_key"] = o.SecretAccessKey
+	}
 	return toSerialize, nil
 }
 
@@ -227,7 +236,6 @@ func (o *UpdateRequest) UnmarshalJSON(data []byte) (err error) {
 		"endpoint",
 		"label",
 		"region",
-		"secret_access_key",
 	}
 
 	allProperties := make(map[string]interface{})

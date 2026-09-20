@@ -290,7 +290,7 @@ No authorization required
 
 ## ApiV1ServersServeridStacksStacknameBackupsBackupidDelete
 
-> ResponseDeleteResponse ApiV1ServersServeridStacksStacknameBackupsBackupidDelete(ctx, serverid, stackname, backupid).Execute()
+> ResponseDeleteResponse2 ApiV1ServersServeridStacksStacknameBackupsBackupidDelete(ctx, serverid, stackname, backupid).Execute()
 
 Delete a stack backup
 
@@ -320,7 +320,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BackupsAPI.ApiV1ServersServeridStacksStacknameBackupsBackupidDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ApiV1ServersServeridStacksStacknameBackupsBackupidDelete`: ResponseDeleteResponse
+	// response from `ApiV1ServersServeridStacksStacknameBackupsBackupidDelete`: ResponseDeleteResponse2
 	fmt.Fprintf(os.Stdout, "Response from `BackupsAPI.ApiV1ServersServeridStacksStacknameBackupsBackupidDelete`: %v\n", resp)
 }
 ```
@@ -348,7 +348,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ResponseDeleteResponse**](ResponseDeleteResponse.md)
+[**ResponseDeleteResponse2**](ResponseDeleteResponse2.md)
 
 ### Authorization
 
