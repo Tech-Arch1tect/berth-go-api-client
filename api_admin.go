@@ -2322,7 +2322,7 @@ func (r ApiApiV1AdminRolesRoleIdStackPermissionsPostRequest) Execute() (*Respons
 /*
 ApiV1AdminRolesRoleIdStackPermissionsPost Create a role stack permission
 
-Creates a new permission rule for a role on a server with a stack pattern. Requires admin permissions.
+Creates a new rule for a role-eligible permission on a server with a stack pattern. Requires admin permissions.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param roleId Role ID
@@ -2425,6 +2425,17 @@ func (a *AdminAPIService) ApiV1AdminRolesRoleIdStackPermissionsPostExecute(r Api
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ResponseEmpty
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ResponseEmpty
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

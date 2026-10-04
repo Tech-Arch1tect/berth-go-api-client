@@ -737,8 +737,8 @@ paths:
       tags:
       - admin
     post:
-      description: Creates a new permission rule for a role on a server with a stack
-        pattern. Requires admin permissions.
+      description: Creates a new rule for a role-eligible permission on a server with
+        a stack pattern. Requires admin permissions.
       parameters:
       - description: Role ID
         explode: false
@@ -767,7 +767,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
-          description: Invalid request or permission already exists
+          description: "Invalid request, administrator role, duplicate rule, or API-key-only\
+            \ permission"
         "401":
           content:
             application/json:
@@ -780,6 +781,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Admin access required
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Role or permission not found
         "500":
           content:
             application/json:
