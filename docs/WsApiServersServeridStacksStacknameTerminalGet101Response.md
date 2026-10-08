@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Cols** | **int32** |  | 
+**Command** | Pointer to **[]string** | Optional command arguments executed directly on the PTY; omitted or empty starts the default interactive shell | [optional] 
 **ContainerName** | Pointer to **string** |  | [optional] 
 **Rows** | **int32** |  | 
 **ServiceName** | **string** |  | 
@@ -13,7 +14,7 @@ Name | Type | Description | Notes
 **Input** | **[]int32** | Raw input bytes as integer values | 
 **SessionId** | **string** |  | 
 **Timestamp** | Pointer to **string** |  | [optional] 
-**ExitCode** | Pointer to **int32** |  | [optional] 
+**ExitCode** | Pointer to **NullableInt32** |  | [optional] 
 **Output** | **string** | Base64-encoded output bytes | 
 **Message** | Pointer to **string** |  | [optional] 
 **Error** | **string** |  | 
@@ -56,6 +57,31 @@ and a boolean to check if the value has been set.
 
 SetCols sets Cols field to given value.
 
+
+### GetCommand
+
+`func (o *WsApiServersServeridStacksStacknameTerminalGet101Response) GetCommand() []string`
+
+GetCommand returns the Command field if non-nil, zero value otherwise.
+
+### GetCommandOk
+
+`func (o *WsApiServersServeridStacksStacknameTerminalGet101Response) GetCommandOk() (*[]string, bool)`
+
+GetCommandOk returns a tuple with the Command field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommand
+
+`func (o *WsApiServersServeridStacksStacknameTerminalGet101Response) SetCommand(v []string)`
+
+SetCommand sets Command field to given value.
+
+### HasCommand
+
+`func (o *WsApiServersServeridStacksStacknameTerminalGet101Response) HasCommand() bool`
+
+HasCommand returns a boolean if a field has been set.
 
 ### GetContainerName
 
@@ -257,6 +283,16 @@ SetExitCode sets ExitCode field to given value.
 
 HasExitCode returns a boolean if a field has been set.
 
+### SetExitCodeNil
+
+`func (o *WsApiServersServeridStacksStacknameTerminalGet101Response) SetExitCodeNil(b bool)`
+
+ SetExitCodeNil sets the value for ExitCode to be an explicit nil
+
+### UnsetExitCode
+`func (o *WsApiServersServeridStacksStacknameTerminalGet101Response) UnsetExitCode()`
+
+UnsetExitCode ensures that no value is present for ExitCode, not even an explicit nil
 ### GetOutput
 
 `func (o *WsApiServersServeridStacksStacknameTerminalGet101Response) GetOutput() string`

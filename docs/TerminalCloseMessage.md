@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ExitCode** | Pointer to **int32** |  | [optional] 
+**ExitCode** | Pointer to **NullableInt32** |  | [optional] 
 **SessionId** | **string** |  | 
 **Timestamp** | Pointer to **string** |  | [optional] 
 **Type** | **string** | Always terminal_close | 
@@ -53,6 +53,16 @@ SetExitCode sets ExitCode field to given value.
 
 HasExitCode returns a boolean if a field has been set.
 
+### SetExitCodeNil
+
+`func (o *TerminalCloseMessage) SetExitCodeNil(b bool)`
+
+ SetExitCodeNil sets the value for ExitCode to be an explicit nil
+
+### UnsetExitCode
+`func (o *TerminalCloseMessage) UnsetExitCode()`
+
+UnsetExitCode ensures that no value is present for ExitCode, not even an explicit nil
 ### GetSessionId
 
 `func (o *TerminalCloseMessage) GetSessionId() string`

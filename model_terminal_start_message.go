@@ -22,6 +22,8 @@ var _ MappedNullable = &TerminalStartMessage{}
 // TerminalStartMessage struct for TerminalStartMessage
 type TerminalStartMessage struct {
 	Cols *int32 `json:"cols,omitempty"`
+	// Optional command arguments executed directly on the PTY; omitted or empty starts the default interactive shell
+	Command []string `json:"command,omitempty"`
 	ContainerName *string `json:"container_name,omitempty"`
 	Rows *int32 `json:"rows,omitempty"`
 	ServiceName string `json:"service_name"`
@@ -82,6 +84,38 @@ func (o *TerminalStartMessage) HasCols() bool {
 // SetCols gets a reference to the given int32 and assigns it to the Cols field.
 func (o *TerminalStartMessage) SetCols(v int32) {
 	o.Cols = &v
+}
+
+// GetCommand returns the Command field value if set, zero value otherwise.
+func (o *TerminalStartMessage) GetCommand() []string {
+	if o == nil || IsNil(o.Command) {
+		var ret []string
+		return ret
+	}
+	return o.Command
+}
+
+// GetCommandOk returns a tuple with the Command field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TerminalStartMessage) GetCommandOk() ([]string, bool) {
+	if o == nil || IsNil(o.Command) {
+		return nil, false
+	}
+	return o.Command, true
+}
+
+// HasCommand returns a boolean if a field has been set.
+func (o *TerminalStartMessage) HasCommand() bool {
+	if o != nil && !IsNil(o.Command) {
+		return true
+	}
+
+	return false
+}
+
+// SetCommand gets a reference to the given []string and assigns it to the Command field.
+func (o *TerminalStartMessage) SetCommand(v []string) {
+	o.Command = v
 }
 
 // GetContainerName returns the ContainerName field value if set, zero value otherwise.
@@ -240,6 +274,9 @@ func (o TerminalStartMessage) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Cols) {
 		toSerialize["cols"] = o.Cols
+	}
+	if !IsNil(o.Command) {
+		toSerialize["command"] = o.Command
 	}
 	if !IsNil(o.ContainerName) {
 		toSerialize["container_name"] = o.ContainerName

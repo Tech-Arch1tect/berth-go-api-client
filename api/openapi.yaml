@@ -20034,6 +20034,7 @@ components:
     TerminalCloseMessage:
       properties:
         exit_code:
+          nullable: true
           type: integer
         session_id:
           type: string
@@ -20117,6 +20118,9 @@ components:
     TerminalStartMessage:
       example:
         cols: 0
+        command:
+        - command
+        - command
         container_name: container_name
         rows: 6
         service_name: service_name
@@ -20125,6 +20129,12 @@ components:
       properties:
         cols:
           type: integer
+        command:
+          description: Optional command arguments executed directly on the PTY; omitted
+            or empty starts the default interactive shell
+          items:
+            type: string
+          type: array
         container_name:
           type: string
         rows:

@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Cols** | Pointer to **int32** |  | [optional] 
+**Command** | Pointer to **[]string** | Optional command arguments executed directly on the PTY; omitted or empty starts the default interactive shell | [optional] 
 **ContainerName** | Pointer to **string** |  | [optional] 
 **Rows** | Pointer to **int32** |  | [optional] 
 **ServiceName** | **string** |  | 
@@ -54,6 +55,31 @@ SetCols sets Cols field to given value.
 `func (o *TerminalStartMessage) HasCols() bool`
 
 HasCols returns a boolean if a field has been set.
+
+### GetCommand
+
+`func (o *TerminalStartMessage) GetCommand() []string`
+
+GetCommand returns the Command field if non-nil, zero value otherwise.
+
+### GetCommandOk
+
+`func (o *TerminalStartMessage) GetCommandOk() (*[]string, bool)`
+
+GetCommandOk returns a tuple with the Command field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommand
+
+`func (o *TerminalStartMessage) SetCommand(v []string)`
+
+SetCommand sets Command field to given value.
+
+### HasCommand
+
+`func (o *TerminalStartMessage) HasCommand() bool`
+
+HasCommand returns a boolean if a field has been set.
 
 ### GetContainerName
 

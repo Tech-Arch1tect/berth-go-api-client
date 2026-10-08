@@ -21,7 +21,7 @@ var _ MappedNullable = &TerminalCloseMessage{}
 
 // TerminalCloseMessage struct for TerminalCloseMessage
 type TerminalCloseMessage struct {
-	ExitCode *int32 `json:"exit_code,omitempty"`
+	ExitCode NullableInt32 `json:"exit_code,omitempty"`
 	SessionId string `json:"session_id"`
 	Timestamp *string `json:"timestamp,omitempty"`
 	// Always terminal_close
@@ -49,36 +49,46 @@ func NewTerminalCloseMessageWithDefaults() *TerminalCloseMessage {
 	return &this
 }
 
-// GetExitCode returns the ExitCode field value if set, zero value otherwise.
+// GetExitCode returns the ExitCode field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *TerminalCloseMessage) GetExitCode() int32 {
-	if o == nil || IsNil(o.ExitCode) {
+	if o == nil || IsNil(o.ExitCode.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.ExitCode
+	return *o.ExitCode.Get()
 }
 
 // GetExitCodeOk returns a tuple with the ExitCode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *TerminalCloseMessage) GetExitCodeOk() (*int32, bool) {
-	if o == nil || IsNil(o.ExitCode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ExitCode, true
+	return o.ExitCode.Get(), o.ExitCode.IsSet()
 }
 
 // HasExitCode returns a boolean if a field has been set.
 func (o *TerminalCloseMessage) HasExitCode() bool {
-	if o != nil && !IsNil(o.ExitCode) {
+	if o != nil && o.ExitCode.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetExitCode gets a reference to the given int32 and assigns it to the ExitCode field.
+// SetExitCode gets a reference to the given NullableInt32 and assigns it to the ExitCode field.
 func (o *TerminalCloseMessage) SetExitCode(v int32) {
-	o.ExitCode = &v
+	o.ExitCode.Set(&v)
+}
+// SetExitCodeNil sets the value for ExitCode to be an explicit nil
+func (o *TerminalCloseMessage) SetExitCodeNil() {
+	o.ExitCode.Set(nil)
+}
+
+// UnsetExitCode ensures that no value is present for ExitCode, not even an explicit nil
+func (o *TerminalCloseMessage) UnsetExitCode() {
+	o.ExitCode.Unset()
 }
 
 // GetSessionId returns the SessionId field value
@@ -171,8 +181,8 @@ func (o TerminalCloseMessage) MarshalJSON() ([]byte, error) {
 
 func (o TerminalCloseMessage) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ExitCode) {
-		toSerialize["exit_code"] = o.ExitCode
+	if o.ExitCode.IsSet() {
+		toSerialize["exit_code"] = o.ExitCode.Get()
 	}
 	toSerialize["session_id"] = o.SessionId
 	if !IsNil(o.Timestamp) {
