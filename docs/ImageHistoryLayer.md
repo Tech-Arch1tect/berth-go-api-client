@@ -5,17 +5,17 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Comment** | Pointer to **string** |  | [optional] 
-**Created** | **int32** |  | 
+**Created** | **int64** |  | 
 **CreatedBy** | **string** |  | 
 **Id** | **string** |  | 
-**Size** | **int32** |  | 
+**Size** | **int64** |  | 
 **Tags** | Pointer to **[]string** |  | [optional] 
 
 ## Methods
 
 ### NewImageHistoryLayer
 
-`func NewImageHistoryLayer(created int32, createdBy string, id string, size int32, ) *ImageHistoryLayer`
+`func NewImageHistoryLayer(created int64, createdBy string, id string, size int64, ) *ImageHistoryLayer`
 
 NewImageHistoryLayer instantiates a new ImageHistoryLayer object
 This constructor will assign default values to properties that have it defined,
@@ -57,20 +57,20 @@ HasComment returns a boolean if a field has been set.
 
 ### GetCreated
 
-`func (o *ImageHistoryLayer) GetCreated() int32`
+`func (o *ImageHistoryLayer) GetCreated() int64`
 
 GetCreated returns the Created field if non-nil, zero value otherwise.
 
 ### GetCreatedOk
 
-`func (o *ImageHistoryLayer) GetCreatedOk() (*int32, bool)`
+`func (o *ImageHistoryLayer) GetCreatedOk() (*int64, bool)`
 
 GetCreatedOk returns a tuple with the Created field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreated
 
-`func (o *ImageHistoryLayer) SetCreated(v int32)`
+`func (o *ImageHistoryLayer) SetCreated(v int64)`
 
 SetCreated sets Created field to given value.
 
@@ -117,20 +117,20 @@ SetId sets Id field to given value.
 
 ### GetSize
 
-`func (o *ImageHistoryLayer) GetSize() int32`
+`func (o *ImageHistoryLayer) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *ImageHistoryLayer) GetSizeOk() (*int32, bool)`
+`func (o *ImageHistoryLayer) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *ImageHistoryLayer) SetSize(v int32)`
+`func (o *ImageHistoryLayer) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 

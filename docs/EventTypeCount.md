@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Count** | **int32** |  | 
+**Count** | **int64** |  | 
 **EventType** | **string** |  | 
 
 ## Methods
 
 ### NewEventTypeCount
 
-`func NewEventTypeCount(count int32, eventType string, ) *EventTypeCount`
+`func NewEventTypeCount(count int64, eventType string, ) *EventTypeCount`
 
 NewEventTypeCount instantiates a new EventTypeCount object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetCount
 
-`func (o *EventTypeCount) GetCount() int32`
+`func (o *EventTypeCount) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *EventTypeCount) GetCountOk() (*int32, bool)`
+`func (o *EventTypeCount) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *EventTypeCount) SetCount(v int32)`
+`func (o *EventTypeCount) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 

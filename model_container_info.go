@@ -28,7 +28,7 @@ type ContainerInfo struct {
 	Labels map[string]string `json:"labels"`
 	Name string `json:"name"`
 	Removal string `json:"removal"`
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 	State string `json:"state"`
 	Status string `json:"status"`
 }
@@ -39,7 +39,7 @@ type _ContainerInfo ContainerInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewContainerInfo(created time.Time, id string, image string, labels map[string]string, name string, removal string, size int32, state string, status string) *ContainerInfo {
+func NewContainerInfo(created time.Time, id string, image string, labels map[string]string, name string, removal string, size int64, state string, status string) *ContainerInfo {
 	this := ContainerInfo{}
 	this.Created = created
 	this.Id = id
@@ -206,9 +206,9 @@ func (o *ContainerInfo) SetRemoval(v string) {
 }
 
 // GetSize returns the Size field value
-func (o *ContainerInfo) GetSize() int32 {
+func (o *ContainerInfo) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -217,7 +217,7 @@ func (o *ContainerInfo) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *ContainerInfo) GetSizeOk() (*int32, bool) {
+func (o *ContainerInfo) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -225,7 +225,7 @@ func (o *ContainerInfo) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *ContainerInfo) SetSize(v int32) {
+func (o *ContainerInfo) SetSize(v int64) {
 	o.Size = v
 }
 

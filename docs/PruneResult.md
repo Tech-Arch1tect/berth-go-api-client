@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Error** | Pointer to **string** |  | [optional] 
 **ItemsDeleted** | **[]string** |  | 
-**SpaceReclaimed** | **int32** |  | 
+**SpaceReclaimed** | **int64** |  | 
 **Type** | **string** |  | 
 
 ## Methods
 
 ### NewPruneResult
 
-`func NewPruneResult(itemsDeleted []string, spaceReclaimed int32, type_ string, ) *PruneResult`
+`func NewPruneResult(itemsDeleted []string, spaceReclaimed int64, type_ string, ) *PruneResult`
 
 NewPruneResult instantiates a new PruneResult object
 This constructor will assign default values to properties that have it defined,
@@ -75,20 +75,20 @@ SetItemsDeleted sets ItemsDeleted field to given value.
 
 ### GetSpaceReclaimed
 
-`func (o *PruneResult) GetSpaceReclaimed() int32`
+`func (o *PruneResult) GetSpaceReclaimed() int64`
 
 GetSpaceReclaimed returns the SpaceReclaimed field if non-nil, zero value otherwise.
 
 ### GetSpaceReclaimedOk
 
-`func (o *PruneResult) GetSpaceReclaimedOk() (*int32, bool)`
+`func (o *PruneResult) GetSpaceReclaimedOk() (*int64, bool)`
 
 GetSpaceReclaimedOk returns a tuple with the SpaceReclaimed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSpaceReclaimed
 
-`func (o *PruneResult) SetSpaceReclaimed(v int32)`
+`func (o *PruneResult) SetSpaceReclaimed(v int64)`
 
 SetSpaceReclaimed sets SpaceReclaimed field to given value.
 

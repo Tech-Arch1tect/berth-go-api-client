@@ -32,7 +32,7 @@ type FileEntry struct {
 	Owner *string `json:"owner,omitempty"`
 	OwnerId *int32 `json:"owner_id,omitempty"`
 	Path string `json:"path"`
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 }
 
 type _FileEntry FileEntry
@@ -41,7 +41,7 @@ type _FileEntry FileEntry
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFileEntry(isDirectory bool, modTime time.Time, mode string, name string, path string, size int32) *FileEntry {
+func NewFileEntry(isDirectory bool, modTime time.Time, mode string, name string, path string, size int64) *FileEntry {
 	this := FileEntry{}
 	this.IsDirectory = isDirectory
 	this.ModTime = modTime
@@ -341,9 +341,9 @@ func (o *FileEntry) SetPath(v string) {
 }
 
 // GetSize returns the Size field value
-func (o *FileEntry) GetSize() int32 {
+func (o *FileEntry) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -352,7 +352,7 @@ func (o *FileEntry) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *FileEntry) GetSizeOk() (*int32, bool) {
+func (o *FileEntry) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -360,7 +360,7 @@ func (o *FileEntry) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *FileEntry) SetSize(v int32) {
+func (o *FileEntry) SetSize(v int64) {
 	o.Size = v
 }
 

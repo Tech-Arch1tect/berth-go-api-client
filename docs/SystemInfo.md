@@ -11,14 +11,14 @@ Name | Type | Description | Notes
 **Ncpu** | **int32** |  | 
 **Os** | **string** |  | 
 **StorageDriver** | **string** |  | 
-**TotalMemory** | **int32** |  | 
+**TotalMemory** | **int64** |  | 
 **Version** | **string** |  | 
 
 ## Methods
 
 ### NewSystemInfo
 
-`func NewSystemInfo(apiVersion string, architecture string, dockerRootDir string, kernelVersion string, ncpu int32, os string, storageDriver string, totalMemory int32, version string, ) *SystemInfo`
+`func NewSystemInfo(apiVersion string, architecture string, dockerRootDir string, kernelVersion string, ncpu int32, os string, storageDriver string, totalMemory int64, version string, ) *SystemInfo`
 
 NewSystemInfo instantiates a new SystemInfo object
 This constructor will assign default values to properties that have it defined,
@@ -175,20 +175,20 @@ SetStorageDriver sets StorageDriver field to given value.
 
 ### GetTotalMemory
 
-`func (o *SystemInfo) GetTotalMemory() int32`
+`func (o *SystemInfo) GetTotalMemory() int64`
 
 GetTotalMemory returns the TotalMemory field if non-nil, zero value otherwise.
 
 ### GetTotalMemoryOk
 
-`func (o *SystemInfo) GetTotalMemoryOk() (*int32, bool)`
+`func (o *SystemInfo) GetTotalMemoryOk() (*int64, bool)`
 
 GetTotalMemoryOk returns a tuple with the TotalMemory field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalMemory
 
-`func (o *SystemInfo) SetTotalMemory(v int32)`
+`func (o *SystemInfo) SetTotalMemory(v int64)`
 
 SetTotalMemory sets TotalMemory field to given value.
 

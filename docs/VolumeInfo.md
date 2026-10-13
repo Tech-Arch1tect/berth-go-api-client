@@ -11,14 +11,14 @@ Name | Type | Description | Notes
 **Mountpoint** | **string** |  | 
 **Name** | **string** |  | 
 **Removal** | **string** |  | 
-**Size** | **int32** |  | 
+**Size** | **int64** |  | 
 **Unused** | **bool** |  | 
 
 ## Methods
 
 ### NewVolumeInfo
 
-`func NewVolumeInfo(anonymous bool, created time.Time, driver string, labels map[string]string, mountpoint string, name string, removal string, size int32, unused bool, ) *VolumeInfo`
+`func NewVolumeInfo(anonymous bool, created time.Time, driver string, labels map[string]string, mountpoint string, name string, removal string, size int64, unused bool, ) *VolumeInfo`
 
 NewVolumeInfo instantiates a new VolumeInfo object
 This constructor will assign default values to properties that have it defined,
@@ -175,20 +175,20 @@ SetRemoval sets Removal field to given value.
 
 ### GetSize
 
-`func (o *VolumeInfo) GetSize() int32`
+`func (o *VolumeInfo) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *VolumeInfo) GetSizeOk() (*int32, bool)`
+`func (o *VolumeInfo) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *VolumeInfo) SetSize(v int32)`
+`func (o *VolumeInfo) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 

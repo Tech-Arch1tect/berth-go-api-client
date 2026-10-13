@@ -21,7 +21,7 @@ var _ MappedNullable = &AgentAuthorityStatus{}
 
 // AgentAuthorityStatus struct for AgentAuthorityStatus
 type AgentAuthorityStatus struct {
-	AgentsNeedingReissue int32 `json:"agents_needing_reissue"`
+	AgentsNeedingReissue int64 `json:"agents_needing_reissue"`
 	AuthorityExpiresAt *string `json:"authority_expires_at,omitempty"`
 	AuthorityFingerprint *string `json:"authority_fingerprint,omitempty"`
 	ClientExpiresAt *string `json:"client_expires_at,omitempty"`
@@ -35,7 +35,7 @@ type _AgentAuthorityStatus AgentAuthorityStatus
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAgentAuthorityStatus(agentsNeedingReissue int32, exists bool) *AgentAuthorityStatus {
+func NewAgentAuthorityStatus(agentsNeedingReissue int64, exists bool) *AgentAuthorityStatus {
 	this := AgentAuthorityStatus{}
 	this.AgentsNeedingReissue = agentsNeedingReissue
 	this.Exists = exists
@@ -51,9 +51,9 @@ func NewAgentAuthorityStatusWithDefaults() *AgentAuthorityStatus {
 }
 
 // GetAgentsNeedingReissue returns the AgentsNeedingReissue field value
-func (o *AgentAuthorityStatus) GetAgentsNeedingReissue() int32 {
+func (o *AgentAuthorityStatus) GetAgentsNeedingReissue() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -62,7 +62,7 @@ func (o *AgentAuthorityStatus) GetAgentsNeedingReissue() int32 {
 
 // GetAgentsNeedingReissueOk returns a tuple with the AgentsNeedingReissue field value
 // and a boolean to check if the value has been set.
-func (o *AgentAuthorityStatus) GetAgentsNeedingReissueOk() (*int32, bool) {
+func (o *AgentAuthorityStatus) GetAgentsNeedingReissueOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -70,7 +70,7 @@ func (o *AgentAuthorityStatus) GetAgentsNeedingReissueOk() (*int32, bool) {
 }
 
 // SetAgentsNeedingReissue sets field value
-func (o *AgentAuthorityStatus) SetAgentsNeedingReissue(v int32) {
+func (o *AgentAuthorityStatus) SetAgentsNeedingReissue(v int64) {
 	o.AgentsNeedingReissue = v
 }
 

@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **Page** | **int32** |  | 
 **PageSize** | **int32** |  | 
 **Scans** | [**[]ScanWithSummary**](ScanWithSummary.md) |  | 
-**Total** | **int32** |  | 
+**Total** | **int64** |  | 
 
 ## Methods
 
 ### NewGetScansHistoryData
 
-`func NewGetScansHistoryData(page int32, pageSize int32, scans []ScanWithSummary, total int32, ) *GetScansHistoryData`
+`func NewGetScansHistoryData(page int32, pageSize int32, scans []ScanWithSummary, total int64, ) *GetScansHistoryData`
 
 NewGetScansHistoryData instantiates a new GetScansHistoryData object
 This constructor will assign default values to properties that have it defined,
@@ -90,20 +90,20 @@ SetScans sets Scans field to given value.
 
 ### GetTotal
 
-`func (o *GetScansHistoryData) GetTotal() int32`
+`func (o *GetScansHistoryData) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *GetScansHistoryData) GetTotalOk() (*int32, bool)`
+`func (o *GetScansHistoryData) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *GetScansHistoryData) SetTotal(v int32)`
+`func (o *GetScansHistoryData) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 

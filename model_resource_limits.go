@@ -20,9 +20,9 @@ var _ MappedNullable = &ResourceLimits{}
 // ResourceLimits struct for ResourceLimits
 type ResourceLimits struct {
 	CpuCores *float32 `json:"cpu_cores,omitempty"`
-	Memory *int32 `json:"memory,omitempty"`
-	MemoryReservation *int32 `json:"memory_reservation,omitempty"`
-	MemorySwap *int32 `json:"memory_swap,omitempty"`
+	Memory *int64 `json:"memory,omitempty"`
+	MemoryReservation *int64 `json:"memory_reservation,omitempty"`
+	MemorySwap *int64 `json:"memory_swap,omitempty"`
 }
 
 // NewResourceLimits instantiates a new ResourceLimits object
@@ -75,9 +75,9 @@ func (o *ResourceLimits) SetCpuCores(v float32) {
 }
 
 // GetMemory returns the Memory field value if set, zero value otherwise.
-func (o *ResourceLimits) GetMemory() int32 {
+func (o *ResourceLimits) GetMemory() int64 {
 	if o == nil || IsNil(o.Memory) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Memory
@@ -85,7 +85,7 @@ func (o *ResourceLimits) GetMemory() int32 {
 
 // GetMemoryOk returns a tuple with the Memory field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ResourceLimits) GetMemoryOk() (*int32, bool) {
+func (o *ResourceLimits) GetMemoryOk() (*int64, bool) {
 	if o == nil || IsNil(o.Memory) {
 		return nil, false
 	}
@@ -101,15 +101,15 @@ func (o *ResourceLimits) HasMemory() bool {
 	return false
 }
 
-// SetMemory gets a reference to the given int32 and assigns it to the Memory field.
-func (o *ResourceLimits) SetMemory(v int32) {
+// SetMemory gets a reference to the given int64 and assigns it to the Memory field.
+func (o *ResourceLimits) SetMemory(v int64) {
 	o.Memory = &v
 }
 
 // GetMemoryReservation returns the MemoryReservation field value if set, zero value otherwise.
-func (o *ResourceLimits) GetMemoryReservation() int32 {
+func (o *ResourceLimits) GetMemoryReservation() int64 {
 	if o == nil || IsNil(o.MemoryReservation) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.MemoryReservation
@@ -117,7 +117,7 @@ func (o *ResourceLimits) GetMemoryReservation() int32 {
 
 // GetMemoryReservationOk returns a tuple with the MemoryReservation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ResourceLimits) GetMemoryReservationOk() (*int32, bool) {
+func (o *ResourceLimits) GetMemoryReservationOk() (*int64, bool) {
 	if o == nil || IsNil(o.MemoryReservation) {
 		return nil, false
 	}
@@ -133,15 +133,15 @@ func (o *ResourceLimits) HasMemoryReservation() bool {
 	return false
 }
 
-// SetMemoryReservation gets a reference to the given int32 and assigns it to the MemoryReservation field.
-func (o *ResourceLimits) SetMemoryReservation(v int32) {
+// SetMemoryReservation gets a reference to the given int64 and assigns it to the MemoryReservation field.
+func (o *ResourceLimits) SetMemoryReservation(v int64) {
 	o.MemoryReservation = &v
 }
 
 // GetMemorySwap returns the MemorySwap field value if set, zero value otherwise.
-func (o *ResourceLimits) GetMemorySwap() int32 {
+func (o *ResourceLimits) GetMemorySwap() int64 {
 	if o == nil || IsNil(o.MemorySwap) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.MemorySwap
@@ -149,7 +149,7 @@ func (o *ResourceLimits) GetMemorySwap() int32 {
 
 // GetMemorySwapOk returns a tuple with the MemorySwap field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ResourceLimits) GetMemorySwapOk() (*int32, bool) {
+func (o *ResourceLimits) GetMemorySwapOk() (*int64, bool) {
 	if o == nil || IsNil(o.MemorySwap) {
 		return nil, false
 	}
@@ -165,8 +165,8 @@ func (o *ResourceLimits) HasMemorySwap() bool {
 	return false
 }
 
-// SetMemorySwap gets a reference to the given int32 and assigns it to the MemorySwap field.
-func (o *ResourceLimits) SetMemorySwap(v int32) {
+// SetMemorySwap gets a reference to the given int64 and assigns it to the MemorySwap field.
+func (o *ResourceLimits) SetMemorySwap(v int64) {
 	o.MemorySwap = &v
 }
 

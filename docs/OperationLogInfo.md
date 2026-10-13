@@ -14,10 +14,10 @@ Name | Type | Description | Notes
 **Id** | **int32** |  | 
 **IsIncomplete** | **bool** |  | 
 **LastMessageAt** | Pointer to **NullableTime** |  | [optional] 
-**MessageCount** | **int32** |  | 
+**MessageCount** | **int64** |  | 
 **OperationId** | **string** |  | 
 **Options** | Pointer to **string** |  | [optional] 
-**PartialDurationMs** | Pointer to **NullableInt32** |  | [optional] 
+**PartialDurationMs** | Pointer to **NullableInt64** |  | [optional] 
 **Server** | [**Server**](Server.md) |  | 
 **ServerId** | **int32** |  | 
 **ServerName** | **string** |  | 
@@ -37,7 +37,7 @@ Name | Type | Description | Notes
 
 ### NewOperationLogInfo
 
-`func NewOperationLogInfo(command string, createdAt time.Time, formattedDate string, id int32, isIncomplete bool, messageCount int32, operationId string, server Server, serverId int32, serverName string, stackName string, triggerSource string, updatedAt time.Time, user User, userId int32, userName string, ) *OperationLogInfo`
+`func NewOperationLogInfo(command string, createdAt time.Time, formattedDate string, id int32, isIncomplete bool, messageCount int64, operationId string, server Server, serverId int32, serverName string, stackName string, triggerSource string, updatedAt time.Time, user User, userId int32, userName string, ) *OperationLogInfo`
 
 NewOperationLogInfo instantiates a new OperationLogInfo object
 This constructor will assign default values to properties that have it defined,
@@ -319,20 +319,20 @@ HasLastMessageAt returns a boolean if a field has been set.
 UnsetLastMessageAt ensures that no value is present for LastMessageAt, not even an explicit nil
 ### GetMessageCount
 
-`func (o *OperationLogInfo) GetMessageCount() int32`
+`func (o *OperationLogInfo) GetMessageCount() int64`
 
 GetMessageCount returns the MessageCount field if non-nil, zero value otherwise.
 
 ### GetMessageCountOk
 
-`func (o *OperationLogInfo) GetMessageCountOk() (*int32, bool)`
+`func (o *OperationLogInfo) GetMessageCountOk() (*int64, bool)`
 
 GetMessageCountOk returns a tuple with the MessageCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMessageCount
 
-`func (o *OperationLogInfo) SetMessageCount(v int32)`
+`func (o *OperationLogInfo) SetMessageCount(v int64)`
 
 SetMessageCount sets MessageCount field to given value.
 
@@ -384,20 +384,20 @@ HasOptions returns a boolean if a field has been set.
 
 ### GetPartialDurationMs
 
-`func (o *OperationLogInfo) GetPartialDurationMs() int32`
+`func (o *OperationLogInfo) GetPartialDurationMs() int64`
 
 GetPartialDurationMs returns the PartialDurationMs field if non-nil, zero value otherwise.
 
 ### GetPartialDurationMsOk
 
-`func (o *OperationLogInfo) GetPartialDurationMsOk() (*int32, bool)`
+`func (o *OperationLogInfo) GetPartialDurationMsOk() (*int64, bool)`
 
 GetPartialDurationMsOk returns a tuple with the PartialDurationMs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPartialDurationMs
 
-`func (o *OperationLogInfo) SetPartialDurationMs(v int32)`
+`func (o *OperationLogInfo) SetPartialDurationMs(v int64)`
 
 SetPartialDurationMs sets PartialDurationMs field to given value.
 

@@ -28,7 +28,7 @@ type SystemInfo struct {
 	Ncpu int32 `json:"ncpu"`
 	Os string `json:"os"`
 	StorageDriver string `json:"storage_driver"`
-	TotalMemory int32 `json:"total_memory"`
+	TotalMemory int64 `json:"total_memory"`
 	Version string `json:"version"`
 }
 
@@ -38,7 +38,7 @@ type _SystemInfo SystemInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSystemInfo(apiVersion string, architecture string, dockerRootDir string, kernelVersion string, ncpu int32, os string, storageDriver string, totalMemory int32, version string) *SystemInfo {
+func NewSystemInfo(apiVersion string, architecture string, dockerRootDir string, kernelVersion string, ncpu int32, os string, storageDriver string, totalMemory int64, version string) *SystemInfo {
 	this := SystemInfo{}
 	this.ApiVersion = apiVersion
 	this.Architecture = architecture
@@ -229,9 +229,9 @@ func (o *SystemInfo) SetStorageDriver(v string) {
 }
 
 // GetTotalMemory returns the TotalMemory field value
-func (o *SystemInfo) GetTotalMemory() int32 {
+func (o *SystemInfo) GetTotalMemory() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -240,7 +240,7 @@ func (o *SystemInfo) GetTotalMemory() int32 {
 
 // GetTotalMemoryOk returns a tuple with the TotalMemory field value
 // and a boolean to check if the value has been set.
-func (o *SystemInfo) GetTotalMemoryOk() (*int32, bool) {
+func (o *SystemInfo) GetTotalMemoryOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -248,7 +248,7 @@ func (o *SystemInfo) GetTotalMemoryOk() (*int32, bool) {
 }
 
 // SetTotalMemory sets field value
-func (o *SystemInfo) SetTotalMemory(v int32) {
+func (o *SystemInfo) SetTotalMemory(v int64) {
 	o.TotalMemory = v
 }
 

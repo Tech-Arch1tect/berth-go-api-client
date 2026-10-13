@@ -29,7 +29,7 @@ type VolumeInfo struct {
 	Mountpoint string `json:"mountpoint"`
 	Name string `json:"name"`
 	Removal string `json:"removal"`
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 	Unused bool `json:"unused"`
 }
 
@@ -39,7 +39,7 @@ type _VolumeInfo VolumeInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVolumeInfo(anonymous bool, created time.Time, driver string, labels map[string]string, mountpoint string, name string, removal string, size int32, unused bool) *VolumeInfo {
+func NewVolumeInfo(anonymous bool, created time.Time, driver string, labels map[string]string, mountpoint string, name string, removal string, size int64, unused bool) *VolumeInfo {
 	this := VolumeInfo{}
 	this.Anonymous = anonymous
 	this.Created = created
@@ -230,9 +230,9 @@ func (o *VolumeInfo) SetRemoval(v string) {
 }
 
 // GetSize returns the Size field value
-func (o *VolumeInfo) GetSize() int32 {
+func (o *VolumeInfo) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -241,7 +241,7 @@ func (o *VolumeInfo) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *VolumeInfo) GetSizeOk() (*int32, bool) {
+func (o *VolumeInfo) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -249,7 +249,7 @@ func (o *VolumeInfo) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *VolumeInfo) SetSize(v int32) {
+func (o *VolumeInfo) SetSize(v int64) {
 	o.Size = v
 }
 

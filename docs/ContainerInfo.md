@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Labels** | **map[string]string** |  | 
 **Name** | **string** |  | 
 **Removal** | **string** |  | 
-**Size** | **int32** |  | 
+**Size** | **int64** |  | 
 **State** | **string** |  | 
 **Status** | **string** |  | 
 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewContainerInfo
 
-`func NewContainerInfo(created time.Time, id string, image string, labels map[string]string, name string, removal string, size int32, state string, status string, ) *ContainerInfo`
+`func NewContainerInfo(created time.Time, id string, image string, labels map[string]string, name string, removal string, size int64, state string, status string, ) *ContainerInfo`
 
 NewContainerInfo instantiates a new ContainerInfo object
 This constructor will assign default values to properties that have it defined,
@@ -155,20 +155,20 @@ SetRemoval sets Removal field to given value.
 
 ### GetSize
 
-`func (o *ContainerInfo) GetSize() int32`
+`func (o *ContainerInfo) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *ContainerInfo) GetSizeOk() (*int32, bool)`
+`func (o *ContainerInfo) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *ContainerInfo) SetSize(v int32)`
+`func (o *ContainerInfo) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 

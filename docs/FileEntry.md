@@ -14,13 +14,13 @@ Name | Type | Description | Notes
 **Owner** | Pointer to **string** |  | [optional] 
 **OwnerId** | Pointer to **int32** |  | [optional] 
 **Path** | **string** |  | 
-**Size** | **int32** |  | 
+**Size** | **int64** |  | 
 
 ## Methods
 
 ### NewFileEntry
 
-`func NewFileEntry(isDirectory bool, modTime time.Time, mode string, name string, path string, size int32, ) *FileEntry`
+`func NewFileEntry(isDirectory bool, modTime time.Time, mode string, name string, path string, size int64, ) *FileEntry`
 
 NewFileEntry instantiates a new FileEntry object
 This constructor will assign default values to properties that have it defined,
@@ -262,20 +262,20 @@ SetPath sets Path field to given value.
 
 ### GetSize
 
-`func (o *FileEntry) GetSize() int32`
+`func (o *FileEntry) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *FileEntry) GetSizeOk() (*int32, bool)`
+`func (o *FileEntry) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *FileEntry) SetSize(v int32)`
+`func (o *FileEntry) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 

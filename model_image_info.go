@@ -27,8 +27,8 @@ type ImageInfo struct {
 	Dangling bool `json:"dangling"`
 	Id string `json:"id"`
 	Removal string `json:"removal"`
-	SharedSize int32 `json:"shared_size"`
-	Size int32 `json:"size"`
+	SharedSize int64 `json:"shared_size"`
+	Size int64 `json:"size"`
 	Tags []string `json:"tags"`
 	Unused bool `json:"unused"`
 }
@@ -39,7 +39,7 @@ type _ImageInfo ImageInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewImageInfo(containers int32, created time.Time, dangling bool, id string, removal string, sharedSize int32, size int32, tags []string, unused bool) *ImageInfo {
+func NewImageInfo(containers int32, created time.Time, dangling bool, id string, removal string, sharedSize int64, size int64, tags []string, unused bool) *ImageInfo {
 	this := ImageInfo{}
 	this.Containers = containers
 	this.Created = created
@@ -182,9 +182,9 @@ func (o *ImageInfo) SetRemoval(v string) {
 }
 
 // GetSharedSize returns the SharedSize field value
-func (o *ImageInfo) GetSharedSize() int32 {
+func (o *ImageInfo) GetSharedSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -193,7 +193,7 @@ func (o *ImageInfo) GetSharedSize() int32 {
 
 // GetSharedSizeOk returns a tuple with the SharedSize field value
 // and a boolean to check if the value has been set.
-func (o *ImageInfo) GetSharedSizeOk() (*int32, bool) {
+func (o *ImageInfo) GetSharedSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -201,14 +201,14 @@ func (o *ImageInfo) GetSharedSizeOk() (*int32, bool) {
 }
 
 // SetSharedSize sets field value
-func (o *ImageInfo) SetSharedSize(v int32) {
+func (o *ImageInfo) SetSharedSize(v int64) {
 	o.SharedSize = v
 }
 
 // GetSize returns the Size field value
-func (o *ImageInfo) GetSize() int32 {
+func (o *ImageInfo) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -217,7 +217,7 @@ func (o *ImageInfo) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *ImageInfo) GetSizeOk() (*int32, bool) {
+func (o *ImageInfo) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -225,7 +225,7 @@ func (o *ImageInfo) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *ImageInfo) SetSize(v int32) {
+func (o *ImageInfo) SetSize(v int64) {
 	o.Size = v
 }
 

@@ -7140,6 +7140,7 @@ components:
         exists: true
       properties:
         agents_needing_reissue:
+          format: int64
           type: integer
         authority_expires_at:
           type: string
@@ -7163,6 +7164,7 @@ components:
         count:
           type: integer
         size:
+          format: int64
           type: integer
       required:
       - count
@@ -7480,6 +7482,7 @@ components:
         shared:
           type: boolean
         size:
+          format: int64
           type: integer
         type:
           type: string
@@ -8275,6 +8278,7 @@ components:
         removal:
           type: string
         size:
+          format: int64
           type: integer
         state:
           type: string
@@ -9165,6 +9169,7 @@ components:
         event_type: event_type
       properties:
         count:
+          format: int64
           type: integer
         event_type:
           type: string
@@ -9195,6 +9200,7 @@ components:
         path:
           type: string
         size:
+          format: int64
           type: integer
       required:
       - content
@@ -9240,6 +9246,7 @@ components:
         path:
           type: string
         size:
+          format: int64
           type: integer
       required:
       - is_directory
@@ -9781,6 +9788,7 @@ components:
             $ref: "#/components/schemas/ScanWithSummary"
           type: array
         total:
+          format: int64
           type: integer
       required:
       - page
@@ -10059,12 +10067,14 @@ components:
         comment:
           type: string
         created:
+          format: int64
           type: integer
         created_by:
           type: string
         id:
           type: string
         size:
+          format: int64
           type: integer
         tags:
           items:
@@ -10102,8 +10112,10 @@ components:
         removal:
           type: string
         shared_size:
+          format: int64
           type: integer
         size:
+          format: int64
           type: integer
         tags:
           items:
@@ -10185,8 +10197,10 @@ components:
         rootfs:
           $ref: "#/components/schemas/RootFS"
         size:
+          format: int64
           type: integer
         virtual_size:
+          format: int64
           type: integer
       required:
       - architecture
@@ -11994,12 +12008,14 @@ components:
           nullable: true
           type: string
         message_count:
+          format: int64
           type: integer
         operation_id:
           type: string
         options:
           type: string
         partial_duration_ms:
+          format: int64
           nullable: true
           type: integer
         server:
@@ -12179,14 +12195,19 @@ components:
         total_operations: 5
       properties:
         failed_operations:
+          format: int64
           type: integer
         incomplete_operations:
+          format: int64
           type: integer
         recent_operations:
+          format: int64
           type: integer
         successful_operations:
+          format: int64
           type: integer
         total_operations:
+          format: int64
           type: integer
       required:
       - failed_operations
@@ -12426,6 +12447,7 @@ components:
             type: string
           type: array
         space_reclaimed:
+          format: int64
           type: integer
         type:
           type: string
@@ -12570,10 +12592,13 @@ components:
         cpu_cores:
           type: number
         memory:
+          format: int64
           type: integer
         memory_reservation:
+          format: int64
           type: integer
         memory_swap:
+          format: int64
           type: integer
       type: object
     ResourceLimits2:
@@ -19885,23 +19910,29 @@ components:
       properties:
         events_by_category:
           additionalProperties:
+            format: int64
             type: integer
           type: object
         events_by_severity:
           additionalProperties:
+            format: int64
             type: integer
           type: object
         events_last_24_hours:
+          format: int64
           type: integer
         events_last_7_days:
+          format: int64
           type: integer
         failed_events:
+          format: int64
           type: integer
         recent_event_types:
           items:
             $ref: "#/components/schemas/EventTypeCount"
           type: array
         total_events:
+          format: int64
           type: integer
       required:
       - events_by_category
@@ -19964,6 +19995,7 @@ components:
         storage_driver:
           type: string
         total_memory:
+          format: int64
           type: integer
         version:
           type: string
@@ -20618,6 +20650,7 @@ components:
         removal:
           type: string
         size:
+          format: int64
           type: integer
         unused:
           type: boolean

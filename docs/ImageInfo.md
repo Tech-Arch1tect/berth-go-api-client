@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **Dangling** | **bool** |  | 
 **Id** | **string** |  | 
 **Removal** | **string** |  | 
-**SharedSize** | **int32** |  | 
-**Size** | **int32** |  | 
+**SharedSize** | **int64** |  | 
+**Size** | **int64** |  | 
 **Tags** | **[]string** |  | 
 **Unused** | **bool** |  | 
 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewImageInfo
 
-`func NewImageInfo(containers int32, created time.Time, dangling bool, id string, removal string, sharedSize int32, size int32, tags []string, unused bool, ) *ImageInfo`
+`func NewImageInfo(containers int32, created time.Time, dangling bool, id string, removal string, sharedSize int64, size int64, tags []string, unused bool, ) *ImageInfo`
 
 NewImageInfo instantiates a new ImageInfo object
 This constructor will assign default values to properties that have it defined,
@@ -135,40 +135,40 @@ SetRemoval sets Removal field to given value.
 
 ### GetSharedSize
 
-`func (o *ImageInfo) GetSharedSize() int32`
+`func (o *ImageInfo) GetSharedSize() int64`
 
 GetSharedSize returns the SharedSize field if non-nil, zero value otherwise.
 
 ### GetSharedSizeOk
 
-`func (o *ImageInfo) GetSharedSizeOk() (*int32, bool)`
+`func (o *ImageInfo) GetSharedSizeOk() (*int64, bool)`
 
 GetSharedSizeOk returns a tuple with the SharedSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSharedSize
 
-`func (o *ImageInfo) SetSharedSize(v int32)`
+`func (o *ImageInfo) SetSharedSize(v int64)`
 
 SetSharedSize sets SharedSize field to given value.
 
 
 ### GetSize
 
-`func (o *ImageInfo) GetSize() int32`
+`func (o *ImageInfo) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *ImageInfo) GetSizeOk() (*int32, bool)`
+`func (o *ImageInfo) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *ImageInfo) SetSize(v int32)`
+`func (o *ImageInfo) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 

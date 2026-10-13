@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **LastUsed** | **NullableTime** |  | 
 **Removal** | **string** |  | 
 **Shared** | **bool** |  | 
-**Size** | **int32** |  | 
+**Size** | **int64** |  | 
 **Type** | **string** |  | 
 **UsageCount** | **int32** |  | 
 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewBuildCacheInfo
 
-`func NewBuildCacheInfo(created time.Time, description string, id string, inUse bool, lastUsed NullableTime, removal string, shared bool, size int32, type_ string, usageCount int32, ) *BuildCacheInfo`
+`func NewBuildCacheInfo(created time.Time, description string, id string, inUse bool, lastUsed NullableTime, removal string, shared bool, size int64, type_ string, usageCount int32, ) *BuildCacheInfo`
 
 NewBuildCacheInfo instantiates a new BuildCacheInfo object
 This constructor will assign default values to properties that have it defined,
@@ -186,20 +186,20 @@ SetShared sets Shared field to given value.
 
 ### GetSize
 
-`func (o *BuildCacheInfo) GetSize() int32`
+`func (o *BuildCacheInfo) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *BuildCacheInfo) GetSizeOk() (*int32, bool)`
+`func (o *BuildCacheInfo) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *BuildCacheInfo) SetSize(v int32)`
+`func (o *BuildCacheInfo) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 

@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **Content** | **string** |  | 
 **Encoding** | **string** |  | 
 **Path** | **string** |  | 
-**Size** | **int32** |  | 
+**Size** | **int64** |  | 
 
 ## Methods
 
 ### NewFileContent
 
-`func NewFileContent(content string, encoding string, path string, size int32, ) *FileContent`
+`func NewFileContent(content string, encoding string, path string, size int64, ) *FileContent`
 
 NewFileContent instantiates a new FileContent object
 This constructor will assign default values to properties that have it defined,
@@ -90,20 +90,20 @@ SetPath sets Path field to given value.
 
 ### GetSize
 
-`func (o *FileContent) GetSize() int32`
+`func (o *FileContent) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *FileContent) GetSizeOk() (*int32, bool)`
+`func (o *FileContent) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *FileContent) SetSize(v int32)`
+`func (o *FileContent) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 

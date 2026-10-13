@@ -31,8 +31,8 @@ type ImageInspectInfo struct {
 	RepoDigests []string `json:"repo_digests,omitempty"`
 	RepoTags []string `json:"repo_tags,omitempty"`
 	Rootfs RootFS `json:"rootfs"`
-	Size int32 `json:"size"`
-	VirtualSize int32 `json:"virtual_size"`
+	Size int64 `json:"size"`
+	VirtualSize int64 `json:"virtual_size"`
 }
 
 type _ImageInspectInfo ImageInspectInfo
@@ -41,7 +41,7 @@ type _ImageInspectInfo ImageInspectInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewImageInspectInfo(architecture string, author string, config ImageConfig, created string, dockerVersion string, os string, rootfs RootFS, size int32, virtualSize int32) *ImageInspectInfo {
+func NewImageInspectInfo(architecture string, author string, config ImageConfig, created string, dockerVersion string, os string, rootfs RootFS, size int64, virtualSize int64) *ImageInspectInfo {
 	this := ImageInspectInfo{}
 	this.Architecture = architecture
 	this.Author = author
@@ -328,9 +328,9 @@ func (o *ImageInspectInfo) SetRootfs(v RootFS) {
 }
 
 // GetSize returns the Size field value
-func (o *ImageInspectInfo) GetSize() int32 {
+func (o *ImageInspectInfo) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -339,7 +339,7 @@ func (o *ImageInspectInfo) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *ImageInspectInfo) GetSizeOk() (*int32, bool) {
+func (o *ImageInspectInfo) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -347,14 +347,14 @@ func (o *ImageInspectInfo) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *ImageInspectInfo) SetSize(v int32) {
+func (o *ImageInspectInfo) SetSize(v int64) {
 	o.Size = v
 }
 
 // GetVirtualSize returns the VirtualSize field value
-func (o *ImageInspectInfo) GetVirtualSize() int32 {
+func (o *ImageInspectInfo) GetVirtualSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -363,7 +363,7 @@ func (o *ImageInspectInfo) GetVirtualSize() int32 {
 
 // GetVirtualSizeOk returns a tuple with the VirtualSize field value
 // and a boolean to check if the value has been set.
-func (o *ImageInspectInfo) GetVirtualSizeOk() (*int32, bool) {
+func (o *ImageInspectInfo) GetVirtualSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -371,7 +371,7 @@ func (o *ImageInspectInfo) GetVirtualSizeOk() (*int32, bool) {
 }
 
 // SetVirtualSize sets field value
-func (o *ImageInspectInfo) SetVirtualSize(v int32) {
+func (o *ImageInspectInfo) SetVirtualSize(v int64) {
 	o.VirtualSize = v
 }
 

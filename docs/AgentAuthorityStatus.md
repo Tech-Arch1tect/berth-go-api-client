@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AgentsNeedingReissue** | **int32** |  | 
+**AgentsNeedingReissue** | **int64** |  | 
 **AuthorityExpiresAt** | Pointer to **string** |  | [optional] 
 **AuthorityFingerprint** | Pointer to **string** |  | [optional] 
 **ClientExpiresAt** | Pointer to **string** |  | [optional] 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewAgentAuthorityStatus
 
-`func NewAgentAuthorityStatus(agentsNeedingReissue int32, exists bool, ) *AgentAuthorityStatus`
+`func NewAgentAuthorityStatus(agentsNeedingReissue int64, exists bool, ) *AgentAuthorityStatus`
 
 NewAgentAuthorityStatus instantiates a new AgentAuthorityStatus object
 This constructor will assign default values to properties that have it defined,
@@ -32,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAgentsNeedingReissue
 
-`func (o *AgentAuthorityStatus) GetAgentsNeedingReissue() int32`
+`func (o *AgentAuthorityStatus) GetAgentsNeedingReissue() int64`
 
 GetAgentsNeedingReissue returns the AgentsNeedingReissue field if non-nil, zero value otherwise.
 
 ### GetAgentsNeedingReissueOk
 
-`func (o *AgentAuthorityStatus) GetAgentsNeedingReissueOk() (*int32, bool)`
+`func (o *AgentAuthorityStatus) GetAgentsNeedingReissueOk() (*int64, bool)`
 
 GetAgentsNeedingReissueOk returns a tuple with the AgentsNeedingReissue field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAgentsNeedingReissue
 
-`func (o *AgentAuthorityStatus) SetAgentsNeedingReissue(v int32)`
+`func (o *AgentAuthorityStatus) SetAgentsNeedingReissue(v int64)`
 
 SetAgentsNeedingReissue sets AgentsNeedingReissue field to given value.
 

@@ -14,14 +14,14 @@ Name | Type | Description | Notes
 **RepoDigests** | Pointer to **[]string** |  | [optional] 
 **RepoTags** | Pointer to **[]string** |  | [optional] 
 **Rootfs** | [**RootFS**](RootFS.md) |  | 
-**Size** | **int32** |  | 
-**VirtualSize** | **int32** |  | 
+**Size** | **int64** |  | 
+**VirtualSize** | **int64** |  | 
 
 ## Methods
 
 ### NewImageInspectInfo
 
-`func NewImageInspectInfo(architecture string, author string, config ImageConfig, created string, dockerVersion string, os string, rootfs RootFS, size int32, virtualSize int32, ) *ImageInspectInfo`
+`func NewImageInspectInfo(architecture string, author string, config ImageConfig, created string, dockerVersion string, os string, rootfs RootFS, size int64, virtualSize int64, ) *ImageInspectInfo`
 
 NewImageInspectInfo instantiates a new ImageInspectInfo object
 This constructor will assign default values to properties that have it defined,
@@ -253,40 +253,40 @@ SetRootfs sets Rootfs field to given value.
 
 ### GetSize
 
-`func (o *ImageInspectInfo) GetSize() int32`
+`func (o *ImageInspectInfo) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *ImageInspectInfo) GetSizeOk() (*int32, bool)`
+`func (o *ImageInspectInfo) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *ImageInspectInfo) SetSize(v int32)`
+`func (o *ImageInspectInfo) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 
 
 ### GetVirtualSize
 
-`func (o *ImageInspectInfo) GetVirtualSize() int32`
+`func (o *ImageInspectInfo) GetVirtualSize() int64`
 
 GetVirtualSize returns the VirtualSize field if non-nil, zero value otherwise.
 
 ### GetVirtualSizeOk
 
-`func (o *ImageInspectInfo) GetVirtualSizeOk() (*int32, bool)`
+`func (o *ImageInspectInfo) GetVirtualSizeOk() (*int64, bool)`
 
 GetVirtualSizeOk returns a tuple with the VirtualSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVirtualSize
 
-`func (o *ImageInspectInfo) SetVirtualSize(v int32)`
+`func (o *ImageInspectInfo) SetVirtualSize(v int64)`
 
 SetVirtualSize sets VirtualSize field to given value.
 

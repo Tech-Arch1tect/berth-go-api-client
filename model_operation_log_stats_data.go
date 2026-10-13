@@ -21,11 +21,11 @@ var _ MappedNullable = &OperationLogStatsData{}
 
 // OperationLogStatsData struct for OperationLogStatsData
 type OperationLogStatsData struct {
-	FailedOperations int32 `json:"failed_operations"`
-	IncompleteOperations int32 `json:"incomplete_operations"`
-	RecentOperations int32 `json:"recent_operations"`
-	SuccessfulOperations int32 `json:"successful_operations"`
-	TotalOperations int32 `json:"total_operations"`
+	FailedOperations int64 `json:"failed_operations"`
+	IncompleteOperations int64 `json:"incomplete_operations"`
+	RecentOperations int64 `json:"recent_operations"`
+	SuccessfulOperations int64 `json:"successful_operations"`
+	TotalOperations int64 `json:"total_operations"`
 }
 
 type _OperationLogStatsData OperationLogStatsData
@@ -34,7 +34,7 @@ type _OperationLogStatsData OperationLogStatsData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOperationLogStatsData(failedOperations int32, incompleteOperations int32, recentOperations int32, successfulOperations int32, totalOperations int32) *OperationLogStatsData {
+func NewOperationLogStatsData(failedOperations int64, incompleteOperations int64, recentOperations int64, successfulOperations int64, totalOperations int64) *OperationLogStatsData {
 	this := OperationLogStatsData{}
 	this.FailedOperations = failedOperations
 	this.IncompleteOperations = incompleteOperations
@@ -53,9 +53,9 @@ func NewOperationLogStatsDataWithDefaults() *OperationLogStatsData {
 }
 
 // GetFailedOperations returns the FailedOperations field value
-func (o *OperationLogStatsData) GetFailedOperations() int32 {
+func (o *OperationLogStatsData) GetFailedOperations() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -64,7 +64,7 @@ func (o *OperationLogStatsData) GetFailedOperations() int32 {
 
 // GetFailedOperationsOk returns a tuple with the FailedOperations field value
 // and a boolean to check if the value has been set.
-func (o *OperationLogStatsData) GetFailedOperationsOk() (*int32, bool) {
+func (o *OperationLogStatsData) GetFailedOperationsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,14 +72,14 @@ func (o *OperationLogStatsData) GetFailedOperationsOk() (*int32, bool) {
 }
 
 // SetFailedOperations sets field value
-func (o *OperationLogStatsData) SetFailedOperations(v int32) {
+func (o *OperationLogStatsData) SetFailedOperations(v int64) {
 	o.FailedOperations = v
 }
 
 // GetIncompleteOperations returns the IncompleteOperations field value
-func (o *OperationLogStatsData) GetIncompleteOperations() int32 {
+func (o *OperationLogStatsData) GetIncompleteOperations() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -88,7 +88,7 @@ func (o *OperationLogStatsData) GetIncompleteOperations() int32 {
 
 // GetIncompleteOperationsOk returns a tuple with the IncompleteOperations field value
 // and a boolean to check if the value has been set.
-func (o *OperationLogStatsData) GetIncompleteOperationsOk() (*int32, bool) {
+func (o *OperationLogStatsData) GetIncompleteOperationsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -96,14 +96,14 @@ func (o *OperationLogStatsData) GetIncompleteOperationsOk() (*int32, bool) {
 }
 
 // SetIncompleteOperations sets field value
-func (o *OperationLogStatsData) SetIncompleteOperations(v int32) {
+func (o *OperationLogStatsData) SetIncompleteOperations(v int64) {
 	o.IncompleteOperations = v
 }
 
 // GetRecentOperations returns the RecentOperations field value
-func (o *OperationLogStatsData) GetRecentOperations() int32 {
+func (o *OperationLogStatsData) GetRecentOperations() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -112,7 +112,7 @@ func (o *OperationLogStatsData) GetRecentOperations() int32 {
 
 // GetRecentOperationsOk returns a tuple with the RecentOperations field value
 // and a boolean to check if the value has been set.
-func (o *OperationLogStatsData) GetRecentOperationsOk() (*int32, bool) {
+func (o *OperationLogStatsData) GetRecentOperationsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -120,14 +120,14 @@ func (o *OperationLogStatsData) GetRecentOperationsOk() (*int32, bool) {
 }
 
 // SetRecentOperations sets field value
-func (o *OperationLogStatsData) SetRecentOperations(v int32) {
+func (o *OperationLogStatsData) SetRecentOperations(v int64) {
 	o.RecentOperations = v
 }
 
 // GetSuccessfulOperations returns the SuccessfulOperations field value
-func (o *OperationLogStatsData) GetSuccessfulOperations() int32 {
+func (o *OperationLogStatsData) GetSuccessfulOperations() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -136,7 +136,7 @@ func (o *OperationLogStatsData) GetSuccessfulOperations() int32 {
 
 // GetSuccessfulOperationsOk returns a tuple with the SuccessfulOperations field value
 // and a boolean to check if the value has been set.
-func (o *OperationLogStatsData) GetSuccessfulOperationsOk() (*int32, bool) {
+func (o *OperationLogStatsData) GetSuccessfulOperationsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -144,14 +144,14 @@ func (o *OperationLogStatsData) GetSuccessfulOperationsOk() (*int32, bool) {
 }
 
 // SetSuccessfulOperations sets field value
-func (o *OperationLogStatsData) SetSuccessfulOperations(v int32) {
+func (o *OperationLogStatsData) SetSuccessfulOperations(v int64) {
 	o.SuccessfulOperations = v
 }
 
 // GetTotalOperations returns the TotalOperations field value
-func (o *OperationLogStatsData) GetTotalOperations() int32 {
+func (o *OperationLogStatsData) GetTotalOperations() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -160,7 +160,7 @@ func (o *OperationLogStatsData) GetTotalOperations() int32 {
 
 // GetTotalOperationsOk returns a tuple with the TotalOperations field value
 // and a boolean to check if the value has been set.
-func (o *OperationLogStatsData) GetTotalOperationsOk() (*int32, bool) {
+func (o *OperationLogStatsData) GetTotalOperationsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -168,7 +168,7 @@ func (o *OperationLogStatsData) GetTotalOperationsOk() (*int32, bool) {
 }
 
 // SetTotalOperations sets field value
-func (o *OperationLogStatsData) SetTotalOperations(v int32) {
+func (o *OperationLogStatsData) SetTotalOperations(v int64) {
 	o.TotalOperations = v
 }
 

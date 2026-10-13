@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CpuCores** | Pointer to **float32** |  | [optional] 
-**Memory** | Pointer to **int32** |  | [optional] 
-**MemoryReservation** | Pointer to **int32** |  | [optional] 
-**MemorySwap** | Pointer to **int32** |  | [optional] 
+**Memory** | Pointer to **int64** |  | [optional] 
+**MemoryReservation** | Pointer to **int64** |  | [optional] 
+**MemorySwap** | Pointer to **int64** |  | [optional] 
 
 ## Methods
 
@@ -55,20 +55,20 @@ HasCpuCores returns a boolean if a field has been set.
 
 ### GetMemory
 
-`func (o *ResourceLimits) GetMemory() int32`
+`func (o *ResourceLimits) GetMemory() int64`
 
 GetMemory returns the Memory field if non-nil, zero value otherwise.
 
 ### GetMemoryOk
 
-`func (o *ResourceLimits) GetMemoryOk() (*int32, bool)`
+`func (o *ResourceLimits) GetMemoryOk() (*int64, bool)`
 
 GetMemoryOk returns a tuple with the Memory field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMemory
 
-`func (o *ResourceLimits) SetMemory(v int32)`
+`func (o *ResourceLimits) SetMemory(v int64)`
 
 SetMemory sets Memory field to given value.
 
@@ -80,20 +80,20 @@ HasMemory returns a boolean if a field has been set.
 
 ### GetMemoryReservation
 
-`func (o *ResourceLimits) GetMemoryReservation() int32`
+`func (o *ResourceLimits) GetMemoryReservation() int64`
 
 GetMemoryReservation returns the MemoryReservation field if non-nil, zero value otherwise.
 
 ### GetMemoryReservationOk
 
-`func (o *ResourceLimits) GetMemoryReservationOk() (*int32, bool)`
+`func (o *ResourceLimits) GetMemoryReservationOk() (*int64, bool)`
 
 GetMemoryReservationOk returns a tuple with the MemoryReservation field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMemoryReservation
 
-`func (o *ResourceLimits) SetMemoryReservation(v int32)`
+`func (o *ResourceLimits) SetMemoryReservation(v int64)`
 
 SetMemoryReservation sets MemoryReservation field to given value.
 
@@ -105,20 +105,20 @@ HasMemoryReservation returns a boolean if a field has been set.
 
 ### GetMemorySwap
 
-`func (o *ResourceLimits) GetMemorySwap() int32`
+`func (o *ResourceLimits) GetMemorySwap() int64`
 
 GetMemorySwap returns the MemorySwap field if non-nil, zero value otherwise.
 
 ### GetMemorySwapOk
 
-`func (o *ResourceLimits) GetMemorySwapOk() (*int32, bool)`
+`func (o *ResourceLimits) GetMemorySwapOk() (*int64, bool)`
 
 GetMemorySwapOk returns a tuple with the MemorySwap field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMemorySwap
 
-`func (o *ResourceLimits) SetMemorySwap(v int32)`
+`func (o *ResourceLimits) SetMemorySwap(v int64)`
 
 SetMemorySwap sets MemorySwap field to given value.
 

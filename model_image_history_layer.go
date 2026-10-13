@@ -22,10 +22,10 @@ var _ MappedNullable = &ImageHistoryLayer{}
 // ImageHistoryLayer struct for ImageHistoryLayer
 type ImageHistoryLayer struct {
 	Comment *string `json:"comment,omitempty"`
-	Created int32 `json:"created"`
+	Created int64 `json:"created"`
 	CreatedBy string `json:"created_by"`
 	Id string `json:"id"`
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 	Tags []string `json:"tags,omitempty"`
 }
 
@@ -35,7 +35,7 @@ type _ImageHistoryLayer ImageHistoryLayer
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewImageHistoryLayer(created int32, createdBy string, id string, size int32) *ImageHistoryLayer {
+func NewImageHistoryLayer(created int64, createdBy string, id string, size int64) *ImageHistoryLayer {
 	this := ImageHistoryLayer{}
 	this.Created = created
 	this.CreatedBy = createdBy
@@ -85,9 +85,9 @@ func (o *ImageHistoryLayer) SetComment(v string) {
 }
 
 // GetCreated returns the Created field value
-func (o *ImageHistoryLayer) GetCreated() int32 {
+func (o *ImageHistoryLayer) GetCreated() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -96,7 +96,7 @@ func (o *ImageHistoryLayer) GetCreated() int32 {
 
 // GetCreatedOk returns a tuple with the Created field value
 // and a boolean to check if the value has been set.
-func (o *ImageHistoryLayer) GetCreatedOk() (*int32, bool) {
+func (o *ImageHistoryLayer) GetCreatedOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -104,7 +104,7 @@ func (o *ImageHistoryLayer) GetCreatedOk() (*int32, bool) {
 }
 
 // SetCreated sets field value
-func (o *ImageHistoryLayer) SetCreated(v int32) {
+func (o *ImageHistoryLayer) SetCreated(v int64) {
 	o.Created = v
 }
 
@@ -157,9 +157,9 @@ func (o *ImageHistoryLayer) SetId(v string) {
 }
 
 // GetSize returns the Size field value
-func (o *ImageHistoryLayer) GetSize() int32 {
+func (o *ImageHistoryLayer) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -168,7 +168,7 @@ func (o *ImageHistoryLayer) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *ImageHistoryLayer) GetSizeOk() (*int32, bool) {
+func (o *ImageHistoryLayer) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -176,7 +176,7 @@ func (o *ImageHistoryLayer) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *ImageHistoryLayer) SetSize(v int32) {
+func (o *ImageHistoryLayer) SetSize(v int64) {
 	o.Size = v
 }
 

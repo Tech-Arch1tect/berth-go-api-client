@@ -22,7 +22,7 @@ var _ MappedNullable = &Amount{}
 // Amount struct for Amount
 type Amount struct {
 	Count int32 `json:"count"`
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 }
 
 type _Amount Amount
@@ -31,7 +31,7 @@ type _Amount Amount
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAmount(count int32, size int32) *Amount {
+func NewAmount(count int32, size int64) *Amount {
 	this := Amount{}
 	this.Count = count
 	this.Size = size
@@ -71,9 +71,9 @@ func (o *Amount) SetCount(v int32) {
 }
 
 // GetSize returns the Size field value
-func (o *Amount) GetSize() int32 {
+func (o *Amount) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *Amount) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *Amount) GetSizeOk() (*int32, bool) {
+func (o *Amount) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *Amount) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *Amount) SetSize(v int32) {
+func (o *Amount) SetSize(v int64) {
 	o.Size = v
 }
 

@@ -23,7 +23,7 @@ var _ MappedNullable = &PruneResult{}
 type PruneResult struct {
 	Error *string `json:"error,omitempty"`
 	ItemsDeleted []string `json:"items_deleted"`
-	SpaceReclaimed int32 `json:"space_reclaimed"`
+	SpaceReclaimed int64 `json:"space_reclaimed"`
 	Type string `json:"type"`
 }
 
@@ -33,7 +33,7 @@ type _PruneResult PruneResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPruneResult(itemsDeleted []string, spaceReclaimed int32, type_ string) *PruneResult {
+func NewPruneResult(itemsDeleted []string, spaceReclaimed int64, type_ string) *PruneResult {
 	this := PruneResult{}
 	this.ItemsDeleted = itemsDeleted
 	this.SpaceReclaimed = spaceReclaimed
@@ -106,9 +106,9 @@ func (o *PruneResult) SetItemsDeleted(v []string) {
 }
 
 // GetSpaceReclaimed returns the SpaceReclaimed field value
-func (o *PruneResult) GetSpaceReclaimed() int32 {
+func (o *PruneResult) GetSpaceReclaimed() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -117,7 +117,7 @@ func (o *PruneResult) GetSpaceReclaimed() int32 {
 
 // GetSpaceReclaimedOk returns a tuple with the SpaceReclaimed field value
 // and a boolean to check if the value has been set.
-func (o *PruneResult) GetSpaceReclaimedOk() (*int32, bool) {
+func (o *PruneResult) GetSpaceReclaimedOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -125,7 +125,7 @@ func (o *PruneResult) GetSpaceReclaimedOk() (*int32, bool) {
 }
 
 // SetSpaceReclaimed sets field value
-func (o *PruneResult) SetSpaceReclaimed(v int32) {
+func (o *PruneResult) SetSpaceReclaimed(v int64) {
 	o.SpaceReclaimed = v
 }
 

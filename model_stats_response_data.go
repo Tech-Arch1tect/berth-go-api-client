@@ -21,13 +21,13 @@ var _ MappedNullable = &StatsResponseData{}
 
 // StatsResponseData struct for StatsResponseData
 type StatsResponseData struct {
-	EventsByCategory map[string]int32 `json:"events_by_category"`
-	EventsBySeverity map[string]int32 `json:"events_by_severity"`
-	EventsLast24Hours int32 `json:"events_last_24_hours"`
-	EventsLast7Days int32 `json:"events_last_7_days"`
-	FailedEvents int32 `json:"failed_events"`
+	EventsByCategory map[string]int64 `json:"events_by_category"`
+	EventsBySeverity map[string]int64 `json:"events_by_severity"`
+	EventsLast24Hours int64 `json:"events_last_24_hours"`
+	EventsLast7Days int64 `json:"events_last_7_days"`
+	FailedEvents int64 `json:"failed_events"`
 	RecentEventTypes []EventTypeCount `json:"recent_event_types"`
-	TotalEvents int32 `json:"total_events"`
+	TotalEvents int64 `json:"total_events"`
 }
 
 type _StatsResponseData StatsResponseData
@@ -36,7 +36,7 @@ type _StatsResponseData StatsResponseData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStatsResponseData(eventsByCategory map[string]int32, eventsBySeverity map[string]int32, eventsLast24Hours int32, eventsLast7Days int32, failedEvents int32, recentEventTypes []EventTypeCount, totalEvents int32) *StatsResponseData {
+func NewStatsResponseData(eventsByCategory map[string]int64, eventsBySeverity map[string]int64, eventsLast24Hours int64, eventsLast7Days int64, failedEvents int64, recentEventTypes []EventTypeCount, totalEvents int64) *StatsResponseData {
 	this := StatsResponseData{}
 	this.EventsByCategory = eventsByCategory
 	this.EventsBySeverity = eventsBySeverity
@@ -57,9 +57,9 @@ func NewStatsResponseDataWithDefaults() *StatsResponseData {
 }
 
 // GetEventsByCategory returns the EventsByCategory field value
-func (o *StatsResponseData) GetEventsByCategory() map[string]int32 {
+func (o *StatsResponseData) GetEventsByCategory() map[string]int64 {
 	if o == nil {
-		var ret map[string]int32
+		var ret map[string]int64
 		return ret
 	}
 
@@ -68,7 +68,7 @@ func (o *StatsResponseData) GetEventsByCategory() map[string]int32 {
 
 // GetEventsByCategoryOk returns a tuple with the EventsByCategory field value
 // and a boolean to check if the value has been set.
-func (o *StatsResponseData) GetEventsByCategoryOk() (*map[string]int32, bool) {
+func (o *StatsResponseData) GetEventsByCategoryOk() (*map[string]int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -76,14 +76,14 @@ func (o *StatsResponseData) GetEventsByCategoryOk() (*map[string]int32, bool) {
 }
 
 // SetEventsByCategory sets field value
-func (o *StatsResponseData) SetEventsByCategory(v map[string]int32) {
+func (o *StatsResponseData) SetEventsByCategory(v map[string]int64) {
 	o.EventsByCategory = v
 }
 
 // GetEventsBySeverity returns the EventsBySeverity field value
-func (o *StatsResponseData) GetEventsBySeverity() map[string]int32 {
+func (o *StatsResponseData) GetEventsBySeverity() map[string]int64 {
 	if o == nil {
-		var ret map[string]int32
+		var ret map[string]int64
 		return ret
 	}
 
@@ -92,7 +92,7 @@ func (o *StatsResponseData) GetEventsBySeverity() map[string]int32 {
 
 // GetEventsBySeverityOk returns a tuple with the EventsBySeverity field value
 // and a boolean to check if the value has been set.
-func (o *StatsResponseData) GetEventsBySeverityOk() (*map[string]int32, bool) {
+func (o *StatsResponseData) GetEventsBySeverityOk() (*map[string]int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -100,14 +100,14 @@ func (o *StatsResponseData) GetEventsBySeverityOk() (*map[string]int32, bool) {
 }
 
 // SetEventsBySeverity sets field value
-func (o *StatsResponseData) SetEventsBySeverity(v map[string]int32) {
+func (o *StatsResponseData) SetEventsBySeverity(v map[string]int64) {
 	o.EventsBySeverity = v
 }
 
 // GetEventsLast24Hours returns the EventsLast24Hours field value
-func (o *StatsResponseData) GetEventsLast24Hours() int32 {
+func (o *StatsResponseData) GetEventsLast24Hours() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -116,7 +116,7 @@ func (o *StatsResponseData) GetEventsLast24Hours() int32 {
 
 // GetEventsLast24HoursOk returns a tuple with the EventsLast24Hours field value
 // and a boolean to check if the value has been set.
-func (o *StatsResponseData) GetEventsLast24HoursOk() (*int32, bool) {
+func (o *StatsResponseData) GetEventsLast24HoursOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -124,14 +124,14 @@ func (o *StatsResponseData) GetEventsLast24HoursOk() (*int32, bool) {
 }
 
 // SetEventsLast24Hours sets field value
-func (o *StatsResponseData) SetEventsLast24Hours(v int32) {
+func (o *StatsResponseData) SetEventsLast24Hours(v int64) {
 	o.EventsLast24Hours = v
 }
 
 // GetEventsLast7Days returns the EventsLast7Days field value
-func (o *StatsResponseData) GetEventsLast7Days() int32 {
+func (o *StatsResponseData) GetEventsLast7Days() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -140,7 +140,7 @@ func (o *StatsResponseData) GetEventsLast7Days() int32 {
 
 // GetEventsLast7DaysOk returns a tuple with the EventsLast7Days field value
 // and a boolean to check if the value has been set.
-func (o *StatsResponseData) GetEventsLast7DaysOk() (*int32, bool) {
+func (o *StatsResponseData) GetEventsLast7DaysOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -148,14 +148,14 @@ func (o *StatsResponseData) GetEventsLast7DaysOk() (*int32, bool) {
 }
 
 // SetEventsLast7Days sets field value
-func (o *StatsResponseData) SetEventsLast7Days(v int32) {
+func (o *StatsResponseData) SetEventsLast7Days(v int64) {
 	o.EventsLast7Days = v
 }
 
 // GetFailedEvents returns the FailedEvents field value
-func (o *StatsResponseData) GetFailedEvents() int32 {
+func (o *StatsResponseData) GetFailedEvents() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -164,7 +164,7 @@ func (o *StatsResponseData) GetFailedEvents() int32 {
 
 // GetFailedEventsOk returns a tuple with the FailedEvents field value
 // and a boolean to check if the value has been set.
-func (o *StatsResponseData) GetFailedEventsOk() (*int32, bool) {
+func (o *StatsResponseData) GetFailedEventsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -172,7 +172,7 @@ func (o *StatsResponseData) GetFailedEventsOk() (*int32, bool) {
 }
 
 // SetFailedEvents sets field value
-func (o *StatsResponseData) SetFailedEvents(v int32) {
+func (o *StatsResponseData) SetFailedEvents(v int64) {
 	o.FailedEvents = v
 }
 
@@ -201,9 +201,9 @@ func (o *StatsResponseData) SetRecentEventTypes(v []EventTypeCount) {
 }
 
 // GetTotalEvents returns the TotalEvents field value
-func (o *StatsResponseData) GetTotalEvents() int32 {
+func (o *StatsResponseData) GetTotalEvents() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -212,7 +212,7 @@ func (o *StatsResponseData) GetTotalEvents() int32 {
 
 // GetTotalEventsOk returns a tuple with the TotalEvents field value
 // and a boolean to check if the value has been set.
-func (o *StatsResponseData) GetTotalEventsOk() (*int32, bool) {
+func (o *StatsResponseData) GetTotalEventsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -220,7 +220,7 @@ func (o *StatsResponseData) GetTotalEventsOk() (*int32, bool) {
 }
 
 // SetTotalEvents sets field value
-func (o *StatsResponseData) SetTotalEvents(v int32) {
+func (o *StatsResponseData) SetTotalEvents(v int64) {
 	o.TotalEvents = v
 }
 

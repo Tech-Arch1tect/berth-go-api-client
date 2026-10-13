@@ -29,7 +29,7 @@ type BuildCacheInfo struct {
 	LastUsed NullableTime `json:"last_used"`
 	Removal string `json:"removal"`
 	Shared bool `json:"shared"`
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 	Type string `json:"type"`
 	UsageCount int32 `json:"usage_count"`
 }
@@ -40,7 +40,7 @@ type _BuildCacheInfo BuildCacheInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBuildCacheInfo(created time.Time, description string, id string, inUse bool, lastUsed NullableTime, removal string, shared bool, size int32, type_ string, usageCount int32) *BuildCacheInfo {
+func NewBuildCacheInfo(created time.Time, description string, id string, inUse bool, lastUsed NullableTime, removal string, shared bool, size int64, type_ string, usageCount int32) *BuildCacheInfo {
 	this := BuildCacheInfo{}
 	this.Created = created
 	this.Description = description
@@ -234,9 +234,9 @@ func (o *BuildCacheInfo) SetShared(v bool) {
 }
 
 // GetSize returns the Size field value
-func (o *BuildCacheInfo) GetSize() int32 {
+func (o *BuildCacheInfo) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -245,7 +245,7 @@ func (o *BuildCacheInfo) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *BuildCacheInfo) GetSizeOk() (*int32, bool) {
+func (o *BuildCacheInfo) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -253,7 +253,7 @@ func (o *BuildCacheInfo) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *BuildCacheInfo) SetSize(v int32) {
+func (o *BuildCacheInfo) SetSize(v int64) {
 	o.Size = v
 }
 

@@ -24,7 +24,7 @@ type GetScansHistoryData struct {
 	Page int32 `json:"page"`
 	PageSize int32 `json:"page_size"`
 	Scans []ScanWithSummary `json:"scans"`
-	Total int32 `json:"total"`
+	Total int64 `json:"total"`
 }
 
 type _GetScansHistoryData GetScansHistoryData
@@ -33,7 +33,7 @@ type _GetScansHistoryData GetScansHistoryData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetScansHistoryData(page int32, pageSize int32, scans []ScanWithSummary, total int32) *GetScansHistoryData {
+func NewGetScansHistoryData(page int32, pageSize int32, scans []ScanWithSummary, total int64) *GetScansHistoryData {
 	this := GetScansHistoryData{}
 	this.Page = page
 	this.PageSize = pageSize
@@ -123,9 +123,9 @@ func (o *GetScansHistoryData) SetScans(v []ScanWithSummary) {
 }
 
 // GetTotal returns the Total field value
-func (o *GetScansHistoryData) GetTotal() int32 {
+func (o *GetScansHistoryData) GetTotal() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *GetScansHistoryData) GetTotal() int32 {
 
 // GetTotalOk returns a tuple with the Total field value
 // and a boolean to check if the value has been set.
-func (o *GetScansHistoryData) GetTotalOk() (*int32, bool) {
+func (o *GetScansHistoryData) GetTotalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,7 +142,7 @@ func (o *GetScansHistoryData) GetTotalOk() (*int32, bool) {
 }
 
 // SetTotal sets field value
-func (o *GetScansHistoryData) SetTotal(v int32) {
+func (o *GetScansHistoryData) SetTotal(v int64) {
 	o.Total = v
 }
 

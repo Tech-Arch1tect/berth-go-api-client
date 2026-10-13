@@ -24,7 +24,7 @@ type FileContent struct {
 	Content string `json:"content"`
 	Encoding string `json:"encoding"`
 	Path string `json:"path"`
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 }
 
 type _FileContent FileContent
@@ -33,7 +33,7 @@ type _FileContent FileContent
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFileContent(content string, encoding string, path string, size int32) *FileContent {
+func NewFileContent(content string, encoding string, path string, size int64) *FileContent {
 	this := FileContent{}
 	this.Content = content
 	this.Encoding = encoding
@@ -123,9 +123,9 @@ func (o *FileContent) SetPath(v string) {
 }
 
 // GetSize returns the Size field value
-func (o *FileContent) GetSize() int32 {
+func (o *FileContent) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -134,7 +134,7 @@ func (o *FileContent) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *FileContent) GetSizeOk() (*int32, bool) {
+func (o *FileContent) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -142,7 +142,7 @@ func (o *FileContent) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *FileContent) SetSize(v int32) {
+func (o *FileContent) SetSize(v int64) {
 	o.Size = v
 }
 

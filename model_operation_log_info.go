@@ -32,10 +32,10 @@ type OperationLogInfo struct {
 	Id int32 `json:"id"`
 	IsIncomplete bool `json:"is_incomplete"`
 	LastMessageAt NullableTime `json:"last_message_at,omitempty"`
-	MessageCount int32 `json:"message_count"`
+	MessageCount int64 `json:"message_count"`
 	OperationId string `json:"operation_id"`
 	Options *string `json:"options,omitempty"`
-	PartialDurationMs NullableInt32 `json:"partial_duration_ms,omitempty"`
+	PartialDurationMs NullableInt64 `json:"partial_duration_ms,omitempty"`
 	Server Server `json:"server"`
 	ServerId int32 `json:"server_id"`
 	ServerName string `json:"server_name"`
@@ -58,7 +58,7 @@ type _OperationLogInfo OperationLogInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOperationLogInfo(command string, createdAt time.Time, formattedDate string, id int32, isIncomplete bool, messageCount int32, operationId string, server Server, serverId int32, serverName string, stackName string, triggerSource string, updatedAt time.Time, user User, userId int32, userName string) *OperationLogInfo {
+func NewOperationLogInfo(command string, createdAt time.Time, formattedDate string, id int32, isIncomplete bool, messageCount int64, operationId string, server Server, serverId int32, serverName string, stackName string, triggerSource string, updatedAt time.Time, user User, userId int32, userName string) *OperationLogInfo {
 	this := OperationLogInfo{}
 	this.Command = command
 	this.CreatedAt = createdAt
@@ -408,9 +408,9 @@ func (o *OperationLogInfo) UnsetLastMessageAt() {
 }
 
 // GetMessageCount returns the MessageCount field value
-func (o *OperationLogInfo) GetMessageCount() int32 {
+func (o *OperationLogInfo) GetMessageCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -419,7 +419,7 @@ func (o *OperationLogInfo) GetMessageCount() int32 {
 
 // GetMessageCountOk returns a tuple with the MessageCount field value
 // and a boolean to check if the value has been set.
-func (o *OperationLogInfo) GetMessageCountOk() (*int32, bool) {
+func (o *OperationLogInfo) GetMessageCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -427,7 +427,7 @@ func (o *OperationLogInfo) GetMessageCountOk() (*int32, bool) {
 }
 
 // SetMessageCount sets field value
-func (o *OperationLogInfo) SetMessageCount(v int32) {
+func (o *OperationLogInfo) SetMessageCount(v int64) {
 	o.MessageCount = v
 }
 
@@ -488,9 +488,9 @@ func (o *OperationLogInfo) SetOptions(v string) {
 }
 
 // GetPartialDurationMs returns the PartialDurationMs field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OperationLogInfo) GetPartialDurationMs() int32 {
+func (o *OperationLogInfo) GetPartialDurationMs() int64 {
 	if o == nil || IsNil(o.PartialDurationMs.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PartialDurationMs.Get()
@@ -499,7 +499,7 @@ func (o *OperationLogInfo) GetPartialDurationMs() int32 {
 // GetPartialDurationMsOk returns a tuple with the PartialDurationMs field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OperationLogInfo) GetPartialDurationMsOk() (*int32, bool) {
+func (o *OperationLogInfo) GetPartialDurationMsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -515,8 +515,8 @@ func (o *OperationLogInfo) HasPartialDurationMs() bool {
 	return false
 }
 
-// SetPartialDurationMs gets a reference to the given NullableInt32 and assigns it to the PartialDurationMs field.
-func (o *OperationLogInfo) SetPartialDurationMs(v int32) {
+// SetPartialDurationMs gets a reference to the given NullableInt64 and assigns it to the PartialDurationMs field.
+func (o *OperationLogInfo) SetPartialDurationMs(v int64) {
 	o.PartialDurationMs.Set(&v)
 }
 // SetPartialDurationMsNil sets the value for PartialDurationMs to be an explicit nil

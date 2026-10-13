@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Count** | **int32** |  | 
-**Size** | **int32** |  | 
+**Size** | **int64** |  | 
 
 ## Methods
 
 ### NewAmount
 
-`func NewAmount(count int32, size int32, ) *Amount`
+`func NewAmount(count int32, size int64, ) *Amount`
 
 NewAmount instantiates a new Amount object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetCount sets Count field to given value.
 
 ### GetSize
 
-`func (o *Amount) GetSize() int32`
+`func (o *Amount) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *Amount) GetSizeOk() (*int32, bool)`
+`func (o *Amount) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *Amount) SetSize(v int32)`
+`func (o *Amount) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 
