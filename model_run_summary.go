@@ -22,14 +22,14 @@ var _ MappedNullable = &RunSummary{}
 
 // RunSummary struct for RunSummary
 type RunSummary struct {
-	AddedBytes int32 `json:"added_bytes"`
+	AddedBytes uint64 `json:"added_bytes"`
 	ComponentCount int32 `json:"component_count"`
 	ComponentsWithErrors int32 `json:"components_with_errors"`
 	FinishedAt NullableTime `json:"finished_at,omitempty"`
 	Id string `json:"id"`
 	Label *string `json:"label,omitempty"`
-	RepoSizeBytes *int32 `json:"repo_size_bytes,omitempty"`
-	SizeBytes int32 `json:"size_bytes"`
+	RepoSizeBytes *uint64 `json:"repo_size_bytes,omitempty"`
+	SizeBytes uint64 `json:"size_bytes"`
 	StackName string `json:"stack_name"`
 	StartedAt time.Time `json:"started_at"`
 	Status string `json:"status"`
@@ -43,7 +43,7 @@ type _RunSummary RunSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRunSummary(addedBytes int32, componentCount int32, componentsWithErrors int32, id string, sizeBytes int32, stackName string, startedAt time.Time, status string) *RunSummary {
+func NewRunSummary(addedBytes uint64, componentCount int32, componentsWithErrors int32, id string, sizeBytes uint64, stackName string, startedAt time.Time, status string) *RunSummary {
 	this := RunSummary{}
 	this.AddedBytes = addedBytes
 	this.ComponentCount = componentCount
@@ -65,9 +65,9 @@ func NewRunSummaryWithDefaults() *RunSummary {
 }
 
 // GetAddedBytes returns the AddedBytes field value
-func (o *RunSummary) GetAddedBytes() int32 {
+func (o *RunSummary) GetAddedBytes() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -76,7 +76,7 @@ func (o *RunSummary) GetAddedBytes() int32 {
 
 // GetAddedBytesOk returns a tuple with the AddedBytes field value
 // and a boolean to check if the value has been set.
-func (o *RunSummary) GetAddedBytesOk() (*int32, bool) {
+func (o *RunSummary) GetAddedBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -84,7 +84,7 @@ func (o *RunSummary) GetAddedBytesOk() (*int32, bool) {
 }
 
 // SetAddedBytes sets field value
-func (o *RunSummary) SetAddedBytes(v int32) {
+func (o *RunSummary) SetAddedBytes(v uint64) {
 	o.AddedBytes = v
 }
 
@@ -235,9 +235,9 @@ func (o *RunSummary) SetLabel(v string) {
 }
 
 // GetRepoSizeBytes returns the RepoSizeBytes field value if set, zero value otherwise.
-func (o *RunSummary) GetRepoSizeBytes() int32 {
+func (o *RunSummary) GetRepoSizeBytes() uint64 {
 	if o == nil || IsNil(o.RepoSizeBytes) {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 	return *o.RepoSizeBytes
@@ -245,7 +245,7 @@ func (o *RunSummary) GetRepoSizeBytes() int32 {
 
 // GetRepoSizeBytesOk returns a tuple with the RepoSizeBytes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RunSummary) GetRepoSizeBytesOk() (*int32, bool) {
+func (o *RunSummary) GetRepoSizeBytesOk() (*uint64, bool) {
 	if o == nil || IsNil(o.RepoSizeBytes) {
 		return nil, false
 	}
@@ -261,15 +261,15 @@ func (o *RunSummary) HasRepoSizeBytes() bool {
 	return false
 }
 
-// SetRepoSizeBytes gets a reference to the given int32 and assigns it to the RepoSizeBytes field.
-func (o *RunSummary) SetRepoSizeBytes(v int32) {
+// SetRepoSizeBytes gets a reference to the given uint64 and assigns it to the RepoSizeBytes field.
+func (o *RunSummary) SetRepoSizeBytes(v uint64) {
 	o.RepoSizeBytes = &v
 }
 
 // GetSizeBytes returns the SizeBytes field value
-func (o *RunSummary) GetSizeBytes() int32 {
+func (o *RunSummary) GetSizeBytes() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -278,7 +278,7 @@ func (o *RunSummary) GetSizeBytes() int32 {
 
 // GetSizeBytesOk returns a tuple with the SizeBytes field value
 // and a boolean to check if the value has been set.
-func (o *RunSummary) GetSizeBytesOk() (*int32, bool) {
+func (o *RunSummary) GetSizeBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -286,7 +286,7 @@ func (o *RunSummary) GetSizeBytesOk() (*int32, bool) {
 }
 
 // SetSizeBytes sets field value
-func (o *RunSummary) SetSizeBytes(v int32) {
+func (o *RunSummary) SetSizeBytes(v uint64) {
 	o.SizeBytes = v
 }
 

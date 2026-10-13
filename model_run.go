@@ -27,7 +27,7 @@ type Run struct {
 	FinishedAt NullableTime `json:"finished_at,omitempty"`
 	Id string `json:"id"`
 	Label *string `json:"label,omitempty"`
-	RepoSizeBytes *int32 `json:"repo_size_bytes,omitempty"`
+	RepoSizeBytes *uint64 `json:"repo_size_bytes,omitempty"`
 	ResticVersion *string `json:"restic_version,omitempty"`
 	Skipped []SkippedMount `json:"skipped,omitempty"`
 	StackName string `json:"stack_name"`
@@ -217,9 +217,9 @@ func (o *Run) SetLabel(v string) {
 }
 
 // GetRepoSizeBytes returns the RepoSizeBytes field value if set, zero value otherwise.
-func (o *Run) GetRepoSizeBytes() int32 {
+func (o *Run) GetRepoSizeBytes() uint64 {
 	if o == nil || IsNil(o.RepoSizeBytes) {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 	return *o.RepoSizeBytes
@@ -227,7 +227,7 @@ func (o *Run) GetRepoSizeBytes() int32 {
 
 // GetRepoSizeBytesOk returns a tuple with the RepoSizeBytes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Run) GetRepoSizeBytesOk() (*int32, bool) {
+func (o *Run) GetRepoSizeBytesOk() (*uint64, bool) {
 	if o == nil || IsNil(o.RepoSizeBytes) {
 		return nil, false
 	}
@@ -243,8 +243,8 @@ func (o *Run) HasRepoSizeBytes() bool {
 	return false
 }
 
-// SetRepoSizeBytes gets a reference to the given int32 and assigns it to the RepoSizeBytes field.
-func (o *Run) SetRepoSizeBytes(v int32) {
+// SetRepoSizeBytes gets a reference to the given uint64 and assigns it to the RepoSizeBytes field.
+func (o *Run) SetRepoSizeBytes(v uint64) {
 	o.RepoSizeBytes = &v
 }
 

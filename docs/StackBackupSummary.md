@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **LatestRun** | Pointer to [**NullableRunSummary**](RunSummary.md) |  | [optional] 
-**RepoSizeBytes** | Pointer to **int32** |  | [optional] 
+**RepoSizeBytes** | Pointer to **uint64** |  | [optional] 
 **RunCount** | **int32** |  | 
 **StackExists** | **bool** |  | 
 **StackName** | **string** |  | 
@@ -66,20 +66,20 @@ HasLatestRun returns a boolean if a field has been set.
 UnsetLatestRun ensures that no value is present for LatestRun, not even an explicit nil
 ### GetRepoSizeBytes
 
-`func (o *StackBackupSummary) GetRepoSizeBytes() int32`
+`func (o *StackBackupSummary) GetRepoSizeBytes() uint64`
 
 GetRepoSizeBytes returns the RepoSizeBytes field if non-nil, zero value otherwise.
 
 ### GetRepoSizeBytesOk
 
-`func (o *StackBackupSummary) GetRepoSizeBytesOk() (*int32, bool)`
+`func (o *StackBackupSummary) GetRepoSizeBytesOk() (*uint64, bool)`
 
 GetRepoSizeBytesOk returns a tuple with the RepoSizeBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRepoSizeBytes
 
-`func (o *StackBackupSummary) SetRepoSizeBytes(v int32)`
+`func (o *StackBackupSummary) SetRepoSizeBytes(v uint64)`
 
 SetRepoSizeBytes sets RepoSizeBytes field to given value.
 

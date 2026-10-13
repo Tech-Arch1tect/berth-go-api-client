@@ -7388,6 +7388,7 @@ components:
         name:
           type: string
         size:
+          format: uint64
           minimum: 0
           type: integer
         type:
@@ -7743,9 +7744,11 @@ components:
         volume_name: volume_name
       properties:
         bytes_added:
+          format: uint64
           minimum: 0
           type: integer
         bytes_processed:
+          format: uint64
           minimum: 0
           type: integer
         duration_secs:
@@ -7757,12 +7760,15 @@ components:
             type: string
           type: array
         files_changed:
+          format: uint64
           minimum: 0
           type: integer
         files_new:
+          format: uint64
           minimum: 0
           type: integer
         files_unmodified:
+          format: uint64
           minimum: 0
           type: integer
         id:
@@ -8393,21 +8399,25 @@ components:
         state: state
       properties:
         block_read_bytes:
+          format: uint64
           minimum: 0
           type: integer
         block_read_bytes_per_second:
           nullable: true
           type: number
         block_read_ops:
+          format: uint64
           minimum: 0
           type: integer
         block_write_bytes:
+          format: uint64
           minimum: 0
           type: integer
         block_write_bytes_per_second:
           nullable: true
           type: number
         block_write_ops:
+          format: uint64
           minimum: 0
           type: integer
         cpu_percent_of_host:
@@ -8419,6 +8429,7 @@ components:
         cpu_quota_cores:
           type: number
         cpu_system_time:
+          format: uint64
           minimum: 0
           type: integer
         cpu_throttled_percent:
@@ -8428,27 +8439,35 @@ components:
           nullable: true
           type: number
         cpu_user_time:
+          format: uint64
           minimum: 0
           type: integer
         memory_anon:
+          format: uint64
           minimum: 0
           type: integer
         memory_current:
+          format: uint64
           minimum: 0
           type: integer
         memory_file:
+          format: uint64
           minimum: 0
           type: integer
         memory_inactive_file:
+          format: uint64
           minimum: 0
           type: integer
         memory_limit:
+          format: uint64
           minimum: 0
           type: integer
         memory_limit_hits:
+          format: uint64
           minimum: 0
           type: integer
         memory_peak:
+          format: uint64
           minimum: 0
           type: integer
         memory_percent_of_host:
@@ -8458,38 +8477,47 @@ components:
           nullable: true
           type: number
         memory_swap:
+          format: uint64
           minimum: 0
           type: integer
         memory_working_set:
+          format: uint64
           minimum: 0
           type: integer
         name:
           type: string
         network_rx_bytes:
+          format: uint64
           minimum: 0
           type: integer
         network_rx_bytes_per_second:
           nullable: true
           type: number
         network_rx_packets:
+          format: uint64
           minimum: 0
           type: integer
         network_tx_bytes:
+          format: uint64
           minimum: 0
           type: integer
         network_tx_bytes_per_second:
           nullable: true
           type: number
         network_tx_packets:
+          format: uint64
           minimum: 0
           type: integer
         oom_kills:
+          format: uint64
           minimum: 0
           type: integer
         page_faults:
+          format: uint64
           minimum: 0
           type: integer
         page_major_faults:
+          format: uint64
           minimum: 0
           type: integer
         service_name:
@@ -9944,6 +9972,7 @@ components:
         interval:
           type: string
         retries:
+          format: uint64
           minimum: 0
           nullable: true
           type: integer
@@ -9997,9 +10026,11 @@ components:
         load_5:
           type: number
         memory_available:
+          format: uint64
           minimum: 0
           type: integer
         memory_total:
+          format: uint64
           minimum: 0
           type: integer
       required:
@@ -17661,6 +17692,7 @@ components:
         label:
           type: string
         repo_size_bytes:
+          format: uint64
           minimum: 0
           type: integer
         restic_version:
@@ -17707,6 +17739,7 @@ components:
         verified: true
       properties:
         added_bytes:
+          format: uint64
           minimum: 0
           type: integer
         component_count:
@@ -17722,9 +17755,11 @@ components:
         label:
           type: string
         repo_size_bytes:
+          format: uint64
           minimum: 0
           type: integer
         size_bytes:
+          format: uint64
           minimum: 0
           type: integer
         stack_name:
@@ -18961,6 +18996,7 @@ components:
           - $ref: "#/components/schemas/RunSummary"
           nullable: true
         repo_size_bytes:
+          format: uint64
           minimum: 0
           type: integer
         run_count:

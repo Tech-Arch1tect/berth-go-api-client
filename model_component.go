@@ -21,14 +21,14 @@ var _ MappedNullable = &Component{}
 
 // Component struct for Component
 type Component struct {
-	BytesAdded int32 `json:"bytes_added"`
-	BytesProcessed int32 `json:"bytes_processed"`
+	BytesAdded uint64 `json:"bytes_added"`
+	BytesProcessed uint64 `json:"bytes_processed"`
 	DurationSecs float32 `json:"duration_secs"`
 	Error *string `json:"error,omitempty"`
 	Excludes []string `json:"excludes,omitempty"`
-	FilesChanged int32 `json:"files_changed"`
-	FilesNew int32 `json:"files_new"`
-	FilesUnmodified int32 `json:"files_unmodified"`
+	FilesChanged uint64 `json:"files_changed"`
+	FilesNew uint64 `json:"files_new"`
+	FilesUnmodified uint64 `json:"files_unmodified"`
 	Id string `json:"id"`
 	Kind string `json:"kind"`
 	Service *string `json:"service,omitempty"`
@@ -44,7 +44,7 @@ type _Component Component
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewComponent(bytesAdded int32, bytesProcessed int32, durationSecs float32, filesChanged int32, filesNew int32, filesUnmodified int32, id string, kind string) *Component {
+func NewComponent(bytesAdded uint64, bytesProcessed uint64, durationSecs float32, filesChanged uint64, filesNew uint64, filesUnmodified uint64, id string, kind string) *Component {
 	this := Component{}
 	this.BytesAdded = bytesAdded
 	this.BytesProcessed = bytesProcessed
@@ -66,9 +66,9 @@ func NewComponentWithDefaults() *Component {
 }
 
 // GetBytesAdded returns the BytesAdded field value
-func (o *Component) GetBytesAdded() int32 {
+func (o *Component) GetBytesAdded() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -77,7 +77,7 @@ func (o *Component) GetBytesAdded() int32 {
 
 // GetBytesAddedOk returns a tuple with the BytesAdded field value
 // and a boolean to check if the value has been set.
-func (o *Component) GetBytesAddedOk() (*int32, bool) {
+func (o *Component) GetBytesAddedOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -85,14 +85,14 @@ func (o *Component) GetBytesAddedOk() (*int32, bool) {
 }
 
 // SetBytesAdded sets field value
-func (o *Component) SetBytesAdded(v int32) {
+func (o *Component) SetBytesAdded(v uint64) {
 	o.BytesAdded = v
 }
 
 // GetBytesProcessed returns the BytesProcessed field value
-func (o *Component) GetBytesProcessed() int32 {
+func (o *Component) GetBytesProcessed() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -101,7 +101,7 @@ func (o *Component) GetBytesProcessed() int32 {
 
 // GetBytesProcessedOk returns a tuple with the BytesProcessed field value
 // and a boolean to check if the value has been set.
-func (o *Component) GetBytesProcessedOk() (*int32, bool) {
+func (o *Component) GetBytesProcessedOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -109,7 +109,7 @@ func (o *Component) GetBytesProcessedOk() (*int32, bool) {
 }
 
 // SetBytesProcessed sets field value
-func (o *Component) SetBytesProcessed(v int32) {
+func (o *Component) SetBytesProcessed(v uint64) {
 	o.BytesProcessed = v
 }
 
@@ -202,9 +202,9 @@ func (o *Component) SetExcludes(v []string) {
 }
 
 // GetFilesChanged returns the FilesChanged field value
-func (o *Component) GetFilesChanged() int32 {
+func (o *Component) GetFilesChanged() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -213,7 +213,7 @@ func (o *Component) GetFilesChanged() int32 {
 
 // GetFilesChangedOk returns a tuple with the FilesChanged field value
 // and a boolean to check if the value has been set.
-func (o *Component) GetFilesChangedOk() (*int32, bool) {
+func (o *Component) GetFilesChangedOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -221,14 +221,14 @@ func (o *Component) GetFilesChangedOk() (*int32, bool) {
 }
 
 // SetFilesChanged sets field value
-func (o *Component) SetFilesChanged(v int32) {
+func (o *Component) SetFilesChanged(v uint64) {
 	o.FilesChanged = v
 }
 
 // GetFilesNew returns the FilesNew field value
-func (o *Component) GetFilesNew() int32 {
+func (o *Component) GetFilesNew() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -237,7 +237,7 @@ func (o *Component) GetFilesNew() int32 {
 
 // GetFilesNewOk returns a tuple with the FilesNew field value
 // and a boolean to check if the value has been set.
-func (o *Component) GetFilesNewOk() (*int32, bool) {
+func (o *Component) GetFilesNewOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -245,14 +245,14 @@ func (o *Component) GetFilesNewOk() (*int32, bool) {
 }
 
 // SetFilesNew sets field value
-func (o *Component) SetFilesNew(v int32) {
+func (o *Component) SetFilesNew(v uint64) {
 	o.FilesNew = v
 }
 
 // GetFilesUnmodified returns the FilesUnmodified field value
-func (o *Component) GetFilesUnmodified() int32 {
+func (o *Component) GetFilesUnmodified() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -261,7 +261,7 @@ func (o *Component) GetFilesUnmodified() int32 {
 
 // GetFilesUnmodifiedOk returns a tuple with the FilesUnmodified field value
 // and a boolean to check if the value has been set.
-func (o *Component) GetFilesUnmodifiedOk() (*int32, bool) {
+func (o *Component) GetFilesUnmodifiedOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -269,7 +269,7 @@ func (o *Component) GetFilesUnmodifiedOk() (*int32, bool) {
 }
 
 // SetFilesUnmodified sets field value
-func (o *Component) SetFilesUnmodified(v int32) {
+func (o *Component) SetFilesUnmodified(v uint64) {
 	o.FilesUnmodified = v
 }
 

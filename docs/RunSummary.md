@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AddedBytes** | **int32** |  | 
+**AddedBytes** | **uint64** |  | 
 **ComponentCount** | **int32** |  | 
 **ComponentsWithErrors** | **int32** |  | 
 **FinishedAt** | Pointer to **NullableTime** |  | [optional] 
 **Id** | **string** |  | 
 **Label** | Pointer to **string** |  | [optional] 
-**RepoSizeBytes** | Pointer to **int32** |  | [optional] 
-**SizeBytes** | **int32** |  | 
+**RepoSizeBytes** | Pointer to **uint64** |  | [optional] 
+**SizeBytes** | **uint64** |  | 
 **StackName** | **string** |  | 
 **StartedAt** | **time.Time** |  | 
 **Status** | **string** |  | 
@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewRunSummary
 
-`func NewRunSummary(addedBytes int32, componentCount int32, componentsWithErrors int32, id string, sizeBytes int32, stackName string, startedAt time.Time, status string, ) *RunSummary`
+`func NewRunSummary(addedBytes uint64, componentCount int32, componentsWithErrors int32, id string, sizeBytes uint64, stackName string, startedAt time.Time, status string, ) *RunSummary`
 
 NewRunSummary instantiates a new RunSummary object
 This constructor will assign default values to properties that have it defined,
@@ -39,20 +39,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAddedBytes
 
-`func (o *RunSummary) GetAddedBytes() int32`
+`func (o *RunSummary) GetAddedBytes() uint64`
 
 GetAddedBytes returns the AddedBytes field if non-nil, zero value otherwise.
 
 ### GetAddedBytesOk
 
-`func (o *RunSummary) GetAddedBytesOk() (*int32, bool)`
+`func (o *RunSummary) GetAddedBytesOk() (*uint64, bool)`
 
 GetAddedBytesOk returns a tuple with the AddedBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAddedBytes
 
-`func (o *RunSummary) SetAddedBytes(v int32)`
+`func (o *RunSummary) SetAddedBytes(v uint64)`
 
 SetAddedBytes sets AddedBytes field to given value.
 
@@ -179,20 +179,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetRepoSizeBytes
 
-`func (o *RunSummary) GetRepoSizeBytes() int32`
+`func (o *RunSummary) GetRepoSizeBytes() uint64`
 
 GetRepoSizeBytes returns the RepoSizeBytes field if non-nil, zero value otherwise.
 
 ### GetRepoSizeBytesOk
 
-`func (o *RunSummary) GetRepoSizeBytesOk() (*int32, bool)`
+`func (o *RunSummary) GetRepoSizeBytesOk() (*uint64, bool)`
 
 GetRepoSizeBytesOk returns a tuple with the RepoSizeBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRepoSizeBytes
 
-`func (o *RunSummary) SetRepoSizeBytes(v int32)`
+`func (o *RunSummary) SetRepoSizeBytes(v uint64)`
 
 SetRepoSizeBytes sets RepoSizeBytes field to given value.
 
@@ -204,20 +204,20 @@ HasRepoSizeBytes returns a boolean if a field has been set.
 
 ### GetSizeBytes
 
-`func (o *RunSummary) GetSizeBytes() int32`
+`func (o *RunSummary) GetSizeBytes() uint64`
 
 GetSizeBytes returns the SizeBytes field if non-nil, zero value otherwise.
 
 ### GetSizeBytesOk
 
-`func (o *RunSummary) GetSizeBytesOk() (*int32, bool)`
+`func (o *RunSummary) GetSizeBytesOk() (*uint64, bool)`
 
 GetSizeBytesOk returns a tuple with the SizeBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSizeBytes
 
-`func (o *RunSummary) SetSizeBytes(v int32)`
+`func (o *RunSummary) SetSizeBytes(v uint64)`
 
 SetSizeBytes sets SizeBytes field to given value.
 

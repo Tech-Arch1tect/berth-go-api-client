@@ -24,7 +24,7 @@ var _ MappedNullable = &BackupFileEntry{}
 type BackupFileEntry struct {
 	Mtime time.Time `json:"mtime"`
 	Name string `json:"name"`
-	Size int32 `json:"size"`
+	Size uint64 `json:"size"`
 	Type string `json:"type"`
 }
 
@@ -34,7 +34,7 @@ type _BackupFileEntry BackupFileEntry
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBackupFileEntry(mtime time.Time, name string, size int32, type_ string) *BackupFileEntry {
+func NewBackupFileEntry(mtime time.Time, name string, size uint64, type_ string) *BackupFileEntry {
 	this := BackupFileEntry{}
 	this.Mtime = mtime
 	this.Name = name
@@ -100,9 +100,9 @@ func (o *BackupFileEntry) SetName(v string) {
 }
 
 // GetSize returns the Size field value
-func (o *BackupFileEntry) GetSize() int32 {
+func (o *BackupFileEntry) GetSize() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -111,7 +111,7 @@ func (o *BackupFileEntry) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *BackupFileEntry) GetSizeOk() (*int32, bool) {
+func (o *BackupFileEntry) GetSizeOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -119,7 +119,7 @@ func (o *BackupFileEntry) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *BackupFileEntry) SetSize(v int32) {
+func (o *BackupFileEntry) SetSize(v uint64) {
 	o.Size = v
 }
 

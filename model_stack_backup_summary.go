@@ -22,7 +22,7 @@ var _ MappedNullable = &StackBackupSummary{}
 // StackBackupSummary struct for StackBackupSummary
 type StackBackupSummary struct {
 	LatestRun NullableRunSummary `json:"latest_run,omitempty"`
-	RepoSizeBytes *int32 `json:"repo_size_bytes,omitempty"`
+	RepoSizeBytes *uint64 `json:"repo_size_bytes,omitempty"`
 	RunCount int32 `json:"run_count"`
 	StackExists bool `json:"stack_exists"`
 	StackName string `json:"stack_name"`
@@ -93,9 +93,9 @@ func (o *StackBackupSummary) UnsetLatestRun() {
 }
 
 // GetRepoSizeBytes returns the RepoSizeBytes field value if set, zero value otherwise.
-func (o *StackBackupSummary) GetRepoSizeBytes() int32 {
+func (o *StackBackupSummary) GetRepoSizeBytes() uint64 {
 	if o == nil || IsNil(o.RepoSizeBytes) {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 	return *o.RepoSizeBytes
@@ -103,7 +103,7 @@ func (o *StackBackupSummary) GetRepoSizeBytes() int32 {
 
 // GetRepoSizeBytesOk returns a tuple with the RepoSizeBytes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *StackBackupSummary) GetRepoSizeBytesOk() (*int32, bool) {
+func (o *StackBackupSummary) GetRepoSizeBytesOk() (*uint64, bool) {
 	if o == nil || IsNil(o.RepoSizeBytes) {
 		return nil, false
 	}
@@ -119,8 +119,8 @@ func (o *StackBackupSummary) HasRepoSizeBytes() bool {
 	return false
 }
 
-// SetRepoSizeBytes gets a reference to the given int32 and assigns it to the RepoSizeBytes field.
-func (o *StackBackupSummary) SetRepoSizeBytes(v int32) {
+// SetRepoSizeBytes gets a reference to the given uint64 and assigns it to the RepoSizeBytes field.
+func (o *StackBackupSummary) SetRepoSizeBytes(v uint64) {
 	o.RepoSizeBytes = &v
 }
 

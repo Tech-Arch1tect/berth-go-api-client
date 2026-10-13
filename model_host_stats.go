@@ -25,8 +25,8 @@ type HostStats struct {
 	Load1 float32 `json:"load_1"`
 	Load15 float32 `json:"load_15"`
 	Load5 float32 `json:"load_5"`
-	MemoryAvailable int32 `json:"memory_available"`
-	MemoryTotal int32 `json:"memory_total"`
+	MemoryAvailable uint64 `json:"memory_available"`
+	MemoryTotal uint64 `json:"memory_total"`
 }
 
 type _HostStats HostStats
@@ -35,7 +35,7 @@ type _HostStats HostStats
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHostStats(cpuCores int32, load1 float32, load15 float32, load5 float32, memoryAvailable int32, memoryTotal int32) *HostStats {
+func NewHostStats(cpuCores int32, load1 float32, load15 float32, load5 float32, memoryAvailable uint64, memoryTotal uint64) *HostStats {
 	this := HostStats{}
 	this.CpuCores = cpuCores
 	this.Load1 = load1
@@ -151,9 +151,9 @@ func (o *HostStats) SetLoad5(v float32) {
 }
 
 // GetMemoryAvailable returns the MemoryAvailable field value
-func (o *HostStats) GetMemoryAvailable() int32 {
+func (o *HostStats) GetMemoryAvailable() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -162,7 +162,7 @@ func (o *HostStats) GetMemoryAvailable() int32 {
 
 // GetMemoryAvailableOk returns a tuple with the MemoryAvailable field value
 // and a boolean to check if the value has been set.
-func (o *HostStats) GetMemoryAvailableOk() (*int32, bool) {
+func (o *HostStats) GetMemoryAvailableOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -170,14 +170,14 @@ func (o *HostStats) GetMemoryAvailableOk() (*int32, bool) {
 }
 
 // SetMemoryAvailable sets field value
-func (o *HostStats) SetMemoryAvailable(v int32) {
+func (o *HostStats) SetMemoryAvailable(v uint64) {
 	o.MemoryAvailable = v
 }
 
 // GetMemoryTotal returns the MemoryTotal field value
-func (o *HostStats) GetMemoryTotal() int32 {
+func (o *HostStats) GetMemoryTotal() uint64 {
 	if o == nil {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 
@@ -186,7 +186,7 @@ func (o *HostStats) GetMemoryTotal() int32 {
 
 // GetMemoryTotalOk returns a tuple with the MemoryTotal field value
 // and a boolean to check if the value has been set.
-func (o *HostStats) GetMemoryTotalOk() (*int32, bool) {
+func (o *HostStats) GetMemoryTotalOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -194,7 +194,7 @@ func (o *HostStats) GetMemoryTotalOk() (*int32, bool) {
 }
 
 // SetMemoryTotal sets field value
-func (o *HostStats) SetMemoryTotal(v int32) {
+func (o *HostStats) SetMemoryTotal(v uint64) {
 	o.MemoryTotal = v
 }
 

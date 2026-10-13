@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BytesAdded** | **int32** |  | 
-**BytesProcessed** | **int32** |  | 
+**BytesAdded** | **uint64** |  | 
+**BytesProcessed** | **uint64** |  | 
 **DurationSecs** | **float32** |  | 
 **Error** | Pointer to **string** |  | [optional] 
 **Excludes** | Pointer to **[]string** |  | [optional] 
-**FilesChanged** | **int32** |  | 
-**FilesNew** | **int32** |  | 
-**FilesUnmodified** | **int32** |  | 
+**FilesChanged** | **uint64** |  | 
+**FilesNew** | **uint64** |  | 
+**FilesUnmodified** | **uint64** |  | 
 **Id** | **string** |  | 
 **Kind** | **string** |  | 
 **Service** | Pointer to **string** |  | [optional] 
@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewComponent
 
-`func NewComponent(bytesAdded int32, bytesProcessed int32, durationSecs float32, filesChanged int32, filesNew int32, filesUnmodified int32, id string, kind string, ) *Component`
+`func NewComponent(bytesAdded uint64, bytesProcessed uint64, durationSecs float32, filesChanged uint64, filesNew uint64, filesUnmodified uint64, id string, kind string, ) *Component`
 
 NewComponent instantiates a new Component object
 This constructor will assign default values to properties that have it defined,
@@ -41,40 +41,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetBytesAdded
 
-`func (o *Component) GetBytesAdded() int32`
+`func (o *Component) GetBytesAdded() uint64`
 
 GetBytesAdded returns the BytesAdded field if non-nil, zero value otherwise.
 
 ### GetBytesAddedOk
 
-`func (o *Component) GetBytesAddedOk() (*int32, bool)`
+`func (o *Component) GetBytesAddedOk() (*uint64, bool)`
 
 GetBytesAddedOk returns a tuple with the BytesAdded field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBytesAdded
 
-`func (o *Component) SetBytesAdded(v int32)`
+`func (o *Component) SetBytesAdded(v uint64)`
 
 SetBytesAdded sets BytesAdded field to given value.
 
 
 ### GetBytesProcessed
 
-`func (o *Component) GetBytesProcessed() int32`
+`func (o *Component) GetBytesProcessed() uint64`
 
 GetBytesProcessed returns the BytesProcessed field if non-nil, zero value otherwise.
 
 ### GetBytesProcessedOk
 
-`func (o *Component) GetBytesProcessedOk() (*int32, bool)`
+`func (o *Component) GetBytesProcessedOk() (*uint64, bool)`
 
 GetBytesProcessedOk returns a tuple with the BytesProcessed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBytesProcessed
 
-`func (o *Component) SetBytesProcessed(v int32)`
+`func (o *Component) SetBytesProcessed(v uint64)`
 
 SetBytesProcessed sets BytesProcessed field to given value.
 
@@ -151,60 +151,60 @@ HasExcludes returns a boolean if a field has been set.
 
 ### GetFilesChanged
 
-`func (o *Component) GetFilesChanged() int32`
+`func (o *Component) GetFilesChanged() uint64`
 
 GetFilesChanged returns the FilesChanged field if non-nil, zero value otherwise.
 
 ### GetFilesChangedOk
 
-`func (o *Component) GetFilesChangedOk() (*int32, bool)`
+`func (o *Component) GetFilesChangedOk() (*uint64, bool)`
 
 GetFilesChangedOk returns a tuple with the FilesChanged field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFilesChanged
 
-`func (o *Component) SetFilesChanged(v int32)`
+`func (o *Component) SetFilesChanged(v uint64)`
 
 SetFilesChanged sets FilesChanged field to given value.
 
 
 ### GetFilesNew
 
-`func (o *Component) GetFilesNew() int32`
+`func (o *Component) GetFilesNew() uint64`
 
 GetFilesNew returns the FilesNew field if non-nil, zero value otherwise.
 
 ### GetFilesNewOk
 
-`func (o *Component) GetFilesNewOk() (*int32, bool)`
+`func (o *Component) GetFilesNewOk() (*uint64, bool)`
 
 GetFilesNewOk returns a tuple with the FilesNew field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFilesNew
 
-`func (o *Component) SetFilesNew(v int32)`
+`func (o *Component) SetFilesNew(v uint64)`
 
 SetFilesNew sets FilesNew field to given value.
 
 
 ### GetFilesUnmodified
 
-`func (o *Component) GetFilesUnmodified() int32`
+`func (o *Component) GetFilesUnmodified() uint64`
 
 GetFilesUnmodified returns the FilesUnmodified field if non-nil, zero value otherwise.
 
 ### GetFilesUnmodifiedOk
 
-`func (o *Component) GetFilesUnmodifiedOk() (*int32, bool)`
+`func (o *Component) GetFilesUnmodifiedOk() (*uint64, bool)`
 
 GetFilesUnmodifiedOk returns a tuple with the FilesUnmodified field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFilesUnmodified
 
-`func (o *Component) SetFilesUnmodified(v int32)`
+`func (o *Component) SetFilesUnmodified(v uint64)`
 
 SetFilesUnmodified sets FilesUnmodified field to given value.
 

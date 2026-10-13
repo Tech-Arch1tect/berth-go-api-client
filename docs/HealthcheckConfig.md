@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Disable** | Pointer to **bool** |  | [optional] 
 **Interval** | Pointer to **string** |  | [optional] 
-**Retries** | Pointer to **NullableInt32** |  | [optional] 
+**Retries** | Pointer to **NullableUint64** |  | [optional] 
 **StartInterval** | Pointer to **string** |  | [optional] 
 **StartPeriod** | Pointer to **string** |  | [optional] 
 **Test** | Pointer to **[]string** |  | [optional] 
@@ -83,20 +83,20 @@ HasInterval returns a boolean if a field has been set.
 
 ### GetRetries
 
-`func (o *HealthcheckConfig) GetRetries() int32`
+`func (o *HealthcheckConfig) GetRetries() uint64`
 
 GetRetries returns the Retries field if non-nil, zero value otherwise.
 
 ### GetRetriesOk
 
-`func (o *HealthcheckConfig) GetRetriesOk() (*int32, bool)`
+`func (o *HealthcheckConfig) GetRetriesOk() (*uint64, bool)`
 
 GetRetriesOk returns a tuple with the Retries field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRetries
 
-`func (o *HealthcheckConfig) SetRetries(v int32)`
+`func (o *HealthcheckConfig) SetRetries(v uint64)`
 
 SetRetries sets Retries field to given value.
 

@@ -21,7 +21,7 @@ var _ MappedNullable = &HealthcheckConfig{}
 type HealthcheckConfig struct {
 	Disable *bool `json:"disable,omitempty"`
 	Interval *string `json:"interval,omitempty"`
-	Retries NullableInt32 `json:"retries,omitempty"`
+	Retries NullableUint64 `json:"retries,omitempty"`
 	StartInterval *string `json:"start_interval,omitempty"`
 	StartPeriod *string `json:"start_period,omitempty"`
 	Test []string `json:"test,omitempty"`
@@ -110,9 +110,9 @@ func (o *HealthcheckConfig) SetInterval(v string) {
 }
 
 // GetRetries returns the Retries field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *HealthcheckConfig) GetRetries() int32 {
+func (o *HealthcheckConfig) GetRetries() uint64 {
 	if o == nil || IsNil(o.Retries.Get()) {
-		var ret int32
+		var ret uint64
 		return ret
 	}
 	return *o.Retries.Get()
@@ -121,7 +121,7 @@ func (o *HealthcheckConfig) GetRetries() int32 {
 // GetRetriesOk returns a tuple with the Retries field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *HealthcheckConfig) GetRetriesOk() (*int32, bool) {
+func (o *HealthcheckConfig) GetRetriesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -137,8 +137,8 @@ func (o *HealthcheckConfig) HasRetries() bool {
 	return false
 }
 
-// SetRetries gets a reference to the given NullableInt32 and assigns it to the Retries field.
-func (o *HealthcheckConfig) SetRetries(v int32) {
+// SetRetries gets a reference to the given NullableUint64 and assigns it to the Retries field.
+func (o *HealthcheckConfig) SetRetries(v uint64) {
 	o.Retries.Set(&v)
 }
 // SetRetriesNil sets the value for Retries to be an explicit nil

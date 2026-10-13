@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Mtime** | **time.Time** |  | 
 **Name** | **string** |  | 
-**Size** | **int32** |  | 
+**Size** | **uint64** |  | 
 **Type** | **string** |  | 
 
 ## Methods
 
 ### NewBackupFileEntry
 
-`func NewBackupFileEntry(mtime time.Time, name string, size int32, type_ string, ) *BackupFileEntry`
+`func NewBackupFileEntry(mtime time.Time, name string, size uint64, type_ string, ) *BackupFileEntry`
 
 NewBackupFileEntry instantiates a new BackupFileEntry object
 This constructor will assign default values to properties that have it defined,
@@ -70,20 +70,20 @@ SetName sets Name field to given value.
 
 ### GetSize
 
-`func (o *BackupFileEntry) GetSize() int32`
+`func (o *BackupFileEntry) GetSize() uint64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *BackupFileEntry) GetSizeOk() (*int32, bool)`
+`func (o *BackupFileEntry) GetSizeOk() (*uint64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *BackupFileEntry) SetSize(v int32)`
+`func (o *BackupFileEntry) SetSize(v uint64)`
 
 SetSize sets Size field to given value.
 
