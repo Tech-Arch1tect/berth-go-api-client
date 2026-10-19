@@ -8212,7 +8212,7 @@ components:
             - env
             - env
             exposed_ports:
-              key: "{}"
+              key: {}
             labels:
               key: labels
             user: user
@@ -10053,7 +10053,7 @@ components:
         - env
         - env
         exposed_ports:
-          key: "{}"
+          key: {}
         labels:
           key: labels
         user: user
@@ -10180,7 +10180,7 @@ components:
           - env
           - env
           exposed_ports:
-            key: "{}"
+            key: {}
           labels:
             key: labels
           user: user
@@ -12491,15 +12491,15 @@ components:
       example:
         compose_file: compose_file
         configs:
-          key: "{}"
+          key: {}
         networks:
-          key: "{}"
+          key: {}
         secrets:
-          key: "{}"
+          key: {}
         services:
-          key: "{}"
+          key: {}
         volumes:
-          key: "{}"
+          key: {}
       properties:
         compose_file:
           type: string
@@ -13647,7 +13647,7 @@ components:
       type: object
     Response_Empty:
       example:
-        data: "{}"
+        data: {}
         error: ""
         meta: ""
         success: true
@@ -15843,15 +15843,15 @@ components:
         data:
           compose_file: compose_file
           configs:
-            key: "{}"
+            key: {}
           networks:
-            key: "{}"
+            key: {}
           secrets:
-            key: "{}"
+            key: {}
           services:
-            key: "{}"
+            key: {}
           volumes:
-            key: "{}"
+            key: {}
         error: ""
         meta: ""
         success: true
@@ -16699,7 +16699,7 @@ components:
                 - env
                 - env
                 exposed_ports:
-                  key: "{}"
+                  key: {}
                 labels:
                   key: labels
                 user: user
@@ -16755,7 +16755,7 @@ components:
                 - env
                 - env
                 exposed_ports:
-                  key: "{}"
+                  key: {}
                 labels:
                   key: labels
                 user: user
@@ -19373,7 +19373,7 @@ components:
               - env
               - env
               exposed_ports:
-                key: "{}"
+                key: {}
               labels:
                 key: labels
               user: user
@@ -19429,7 +19429,7 @@ components:
               - env
               - env
               exposed_ports:
-                key: "{}"
+                key: {}
               labels:
                 key: labels
               user: user
