@@ -36,7 +36,6 @@ type OperationLogInfo struct {
 	OperationId string `json:"operation_id"`
 	Options *string `json:"options,omitempty"`
 	PartialDurationMs NullableInt64 `json:"partial_duration_ms,omitempty"`
-	Server Server `json:"server"`
 	ServerId int32 `json:"server_id"`
 	ServerName string `json:"server_name"`
 	Services *string `json:"services,omitempty"`
@@ -47,7 +46,6 @@ type OperationLogInfo struct {
 	Summary *string `json:"summary,omitempty"`
 	TriggerSource string `json:"trigger_source"`
 	UpdatedAt time.Time `json:"updated_at"`
-	User User `json:"user"`
 	UserId int32 `json:"user_id"`
 	UserName string `json:"user_name"`
 }
@@ -58,7 +56,7 @@ type _OperationLogInfo OperationLogInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOperationLogInfo(command string, createdAt time.Time, formattedDate string, id int32, isIncomplete bool, messageCount int64, operationId string, server Server, serverId int32, serverName string, stackName string, triggerSource string, updatedAt time.Time, user User, userId int32, userName string) *OperationLogInfo {
+func NewOperationLogInfo(command string, createdAt time.Time, formattedDate string, id int32, isIncomplete bool, messageCount int64, operationId string, serverId int32, serverName string, stackName string, triggerSource string, updatedAt time.Time, userId int32, userName string) *OperationLogInfo {
 	this := OperationLogInfo{}
 	this.Command = command
 	this.CreatedAt = createdAt
@@ -67,13 +65,11 @@ func NewOperationLogInfo(command string, createdAt time.Time, formattedDate stri
 	this.IsIncomplete = isIncomplete
 	this.MessageCount = messageCount
 	this.OperationId = operationId
-	this.Server = server
 	this.ServerId = serverId
 	this.ServerName = serverName
 	this.StackName = stackName
 	this.TriggerSource = triggerSource
 	this.UpdatedAt = updatedAt
-	this.User = user
 	this.UserId = userId
 	this.UserName = userName
 	return &this
@@ -529,30 +525,6 @@ func (o *OperationLogInfo) UnsetPartialDurationMs() {
 	o.PartialDurationMs.Unset()
 }
 
-// GetServer returns the Server field value
-func (o *OperationLogInfo) GetServer() Server {
-	if o == nil {
-		var ret Server
-		return ret
-	}
-
-	return o.Server
-}
-
-// GetServerOk returns a tuple with the Server field value
-// and a boolean to check if the value has been set.
-func (o *OperationLogInfo) GetServerOk() (*Server, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Server, true
-}
-
-// SetServer sets field value
-func (o *OperationLogInfo) SetServer(v Server) {
-	o.Server = v
-}
-
 // GetServerId returns the ServerId field value
 func (o *OperationLogInfo) GetServerId() int32 {
 	if o == nil {
@@ -843,30 +815,6 @@ func (o *OperationLogInfo) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
-// GetUser returns the User field value
-func (o *OperationLogInfo) GetUser() User {
-	if o == nil {
-		var ret User
-		return ret
-	}
-
-	return o.User
-}
-
-// GetUserOk returns a tuple with the User field value
-// and a boolean to check if the value has been set.
-func (o *OperationLogInfo) GetUserOk() (*User, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.User, true
-}
-
-// SetUser sets field value
-func (o *OperationLogInfo) SetUser(v User) {
-	o.User = v
-}
-
 // GetUserId returns the UserId field value
 func (o *OperationLogInfo) GetUserId() int32 {
 	if o == nil {
@@ -953,7 +901,6 @@ func (o OperationLogInfo) ToMap() (map[string]interface{}, error) {
 	if o.PartialDurationMs.IsSet() {
 		toSerialize["partial_duration_ms"] = o.PartialDurationMs.Get()
 	}
-	toSerialize["server"] = o.Server
 	toSerialize["server_id"] = o.ServerId
 	toSerialize["server_name"] = o.ServerName
 	if !IsNil(o.Services) {
@@ -974,7 +921,6 @@ func (o OperationLogInfo) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["trigger_source"] = o.TriggerSource
 	toSerialize["updated_at"] = o.UpdatedAt
-	toSerialize["user"] = o.User
 	toSerialize["user_id"] = o.UserId
 	toSerialize["user_name"] = o.UserName
 	return toSerialize, nil
@@ -992,13 +938,11 @@ func (o *OperationLogInfo) UnmarshalJSON(data []byte) (err error) {
 		"is_incomplete",
 		"message_count",
 		"operation_id",
-		"server",
 		"server_id",
 		"server_name",
 		"stack_name",
 		"trigger_source",
 		"updated_at",
-		"user",
 		"user_id",
 		"user_name",
 	}

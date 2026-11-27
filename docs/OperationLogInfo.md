@@ -18,7 +18,6 @@ Name | Type | Description | Notes
 **OperationId** | **string** |  | 
 **Options** | Pointer to **string** |  | [optional] 
 **PartialDurationMs** | Pointer to **NullableInt64** |  | [optional] 
-**Server** | [**Server**](Server.md) |  | 
 **ServerId** | **int32** |  | 
 **ServerName** | **string** |  | 
 **Services** | Pointer to **string** |  | [optional] 
@@ -29,7 +28,6 @@ Name | Type | Description | Notes
 **Summary** | Pointer to **string** |  | [optional] 
 **TriggerSource** | **string** |  | 
 **UpdatedAt** | **time.Time** |  | 
-**User** | [**User**](User.md) |  | 
 **UserId** | **int32** |  | 
 **UserName** | **string** |  | 
 
@@ -37,7 +35,7 @@ Name | Type | Description | Notes
 
 ### NewOperationLogInfo
 
-`func NewOperationLogInfo(command string, createdAt time.Time, formattedDate string, id int32, isIncomplete bool, messageCount int64, operationId string, server Server, serverId int32, serverName string, stackName string, triggerSource string, updatedAt time.Time, user User, userId int32, userName string, ) *OperationLogInfo`
+`func NewOperationLogInfo(command string, createdAt time.Time, formattedDate string, id int32, isIncomplete bool, messageCount int64, operationId string, serverId int32, serverName string, stackName string, triggerSource string, updatedAt time.Time, userId int32, userName string, ) *OperationLogInfo`
 
 NewOperationLogInfo instantiates a new OperationLogInfo object
 This constructor will assign default values to properties that have it defined,
@@ -417,26 +415,6 @@ HasPartialDurationMs returns a boolean if a field has been set.
 `func (o *OperationLogInfo) UnsetPartialDurationMs()`
 
 UnsetPartialDurationMs ensures that no value is present for PartialDurationMs, not even an explicit nil
-### GetServer
-
-`func (o *OperationLogInfo) GetServer() Server`
-
-GetServer returns the Server field if non-nil, zero value otherwise.
-
-### GetServerOk
-
-`func (o *OperationLogInfo) GetServerOk() (*Server, bool)`
-
-GetServerOk returns a tuple with the Server field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetServer
-
-`func (o *OperationLogInfo) SetServer(v Server)`
-
-SetServer sets Server field to given value.
-
-
 ### GetServerId
 
 `func (o *OperationLogInfo) GetServerId() int32`
@@ -670,26 +648,6 @@ and a boolean to check if the value has been set.
 `func (o *OperationLogInfo) SetUpdatedAt(v time.Time)`
 
 SetUpdatedAt sets UpdatedAt field to given value.
-
-
-### GetUser
-
-`func (o *OperationLogInfo) GetUser() User`
-
-GetUser returns the User field if non-nil, zero value otherwise.
-
-### GetUserOk
-
-`func (o *OperationLogInfo) GetUserOk() (*User, bool)`
-
-GetUserOk returns a tuple with the User field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUser
-
-`func (o *OperationLogInfo) SetUser(v User)`
-
-SetUser sets User field to given value.
 
 
 ### GetUserId

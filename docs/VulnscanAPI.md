@@ -89,7 +89,7 @@ Name | Type | Description  | Notes
 
 ## ApiV1ServersServeridStacksStacknameVulnscanHistoryGet
 
-> ResponseGetScansHistoryData ApiV1ServersServeridStacksStacknameVulnscanHistoryGet(ctx, serverid, stackname).Execute()
+> ResponseGetScansHistoryData ApiV1ServersServeridStacksStacknameVulnscanHistoryGet(ctx, serverid, stackname).Page(page).PageSize(pageSize).Execute()
 
 Get scan history for stack
 
@@ -110,10 +110,12 @@ import (
 func main() {
 	serverid := int32(56) // int32 | Server ID
 	stackname := "stackname_example" // string | Stack name
+	page := int32(56) // int32 | Page number (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of scans per page (optional) (default to 25)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VulnscanAPI.ApiV1ServersServeridStacksStacknameVulnscanHistoryGet(context.Background(), serverid, stackname).Execute()
+	resp, r, err := apiClient.VulnscanAPI.ApiV1ServersServeridStacksStacknameVulnscanHistoryGet(context.Background(), serverid, stackname).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VulnscanAPI.ApiV1ServersServeridStacksStacknameVulnscanHistoryGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -141,6 +143,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **page** | **int32** | Page number | [default to 1]
+ **pageSize** | **int32** | Number of scans per page | [default to 25]
 
 ### Return type
 

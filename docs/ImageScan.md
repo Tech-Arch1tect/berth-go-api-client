@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **CreatedAt** | **time.Time** |  | 
 **DeletedAt** | Pointer to [**DeletedAt**](DeletedAt.md) |  | [optional] 
 **ErrorMessage** | Pointer to **string** |  | [optional] 
+**FailedImages** | Pointer to [**[]ScanImageFailure**](ScanImageFailure.md) |  | [optional] 
 **FullCoverage** | **bool** |  | 
 **Id** | **int32** |  | 
 **LastPollError** | Pointer to **string** |  | [optional] 
@@ -171,6 +172,31 @@ SetErrorMessage sets ErrorMessage field to given value.
 `func (o *ImageScan) HasErrorMessage() bool`
 
 HasErrorMessage returns a boolean if a field has been set.
+
+### GetFailedImages
+
+`func (o *ImageScan) GetFailedImages() []ScanImageFailure`
+
+GetFailedImages returns the FailedImages field if non-nil, zero value otherwise.
+
+### GetFailedImagesOk
+
+`func (o *ImageScan) GetFailedImagesOk() (*[]ScanImageFailure, bool)`
+
+GetFailedImagesOk returns a tuple with the FailedImages field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFailedImages
+
+`func (o *ImageScan) SetFailedImages(v []ScanImageFailure)`
+
+SetFailedImages sets FailedImages field to given value.
+
+### HasFailedImages
+
+`func (o *ImageScan) HasFailedImages() bool`
+
+HasFailedImages returns a boolean if a field has been set.
 
 ### GetFullCoverage
 

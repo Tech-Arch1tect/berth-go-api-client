@@ -178,6 +178,20 @@ type ApiApiV1ServersServeridStacksStacknameVulnscanHistoryGetRequest struct {
 	ApiService *VulnscanAPIService
 	serverid int32
 	stackname string
+	page *int32
+	pageSize *int32
+}
+
+// Page number
+func (r ApiApiV1ServersServeridStacksStacknameVulnscanHistoryGetRequest) Page(page int32) ApiApiV1ServersServeridStacksStacknameVulnscanHistoryGetRequest {
+	r.page = &page
+	return r
+}
+
+// Number of scans per page
+func (r ApiApiV1ServersServeridStacksStacknameVulnscanHistoryGetRequest) PageSize(pageSize int32) ApiApiV1ServersServeridStacksStacknameVulnscanHistoryGetRequest {
+	r.pageSize = &pageSize
+	return r
 }
 
 func (r ApiApiV1ServersServeridStacksStacknameVulnscanHistoryGetRequest) Execute() (*ResponseGetScansHistoryData, *http.Response, error) {
@@ -187,7 +201,7 @@ func (r ApiApiV1ServersServeridStacksStacknameVulnscanHistoryGetRequest) Execute
 /*
 ApiV1ServersServeridStacksStacknameVulnscanHistoryGet Get scan history for stack
 
-Returns all vulnerability scans for a stack with summaries. Requires stacks.read permission.
+Returns one page of a stack's vulnerability scans with summaries, newest first. Requires stacks.read permission.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param serverid Server ID
@@ -226,6 +240,20 @@ func (a *VulnscanAPIService) ApiV1ServersServeridStacksStacknameVulnscanHistoryG
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -415,6 +443,17 @@ func (a *VulnscanAPIService) ApiV1ServersServeridStacksStacknameVulnscanPostExec
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ResponseEmpty
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v ResponseEmpty

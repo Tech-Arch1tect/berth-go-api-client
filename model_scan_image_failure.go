@@ -17,47 +17,49 @@ import (
 	"fmt"
 )
 
-// checks if the Role type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &Role{}
+// checks if the ScanImageFailure type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &ScanImageFailure{}
 
-// Role struct for Role
-type Role struct {
+// ScanImageFailure struct for ScanImageFailure
+type ScanImageFailure struct {
 	CreatedAt time.Time `json:"created_at"`
 	DeletedAt *DeletedAt `json:"deleted_at,omitempty"`
-	Description string `json:"description"`
+	Error string `json:"error"`
 	Id int32 `json:"id"`
-	IsAdmin bool `json:"is_admin"`
-	Name string `json:"name"`
+	ImageName string `json:"image_name"`
+	ScanId int32 `json:"scan_id"`
+	Status string `json:"status"`
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
-type _Role Role
+type _ScanImageFailure ScanImageFailure
 
-// NewRole instantiates a new Role object
+// NewScanImageFailure instantiates a new ScanImageFailure object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRole(createdAt time.Time, description string, id int32, isAdmin bool, name string, updatedAt time.Time) *Role {
-	this := Role{}
+func NewScanImageFailure(createdAt time.Time, error_ string, id int32, imageName string, scanId int32, status string, updatedAt time.Time) *ScanImageFailure {
+	this := ScanImageFailure{}
 	this.CreatedAt = createdAt
-	this.Description = description
+	this.Error = error_
 	this.Id = id
-	this.IsAdmin = isAdmin
-	this.Name = name
+	this.ImageName = imageName
+	this.ScanId = scanId
+	this.Status = status
 	this.UpdatedAt = updatedAt
 	return &this
 }
 
-// NewRoleWithDefaults instantiates a new Role object
+// NewScanImageFailureWithDefaults instantiates a new ScanImageFailure object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewRoleWithDefaults() *Role {
-	this := Role{}
+func NewScanImageFailureWithDefaults() *ScanImageFailure {
+	this := ScanImageFailure{}
 	return &this
 }
 
 // GetCreatedAt returns the CreatedAt field value
-func (o *Role) GetCreatedAt() time.Time {
+func (o *ScanImageFailure) GetCreatedAt() time.Time {
 	if o == nil {
 		var ret time.Time
 		return ret
@@ -68,7 +70,7 @@ func (o *Role) GetCreatedAt() time.Time {
 
 // GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
-func (o *Role) GetCreatedAtOk() (*time.Time, bool) {
+func (o *ScanImageFailure) GetCreatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -76,12 +78,12 @@ func (o *Role) GetCreatedAtOk() (*time.Time, bool) {
 }
 
 // SetCreatedAt sets field value
-func (o *Role) SetCreatedAt(v time.Time) {
+func (o *ScanImageFailure) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
 }
 
 // GetDeletedAt returns the DeletedAt field value if set, zero value otherwise.
-func (o *Role) GetDeletedAt() DeletedAt {
+func (o *ScanImageFailure) GetDeletedAt() DeletedAt {
 	if o == nil || IsNil(o.DeletedAt) {
 		var ret DeletedAt
 		return ret
@@ -91,7 +93,7 @@ func (o *Role) GetDeletedAt() DeletedAt {
 
 // GetDeletedAtOk returns a tuple with the DeletedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Role) GetDeletedAtOk() (*DeletedAt, bool) {
+func (o *ScanImageFailure) GetDeletedAtOk() (*DeletedAt, bool) {
 	if o == nil || IsNil(o.DeletedAt) {
 		return nil, false
 	}
@@ -99,7 +101,7 @@ func (o *Role) GetDeletedAtOk() (*DeletedAt, bool) {
 }
 
 // HasDeletedAt returns a boolean if a field has been set.
-func (o *Role) HasDeletedAt() bool {
+func (o *ScanImageFailure) HasDeletedAt() bool {
 	if o != nil && !IsNil(o.DeletedAt) {
 		return true
 	}
@@ -108,36 +110,36 @@ func (o *Role) HasDeletedAt() bool {
 }
 
 // SetDeletedAt gets a reference to the given DeletedAt and assigns it to the DeletedAt field.
-func (o *Role) SetDeletedAt(v DeletedAt) {
+func (o *ScanImageFailure) SetDeletedAt(v DeletedAt) {
 	o.DeletedAt = &v
 }
 
-// GetDescription returns the Description field value
-func (o *Role) GetDescription() string {
+// GetError returns the Error field value
+func (o *ScanImageFailure) GetError() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Description
+	return o.Error
 }
 
-// GetDescriptionOk returns a tuple with the Description field value
+// GetErrorOk returns a tuple with the Error field value
 // and a boolean to check if the value has been set.
-func (o *Role) GetDescriptionOk() (*string, bool) {
+func (o *ScanImageFailure) GetErrorOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Description, true
+	return &o.Error, true
 }
 
-// SetDescription sets field value
-func (o *Role) SetDescription(v string) {
-	o.Description = v
+// SetError sets field value
+func (o *ScanImageFailure) SetError(v string) {
+	o.Error = v
 }
 
 // GetId returns the Id field value
-func (o *Role) GetId() int32 {
+func (o *ScanImageFailure) GetId() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -148,7 +150,7 @@ func (o *Role) GetId() int32 {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *Role) GetIdOk() (*int32, bool) {
+func (o *ScanImageFailure) GetIdOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -156,60 +158,84 @@ func (o *Role) GetIdOk() (*int32, bool) {
 }
 
 // SetId sets field value
-func (o *Role) SetId(v int32) {
+func (o *ScanImageFailure) SetId(v int32) {
 	o.Id = v
 }
 
-// GetIsAdmin returns the IsAdmin field value
-func (o *Role) GetIsAdmin() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.IsAdmin
-}
-
-// GetIsAdminOk returns a tuple with the IsAdmin field value
-// and a boolean to check if the value has been set.
-func (o *Role) GetIsAdminOk() (*bool, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.IsAdmin, true
-}
-
-// SetIsAdmin sets field value
-func (o *Role) SetIsAdmin(v bool) {
-	o.IsAdmin = v
-}
-
-// GetName returns the Name field value
-func (o *Role) GetName() string {
+// GetImageName returns the ImageName field value
+func (o *ScanImageFailure) GetImageName() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Name
+	return o.ImageName
 }
 
-// GetNameOk returns a tuple with the Name field value
+// GetImageNameOk returns a tuple with the ImageName field value
 // and a boolean to check if the value has been set.
-func (o *Role) GetNameOk() (*string, bool) {
+func (o *ScanImageFailure) GetImageNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Name, true
+	return &o.ImageName, true
 }
 
-// SetName sets field value
-func (o *Role) SetName(v string) {
-	o.Name = v
+// SetImageName sets field value
+func (o *ScanImageFailure) SetImageName(v string) {
+	o.ImageName = v
+}
+
+// GetScanId returns the ScanId field value
+func (o *ScanImageFailure) GetScanId() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ScanId
+}
+
+// GetScanIdOk returns a tuple with the ScanId field value
+// and a boolean to check if the value has been set.
+func (o *ScanImageFailure) GetScanIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ScanId, true
+}
+
+// SetScanId sets field value
+func (o *ScanImageFailure) SetScanId(v int32) {
+	o.ScanId = v
+}
+
+// GetStatus returns the Status field value
+func (o *ScanImageFailure) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ScanImageFailure) GetStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ScanImageFailure) SetStatus(v string) {
+	o.Status = v
 }
 
 // GetUpdatedAt returns the UpdatedAt field value
-func (o *Role) GetUpdatedAt() time.Time {
+func (o *ScanImageFailure) GetUpdatedAt() time.Time {
 	if o == nil {
 		var ret time.Time
 		return ret
@@ -220,7 +246,7 @@ func (o *Role) GetUpdatedAt() time.Time {
 
 // GetUpdatedAtOk returns a tuple with the UpdatedAt field value
 // and a boolean to check if the value has been set.
-func (o *Role) GetUpdatedAtOk() (*time.Time, bool) {
+func (o *ScanImageFailure) GetUpdatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -228,11 +254,11 @@ func (o *Role) GetUpdatedAtOk() (*time.Time, bool) {
 }
 
 // SetUpdatedAt sets field value
-func (o *Role) SetUpdatedAt(v time.Time) {
+func (o *ScanImageFailure) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
-func (o Role) MarshalJSON() ([]byte, error) {
+func (o ScanImageFailure) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -240,30 +266,32 @@ func (o Role) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o Role) ToMap() (map[string]interface{}, error) {
+func (o ScanImageFailure) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["created_at"] = o.CreatedAt
 	if !IsNil(o.DeletedAt) {
 		toSerialize["deleted_at"] = o.DeletedAt
 	}
-	toSerialize["description"] = o.Description
+	toSerialize["error"] = o.Error
 	toSerialize["id"] = o.Id
-	toSerialize["is_admin"] = o.IsAdmin
-	toSerialize["name"] = o.Name
+	toSerialize["image_name"] = o.ImageName
+	toSerialize["scan_id"] = o.ScanId
+	toSerialize["status"] = o.Status
 	toSerialize["updated_at"] = o.UpdatedAt
 	return toSerialize, nil
 }
 
-func (o *Role) UnmarshalJSON(data []byte) (err error) {
+func (o *ScanImageFailure) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"created_at",
-		"description",
+		"error",
 		"id",
-		"is_admin",
-		"name",
+		"image_name",
+		"scan_id",
+		"status",
 		"updated_at",
 	}
 
@@ -281,53 +309,53 @@ func (o *Role) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varRole := _Role{}
+	varScanImageFailure := _ScanImageFailure{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRole)
+	err = decoder.Decode(&varScanImageFailure)
 
 	if err != nil {
 		return err
 	}
 
-	*o = Role(varRole)
+	*o = ScanImageFailure(varScanImageFailure)
 
 	return err
 }
 
-type NullableRole struct {
-	value *Role
+type NullableScanImageFailure struct {
+	value *ScanImageFailure
 	isSet bool
 }
 
-func (v NullableRole) Get() *Role {
+func (v NullableScanImageFailure) Get() *ScanImageFailure {
 	return v.value
 }
 
-func (v *NullableRole) Set(val *Role) {
+func (v *NullableScanImageFailure) Set(val *ScanImageFailure) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableRole) IsSet() bool {
+func (v NullableScanImageFailure) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableRole) Unset() {
+func (v *NullableScanImageFailure) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableRole(val *Role) *NullableRole {
-	return &NullableRole{value: val, isSet: true}
+func NewNullableScanImageFailure(val *ScanImageFailure) *NullableScanImageFailure {
+	return &NullableScanImageFailure{value: val, isSet: true}
 }
 
-func (v NullableRole) MarshalJSON() ([]byte, error) {
+func (v NullableScanImageFailure) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableRole) UnmarshalJSON(src []byte) error {
+func (v *NullableScanImageFailure) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

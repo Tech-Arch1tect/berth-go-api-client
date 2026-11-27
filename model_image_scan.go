@@ -27,6 +27,7 @@ type ImageScan struct {
 	CreatedAt time.Time `json:"created_at"`
 	DeletedAt *DeletedAt `json:"deleted_at,omitempty"`
 	ErrorMessage *string `json:"error_message,omitempty"`
+	FailedImages []ScanImageFailure `json:"failed_images,omitempty"`
 	FullCoverage bool `json:"full_coverage"`
 	Id int32 `json:"id"`
 	LastPollError *string `json:"last_poll_error,omitempty"`
@@ -230,6 +231,38 @@ func (o *ImageScan) HasErrorMessage() bool {
 // SetErrorMessage gets a reference to the given string and assigns it to the ErrorMessage field.
 func (o *ImageScan) SetErrorMessage(v string) {
 	o.ErrorMessage = &v
+}
+
+// GetFailedImages returns the FailedImages field value if set, zero value otherwise.
+func (o *ImageScan) GetFailedImages() []ScanImageFailure {
+	if o == nil || IsNil(o.FailedImages) {
+		var ret []ScanImageFailure
+		return ret
+	}
+	return o.FailedImages
+}
+
+// GetFailedImagesOk returns a tuple with the FailedImages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ImageScan) GetFailedImagesOk() ([]ScanImageFailure, bool) {
+	if o == nil || IsNil(o.FailedImages) {
+		return nil, false
+	}
+	return o.FailedImages, true
+}
+
+// HasFailedImages returns a boolean if a field has been set.
+func (o *ImageScan) HasFailedImages() bool {
+	if o != nil && !IsNil(o.FailedImages) {
+		return true
+	}
+
+	return false
+}
+
+// SetFailedImages gets a reference to the given []ScanImageFailure and assigns it to the FailedImages field.
+func (o *ImageScan) SetFailedImages(v []ScanImageFailure) {
+	o.FailedImages = v
 }
 
 // GetFullCoverage returns the FullCoverage field value
@@ -768,6 +801,9 @@ func (o ImageScan) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ErrorMessage) {
 		toSerialize["error_message"] = o.ErrorMessage
+	}
+	if !IsNil(o.FailedImages) {
+		toSerialize["failed_images"] = o.FailedImages
 	}
 	toSerialize["full_coverage"] = o.FullCoverage
 	toSerialize["id"] = o.Id

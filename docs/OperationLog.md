@@ -14,7 +14,6 @@ Name | Type | Description | Notes
 **LastMessageAt** | Pointer to **NullableTime** |  | [optional] 
 **OperationId** | **string** |  | 
 **Options** | Pointer to **string** |  | [optional] 
-**Server** | [**Server**](Server.md) |  | 
 **ServerId** | **int32** |  | 
 **Services** | Pointer to **string** |  | [optional] 
 **StackName** | **string** |  | 
@@ -23,14 +22,13 @@ Name | Type | Description | Notes
 **Success** | Pointer to **NullableBool** |  | [optional] 
 **Summary** | Pointer to **string** |  | [optional] 
 **UpdatedAt** | **time.Time** |  | 
-**User** | [**User**](User.md) |  | 
 **UserId** | **int32** |  | 
 
 ## Methods
 
 ### NewOperationLog
 
-`func NewOperationLog(command string, createdAt time.Time, id int32, operationId string, server Server, serverId int32, stackName string, updatedAt time.Time, user User, userId int32, ) *OperationLog`
+`func NewOperationLog(command string, createdAt time.Time, id int32, operationId string, serverId int32, stackName string, updatedAt time.Time, userId int32, ) *OperationLog`
 
 NewOperationLog instantiates a new OperationLog object
 This constructor will assign default values to properties that have it defined,
@@ -315,26 +313,6 @@ SetOptions sets Options field to given value.
 
 HasOptions returns a boolean if a field has been set.
 
-### GetServer
-
-`func (o *OperationLog) GetServer() Server`
-
-GetServer returns the Server field if non-nil, zero value otherwise.
-
-### GetServerOk
-
-`func (o *OperationLog) GetServerOk() (*Server, bool)`
-
-GetServerOk returns a tuple with the Server field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetServer
-
-`func (o *OperationLog) SetServer(v Server)`
-
-SetServer sets Server field to given value.
-
-
 ### GetServerId
 
 `func (o *OperationLog) GetServerId() int32`
@@ -528,26 +506,6 @@ and a boolean to check if the value has been set.
 `func (o *OperationLog) SetUpdatedAt(v time.Time)`
 
 SetUpdatedAt sets UpdatedAt field to given value.
-
-
-### GetUser
-
-`func (o *OperationLog) GetUser() User`
-
-GetUser returns the User field if non-nil, zero value otherwise.
-
-### GetUserOk
-
-`func (o *OperationLog) GetUserOk() (*User, bool)`
-
-GetUserOk returns a tuple with the User field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUser
-
-`func (o *OperationLog) SetUser(v User)`
-
-SetUser sets User field to given value.
 
 
 ### GetUserId

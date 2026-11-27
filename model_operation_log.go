@@ -32,7 +32,6 @@ type OperationLog struct {
 	LastMessageAt NullableTime `json:"last_message_at,omitempty"`
 	OperationId string `json:"operation_id"`
 	Options *string `json:"options,omitempty"`
-	Server Server `json:"server"`
 	ServerId int32 `json:"server_id"`
 	Services *string `json:"services,omitempty"`
 	StackName string `json:"stack_name"`
@@ -41,7 +40,6 @@ type OperationLog struct {
 	Success NullableBool `json:"success,omitempty"`
 	Summary *string `json:"summary,omitempty"`
 	UpdatedAt time.Time `json:"updated_at"`
-	User User `json:"user"`
 	UserId int32 `json:"user_id"`
 }
 
@@ -51,17 +49,15 @@ type _OperationLog OperationLog
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOperationLog(command string, createdAt time.Time, id int32, operationId string, server Server, serverId int32, stackName string, updatedAt time.Time, user User, userId int32) *OperationLog {
+func NewOperationLog(command string, createdAt time.Time, id int32, operationId string, serverId int32, stackName string, updatedAt time.Time, userId int32) *OperationLog {
 	this := OperationLog{}
 	this.Command = command
 	this.CreatedAt = createdAt
 	this.Id = id
 	this.OperationId = operationId
-	this.Server = server
 	this.ServerId = serverId
 	this.StackName = stackName
 	this.UpdatedAt = updatedAt
-	this.User = user
 	this.UserId = userId
 	return &this
 }
@@ -402,30 +398,6 @@ func (o *OperationLog) SetOptions(v string) {
 	o.Options = &v
 }
 
-// GetServer returns the Server field value
-func (o *OperationLog) GetServer() Server {
-	if o == nil {
-		var ret Server
-		return ret
-	}
-
-	return o.Server
-}
-
-// GetServerOk returns a tuple with the Server field value
-// and a boolean to check if the value has been set.
-func (o *OperationLog) GetServerOk() (*Server, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Server, true
-}
-
-// SetServer sets field value
-func (o *OperationLog) SetServer(v Server) {
-	o.Server = v
-}
-
 // GetServerId returns the ServerId field value
 func (o *OperationLog) GetServerId() int32 {
 	if o == nil {
@@ -668,30 +640,6 @@ func (o *OperationLog) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
-// GetUser returns the User field value
-func (o *OperationLog) GetUser() User {
-	if o == nil {
-		var ret User
-		return ret
-	}
-
-	return o.User
-}
-
-// GetUserOk returns a tuple with the User field value
-// and a boolean to check if the value has been set.
-func (o *OperationLog) GetUserOk() (*User, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.User, true
-}
-
-// SetUser sets field value
-func (o *OperationLog) SetUser(v User) {
-	o.User = v
-}
-
 // GetUserId returns the UserId field value
 func (o *OperationLog) GetUserId() int32 {
 	if o == nil {
@@ -748,7 +696,6 @@ func (o OperationLog) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Options) {
 		toSerialize["options"] = o.Options
 	}
-	toSerialize["server"] = o.Server
 	toSerialize["server_id"] = o.ServerId
 	if !IsNil(o.Services) {
 		toSerialize["services"] = o.Services
@@ -767,7 +714,6 @@ func (o OperationLog) ToMap() (map[string]interface{}, error) {
 		toSerialize["summary"] = o.Summary
 	}
 	toSerialize["updated_at"] = o.UpdatedAt
-	toSerialize["user"] = o.User
 	toSerialize["user_id"] = o.UserId
 	return toSerialize, nil
 }
@@ -781,11 +727,9 @@ func (o *OperationLog) UnmarshalJSON(data []byte) (err error) {
 		"created_at",
 		"id",
 		"operation_id",
-		"server",
 		"server_id",
 		"stack_name",
 		"updated_at",
-		"user",
 		"user_id",
 	}
 

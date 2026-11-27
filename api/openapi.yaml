@@ -5414,6 +5414,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_DirectoryStats"
           description: Directory statistics
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid request
         "401":
           content:
             application/json:
@@ -6066,6 +6072,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_StartScanData"
           description: Scan started
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Invalid request, or the agent rejected the scan with its reason"
         "401":
           content:
             application/json:
@@ -6093,8 +6105,8 @@ paths:
       - vulnscan
   /api/v1/servers/{serverid}/stacks/{stackname}/vulnscan/history:
     get:
-      description: Returns all vulnerability scans for a stack with summaries. Requires
-        stacks.read permission.
+      description: "Returns one page of a stack's vulnerability scans with summaries,\
+        \ newest first. Requires stacks.read permission."
       parameters:
       - description: Server ID
         explode: false
@@ -6112,6 +6124,27 @@ paths:
         schema:
           type: string
         style: simple
+      - description: Page number
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Number of scans per page
+        explode: true
+        in: query
+        name: page_size
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
       responses:
         "200":
           content:
@@ -7635,7 +7668,7 @@ components:
           compare_scan: ""
           fixed_vulnerabilities:
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -7654,7 +7687,7 @@ components:
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerability_id: vulnerability_id
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -7674,7 +7707,7 @@ components:
             vulnerability_id: vulnerability_id
           new_vulnerabilities:
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -7693,7 +7726,7 @@ components:
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerability_id: vulnerability_id
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -9320,12 +9353,33 @@ components:
             Time: 2000-01-23T04:56:07.000+00:00
             Valid: true
           error_message: error_message
+          failed_images:
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            deleted_at:
+              Time: 2000-01-23T04:56:07.000+00:00
+              Valid: true
+            error: error
+            id: 0
+            image_name: image_name
+            scan_id: 0
+            status: status
+            updated_at: 2000-01-23T04:56:07.000+00:00
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            deleted_at:
+              Time: 2000-01-23T04:56:07.000+00:00
+              Valid: true
+            error: error
+            id: 0
+            image_name: image_name
+            scan_id: 0
+            status: status
+            updated_at: 2000-01-23T04:56:07.000+00:00
           full_coverage: true
           id: 0
           last_poll_error: last_poll_error
           last_polled_at: 2000-01-23T04:56:07.000+00:00
-          poll_failures: 6
-          scanned_images: 1
+          poll_failures: 5
+          scanned_images: 5
           scanner_db_built: 2000-01-23T04:56:07.000+00:00
           scanner_version: scanner_version
           scopes:
@@ -9373,11 +9427,11 @@ components:
           stack_name: stack_name
           started_at: 2000-01-23T04:56:07.000+00:00
           status: status
-          total_images: 3
+          total_images: 4
           updated_at: 2000-01-23T04:56:07.000+00:00
           vulnerabilities:
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -9396,7 +9450,7 @@ components:
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerability_id: vulnerability_id
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -9436,12 +9490,33 @@ components:
             Time: 2000-01-23T04:56:07.000+00:00
             Valid: true
           error_message: error_message
+          failed_images:
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            deleted_at:
+              Time: 2000-01-23T04:56:07.000+00:00
+              Valid: true
+            error: error
+            id: 0
+            image_name: image_name
+            scan_id: 0
+            status: status
+            updated_at: 2000-01-23T04:56:07.000+00:00
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            deleted_at:
+              Time: 2000-01-23T04:56:07.000+00:00
+              Valid: true
+            error: error
+            id: 0
+            image_name: image_name
+            scan_id: 0
+            status: status
+            updated_at: 2000-01-23T04:56:07.000+00:00
           full_coverage: true
           id: 0
           last_poll_error: last_poll_error
           last_polled_at: 2000-01-23T04:56:07.000+00:00
-          poll_failures: 6
-          scanned_images: 1
+          poll_failures: 5
+          scanned_images: 5
           scanner_db_built: 2000-01-23T04:56:07.000+00:00
           scanner_version: scanner_version
           scopes:
@@ -9489,11 +9564,11 @@ components:
           stack_name: stack_name
           started_at: 2000-01-23T04:56:07.000+00:00
           status: status
-          total_images: 3
+          total_images: 4
           updated_at: 2000-01-23T04:56:07.000+00:00
           vulnerabilities:
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -9512,7 +9587,7 @@ components:
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerability_id: vulnerability_id
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -9607,12 +9682,33 @@ components:
               Time: 2000-01-23T04:56:07.000+00:00
               Valid: true
             error_message: error_message
+            failed_images:
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
             full_coverage: true
             id: 0
             last_poll_error: last_poll_error
             last_polled_at: 2000-01-23T04:56:07.000+00:00
-            poll_failures: 6
-            scanned_images: 1
+            poll_failures: 5
+            scanned_images: 5
             scanner_db_built: 2000-01-23T04:56:07.000+00:00
             scanner_version: scanner_version
             scopes:
@@ -9660,11 +9756,11 @@ components:
             stack_name: stack_name
             started_at: 2000-01-23T04:56:07.000+00:00
             status: status
-            total_images: 3
+            total_images: 4
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerabilities:
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -9683,7 +9779,7 @@ components:
               updated_at: 2000-01-23T04:56:07.000+00:00
               vulnerability_id: vulnerability_id
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -9710,12 +9806,33 @@ components:
               Time: 2000-01-23T04:56:07.000+00:00
               Valid: true
             error_message: error_message
+            failed_images:
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
             full_coverage: true
             id: 0
             last_poll_error: last_poll_error
             last_polled_at: 2000-01-23T04:56:07.000+00:00
-            poll_failures: 6
-            scanned_images: 1
+            poll_failures: 5
+            scanned_images: 5
             scanner_db_built: 2000-01-23T04:56:07.000+00:00
             scanner_version: scanner_version
             scopes:
@@ -9763,11 +9880,11 @@ components:
             stack_name: stack_name
             started_at: 2000-01-23T04:56:07.000+00:00
             status: status
-            total_images: 3
+            total_images: 4
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerabilities:
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -9786,7 +9903,7 @@ components:
               updated_at: 2000-01-23T04:56:07.000+00:00
               vulnerability_id: vulnerability_id
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -10253,12 +10370,33 @@ components:
           Time: 2000-01-23T04:56:07.000+00:00
           Valid: true
         error_message: error_message
+        failed_images:
+        - created_at: 2000-01-23T04:56:07.000+00:00
+          deleted_at:
+            Time: 2000-01-23T04:56:07.000+00:00
+            Valid: true
+          error: error
+          id: 0
+          image_name: image_name
+          scan_id: 0
+          status: status
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        - created_at: 2000-01-23T04:56:07.000+00:00
+          deleted_at:
+            Time: 2000-01-23T04:56:07.000+00:00
+            Valid: true
+          error: error
+          id: 0
+          image_name: image_name
+          scan_id: 0
+          status: status
+          updated_at: 2000-01-23T04:56:07.000+00:00
         full_coverage: true
         id: 0
         last_poll_error: last_poll_error
         last_polled_at: 2000-01-23T04:56:07.000+00:00
-        poll_failures: 6
-        scanned_images: 1
+        poll_failures: 5
+        scanned_images: 5
         scanner_db_built: 2000-01-23T04:56:07.000+00:00
         scanner_version: scanner_version
         scopes:
@@ -10306,11 +10444,11 @@ components:
         stack_name: stack_name
         started_at: 2000-01-23T04:56:07.000+00:00
         status: status
-        total_images: 3
+        total_images: 4
         updated_at: 2000-01-23T04:56:07.000+00:00
         vulnerabilities:
         - created_at: 2000-01-23T04:56:07.000+00:00
-          cvss: 2.027123023002322
+          cvss: 7.386281948385884
           data_source: data_source
           deleted_at:
             Time: 2000-01-23T04:56:07.000+00:00
@@ -10329,7 +10467,7 @@ components:
           updated_at: 2000-01-23T04:56:07.000+00:00
           vulnerability_id: vulnerability_id
         - created_at: 2000-01-23T04:56:07.000+00:00
-          cvss: 2.027123023002322
+          cvss: 7.386281948385884
           data_source: data_source
           deleted_at:
             Time: 2000-01-23T04:56:07.000+00:00
@@ -10361,6 +10499,10 @@ components:
           $ref: "#/components/schemas/DeletedAt"
         error_message:
           type: string
+        failed_images:
+          items:
+            $ref: "#/components/schemas/ScanImageFailure"
+          type: array
         full_coverage:
           type: boolean
         id:
@@ -10586,7 +10728,7 @@ components:
     ImageVulnerability:
       example:
         created_at: 2000-01-23T04:56:07.000+00:00
-        cvss: 2.027123023002322
+        cvss: 7.386281948385884
         data_source: data_source
         deleted_at:
           Time: 2000-01-23T04:56:07.000+00:00
@@ -11568,21 +11710,6 @@ components:
         last_message_at: 2000-01-23T04:56:07.000+00:00
         operation_id: operation_id
         options: options
-        server:
-          backups_enabled: true
-          created_at: 2000-01-23T04:56:07.000+00:00
-          deleted_at:
-            Time: 2000-01-23T04:56:07.000+00:00
-            Valid: true
-          description: description
-          host: host
-          id: 0
-          is_active: true
-          name: name
-          port: 7
-          s3_bucket_id: 0
-          skip_ssl_verification: true
-          updated_at: 2000-01-23T04:56:07.000+00:00
         server_id: 0
         services: services
         stack_name: stack_name
@@ -11591,36 +11718,6 @@ components:
         success: true
         summary: summary
         updated_at: 2000-01-23T04:56:07.000+00:00
-        user:
-          created_at: 2000-01-23T04:56:07.000+00:00
-          deleted_at:
-            Time: 2000-01-23T04:56:07.000+00:00
-            Valid: true
-          email: email
-          email_verified_at: 2000-01-23T04:56:07.000+00:00
-          id: 0
-          last_login_at: 2000-01-23T04:56:07.000+00:00
-          roles:
-          - created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            id: 0
-            is_admin: true
-            name: name
-            updated_at: 2000-01-23T04:56:07.000+00:00
-          - created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            id: 0
-            is_admin: true
-            name: name
-            updated_at: 2000-01-23T04:56:07.000+00:00
-          updated_at: 2000-01-23T04:56:07.000+00:00
-          username: username
         user_id: 0
       properties:
         command:
@@ -11651,8 +11748,6 @@ components:
           type: string
         options:
           type: string
-        server:
-          $ref: "#/components/schemas/Server"
         server_id:
           minimum: 0
           type: integer
@@ -11673,8 +11768,6 @@ components:
         updated_at:
           format: date-time
           type: string
-        user:
-          $ref: "#/components/schemas/User"
         user_id:
           minimum: 0
           type: integer
@@ -11683,11 +11776,9 @@ components:
       - created_at
       - id
       - operation_id
-      - server
       - server_id
       - stack_name
       - updated_at
-      - user
       - user_id
       type: object
     OperationLogDetailData:
@@ -11709,21 +11800,6 @@ components:
           operation_id: operation_id
           options: options
           partial_duration_ms: 5
-          server:
-            backups_enabled: true
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            host: host
-            id: 0
-            is_active: true
-            name: name
-            port: 7
-            s3_bucket_id: 0
-            skip_ssl_verification: true
-            updated_at: 2000-01-23T04:56:07.000+00:00
           server_id: 0
           server_name: server_name
           services: services
@@ -11734,36 +11810,6 @@ components:
           summary: summary
           trigger_source: trigger_source
           updated_at: 2000-01-23T04:56:07.000+00:00
-          user:
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            email: email
-            email_verified_at: 2000-01-23T04:56:07.000+00:00
-            id: 0
-            last_login_at: 2000-01-23T04:56:07.000+00:00
-            roles:
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2000-01-23T04:56:07.000+00:00
-            username: username
           user_id: 0
           user_name: user_name
         messages:
@@ -11787,21 +11833,6 @@ components:
             last_message_at: 2000-01-23T04:56:07.000+00:00
             operation_id: operation_id
             options: options
-            server:
-              backups_enabled: true
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              host: host
-              id: 0
-              is_active: true
-              name: name
-              port: 7
-              s3_bucket_id: 0
-              skip_ssl_verification: true
-              updated_at: 2000-01-23T04:56:07.000+00:00
             server_id: 0
             services: services
             stack_name: stack_name
@@ -11810,36 +11841,6 @@ components:
             success: true
             summary: summary
             updated_at: 2000-01-23T04:56:07.000+00:00
-            user:
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              email: email
-              email_verified_at: 2000-01-23T04:56:07.000+00:00
-              id: 0
-              last_login_at: 2000-01-23T04:56:07.000+00:00
-              roles:
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              updated_at: 2000-01-23T04:56:07.000+00:00
-              username: username
             user_id: 0
           operation_log_id: 0
           sequence_number: 9
@@ -11865,21 +11866,6 @@ components:
             last_message_at: 2000-01-23T04:56:07.000+00:00
             operation_id: operation_id
             options: options
-            server:
-              backups_enabled: true
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              host: host
-              id: 0
-              is_active: true
-              name: name
-              port: 7
-              s3_bucket_id: 0
-              skip_ssl_verification: true
-              updated_at: 2000-01-23T04:56:07.000+00:00
             server_id: 0
             services: services
             stack_name: stack_name
@@ -11888,36 +11874,6 @@ components:
             success: true
             summary: summary
             updated_at: 2000-01-23T04:56:07.000+00:00
-            user:
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              email: email
-              email_verified_at: 2000-01-23T04:56:07.000+00:00
-              id: 0
-              last_login_at: 2000-01-23T04:56:07.000+00:00
-              roles:
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              updated_at: 2000-01-23T04:56:07.000+00:00
-              username: username
             user_id: 0
           operation_log_id: 0
           sequence_number: 9
@@ -11952,21 +11908,6 @@ components:
         operation_id: operation_id
         options: options
         partial_duration_ms: 5
-        server:
-          backups_enabled: true
-          created_at: 2000-01-23T04:56:07.000+00:00
-          deleted_at:
-            Time: 2000-01-23T04:56:07.000+00:00
-            Valid: true
-          description: description
-          host: host
-          id: 0
-          is_active: true
-          name: name
-          port: 7
-          s3_bucket_id: 0
-          skip_ssl_verification: true
-          updated_at: 2000-01-23T04:56:07.000+00:00
         server_id: 0
         server_name: server_name
         services: services
@@ -11977,36 +11918,6 @@ components:
         summary: summary
         trigger_source: trigger_source
         updated_at: 2000-01-23T04:56:07.000+00:00
-        user:
-          created_at: 2000-01-23T04:56:07.000+00:00
-          deleted_at:
-            Time: 2000-01-23T04:56:07.000+00:00
-            Valid: true
-          email: email
-          email_verified_at: 2000-01-23T04:56:07.000+00:00
-          id: 0
-          last_login_at: 2000-01-23T04:56:07.000+00:00
-          roles:
-          - created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            id: 0
-            is_admin: true
-            name: name
-            updated_at: 2000-01-23T04:56:07.000+00:00
-          - created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            id: 0
-            is_admin: true
-            name: name
-            updated_at: 2000-01-23T04:56:07.000+00:00
-          updated_at: 2000-01-23T04:56:07.000+00:00
-          username: username
         user_id: 0
         user_name: user_name
       properties:
@@ -12049,8 +11960,6 @@ components:
           format: int64
           nullable: true
           type: integer
-        server:
-          $ref: "#/components/schemas/Server"
         server_id:
           minimum: 0
           type: integer
@@ -12075,8 +11984,6 @@ components:
         updated_at:
           format: date-time
           type: string
-        user:
-          $ref: "#/components/schemas/User"
         user_id:
           minimum: 0
           type: integer
@@ -12090,13 +11997,11 @@ components:
       - is_incomplete
       - message_count
       - operation_id
-      - server
       - server_id
       - server_name
       - stack_name
       - trigger_source
       - updated_at
-      - user
       - user_id
       - user_name
       type: object
@@ -12122,21 +12027,6 @@ components:
           last_message_at: 2000-01-23T04:56:07.000+00:00
           operation_id: operation_id
           options: options
-          server:
-            backups_enabled: true
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            host: host
-            id: 0
-            is_active: true
-            name: name
-            port: 7
-            s3_bucket_id: 0
-            skip_ssl_verification: true
-            updated_at: 2000-01-23T04:56:07.000+00:00
           server_id: 0
           services: services
           stack_name: stack_name
@@ -12145,36 +12035,6 @@ components:
           success: true
           summary: summary
           updated_at: 2000-01-23T04:56:07.000+00:00
-          user:
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            email: email
-            email_verified_at: 2000-01-23T04:56:07.000+00:00
-            id: 0
-            last_login_at: 2000-01-23T04:56:07.000+00:00
-            roles:
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2000-01-23T04:56:07.000+00:00
-            username: username
           user_id: 0
         operation_log_id: 0
         sequence_number: 9
@@ -13250,7 +13110,7 @@ components:
             compare_scan: ""
             fixed_vulnerabilities:
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -13269,7 +13129,7 @@ components:
               updated_at: 2000-01-23T04:56:07.000+00:00
               vulnerability_id: vulnerability_id
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -13289,7 +13149,7 @@ components:
               vulnerability_id: vulnerability_id
             new_vulnerabilities:
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -13308,7 +13168,7 @@ components:
               updated_at: 2000-01-23T04:56:07.000+00:00
               vulnerability_id: vulnerability_id
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -13762,12 +13622,33 @@ components:
               Time: 2000-01-23T04:56:07.000+00:00
               Valid: true
             error_message: error_message
+            failed_images:
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
             full_coverage: true
             id: 0
             last_poll_error: last_poll_error
             last_polled_at: 2000-01-23T04:56:07.000+00:00
-            poll_failures: 6
-            scanned_images: 1
+            poll_failures: 5
+            scanned_images: 5
             scanner_db_built: 2000-01-23T04:56:07.000+00:00
             scanner_version: scanner_version
             scopes:
@@ -13815,11 +13696,11 @@ components:
             stack_name: stack_name
             started_at: 2000-01-23T04:56:07.000+00:00
             status: status
-            total_images: 3
+            total_images: 4
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerabilities:
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -13838,7 +13719,7 @@ components:
               updated_at: 2000-01-23T04:56:07.000+00:00
               vulnerability_id: vulnerability_id
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -13888,12 +13769,33 @@ components:
               Time: 2000-01-23T04:56:07.000+00:00
               Valid: true
             error_message: error_message
+            failed_images:
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
             full_coverage: true
             id: 0
             last_poll_error: last_poll_error
             last_polled_at: 2000-01-23T04:56:07.000+00:00
-            poll_failures: 6
-            scanned_images: 1
+            poll_failures: 5
+            scanned_images: 5
             scanner_db_built: 2000-01-23T04:56:07.000+00:00
             scanner_version: scanner_version
             scopes:
@@ -13941,11 +13843,11 @@ components:
             stack_name: stack_name
             started_at: 2000-01-23T04:56:07.000+00:00
             status: status
-            total_images: 3
+            total_images: 4
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerabilities:
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -13964,7 +13866,7 @@ components:
               updated_at: 2000-01-23T04:56:07.000+00:00
               vulnerability_id: vulnerability_id
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -14095,12 +13997,33 @@ components:
                 Time: 2000-01-23T04:56:07.000+00:00
                 Valid: true
               error_message: error_message
+              failed_images:
+              - created_at: 2000-01-23T04:56:07.000+00:00
+                deleted_at:
+                  Time: 2000-01-23T04:56:07.000+00:00
+                  Valid: true
+                error: error
+                id: 0
+                image_name: image_name
+                scan_id: 0
+                status: status
+                updated_at: 2000-01-23T04:56:07.000+00:00
+              - created_at: 2000-01-23T04:56:07.000+00:00
+                deleted_at:
+                  Time: 2000-01-23T04:56:07.000+00:00
+                  Valid: true
+                error: error
+                id: 0
+                image_name: image_name
+                scan_id: 0
+                status: status
+                updated_at: 2000-01-23T04:56:07.000+00:00
               full_coverage: true
               id: 0
               last_poll_error: last_poll_error
               last_polled_at: 2000-01-23T04:56:07.000+00:00
-              poll_failures: 6
-              scanned_images: 1
+              poll_failures: 5
+              scanned_images: 5
               scanner_db_built: 2000-01-23T04:56:07.000+00:00
               scanner_version: scanner_version
               scopes:
@@ -14148,11 +14071,11 @@ components:
               stack_name: stack_name
               started_at: 2000-01-23T04:56:07.000+00:00
               status: status
-              total_images: 3
+              total_images: 4
               updated_at: 2000-01-23T04:56:07.000+00:00
               vulnerabilities:
               - created_at: 2000-01-23T04:56:07.000+00:00
-                cvss: 2.027123023002322
+                cvss: 7.386281948385884
                 data_source: data_source
                 deleted_at:
                   Time: 2000-01-23T04:56:07.000+00:00
@@ -14171,7 +14094,7 @@ components:
                 updated_at: 2000-01-23T04:56:07.000+00:00
                 vulnerability_id: vulnerability_id
               - created_at: 2000-01-23T04:56:07.000+00:00
-                cvss: 2.027123023002322
+                cvss: 7.386281948385884
                 data_source: data_source
                 deleted_at:
                   Time: 2000-01-23T04:56:07.000+00:00
@@ -14198,12 +14121,33 @@ components:
                 Time: 2000-01-23T04:56:07.000+00:00
                 Valid: true
               error_message: error_message
+              failed_images:
+              - created_at: 2000-01-23T04:56:07.000+00:00
+                deleted_at:
+                  Time: 2000-01-23T04:56:07.000+00:00
+                  Valid: true
+                error: error
+                id: 0
+                image_name: image_name
+                scan_id: 0
+                status: status
+                updated_at: 2000-01-23T04:56:07.000+00:00
+              - created_at: 2000-01-23T04:56:07.000+00:00
+                deleted_at:
+                  Time: 2000-01-23T04:56:07.000+00:00
+                  Valid: true
+                error: error
+                id: 0
+                image_name: image_name
+                scan_id: 0
+                status: status
+                updated_at: 2000-01-23T04:56:07.000+00:00
               full_coverage: true
               id: 0
               last_poll_error: last_poll_error
               last_polled_at: 2000-01-23T04:56:07.000+00:00
-              poll_failures: 6
-              scanned_images: 1
+              poll_failures: 5
+              scanned_images: 5
               scanner_db_built: 2000-01-23T04:56:07.000+00:00
               scanner_version: scanner_version
               scopes:
@@ -14251,11 +14195,11 @@ components:
               stack_name: stack_name
               started_at: 2000-01-23T04:56:07.000+00:00
               status: status
-              total_images: 3
+              total_images: 4
               updated_at: 2000-01-23T04:56:07.000+00:00
               vulnerabilities:
               - created_at: 2000-01-23T04:56:07.000+00:00
-                cvss: 2.027123023002322
+                cvss: 7.386281948385884
                 data_source: data_source
                 deleted_at:
                   Time: 2000-01-23T04:56:07.000+00:00
@@ -14274,7 +14218,7 @@ components:
                 updated_at: 2000-01-23T04:56:07.000+00:00
                 vulnerability_id: vulnerability_id
               - created_at: 2000-01-23T04:56:07.000+00:00
-                cvss: 2.027123023002322
+                cvss: 7.386281948385884
                 data_source: data_source
                 deleted_at:
                   Time: 2000-01-23T04:56:07.000+00:00
@@ -15270,21 +15214,6 @@ components:
             operation_id: operation_id
             options: options
             partial_duration_ms: 5
-            server:
-              backups_enabled: true
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              host: host
-              id: 0
-              is_active: true
-              name: name
-              port: 7
-              s3_bucket_id: 0
-              skip_ssl_verification: true
-              updated_at: 2000-01-23T04:56:07.000+00:00
             server_id: 0
             server_name: server_name
             services: services
@@ -15295,36 +15224,6 @@ components:
             summary: summary
             trigger_source: trigger_source
             updated_at: 2000-01-23T04:56:07.000+00:00
-            user:
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              email: email
-              email_verified_at: 2000-01-23T04:56:07.000+00:00
-              id: 0
-              last_login_at: 2000-01-23T04:56:07.000+00:00
-              roles:
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              updated_at: 2000-01-23T04:56:07.000+00:00
-              username: username
             user_id: 0
             user_name: user_name
           messages:
@@ -15348,21 +15247,6 @@ components:
               last_message_at: 2000-01-23T04:56:07.000+00:00
               operation_id: operation_id
               options: options
-              server:
-                backups_enabled: true
-                created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                host: host
-                id: 0
-                is_active: true
-                name: name
-                port: 7
-                s3_bucket_id: 0
-                skip_ssl_verification: true
-                updated_at: 2000-01-23T04:56:07.000+00:00
               server_id: 0
               services: services
               stack_name: stack_name
@@ -15371,36 +15255,6 @@ components:
               success: true
               summary: summary
               updated_at: 2000-01-23T04:56:07.000+00:00
-              user:
-                created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                email: email
-                email_verified_at: 2000-01-23T04:56:07.000+00:00
-                id: 0
-                last_login_at: 2000-01-23T04:56:07.000+00:00
-                roles:
-                - created_at: 2000-01-23T04:56:07.000+00:00
-                  deleted_at:
-                    Time: 2000-01-23T04:56:07.000+00:00
-                    Valid: true
-                  description: description
-                  id: 0
-                  is_admin: true
-                  name: name
-                  updated_at: 2000-01-23T04:56:07.000+00:00
-                - created_at: 2000-01-23T04:56:07.000+00:00
-                  deleted_at:
-                    Time: 2000-01-23T04:56:07.000+00:00
-                    Valid: true
-                  description: description
-                  id: 0
-                  is_admin: true
-                  name: name
-                  updated_at: 2000-01-23T04:56:07.000+00:00
-                updated_at: 2000-01-23T04:56:07.000+00:00
-                username: username
               user_id: 0
             operation_log_id: 0
             sequence_number: 9
@@ -15426,21 +15280,6 @@ components:
               last_message_at: 2000-01-23T04:56:07.000+00:00
               operation_id: operation_id
               options: options
-              server:
-                backups_enabled: true
-                created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                host: host
-                id: 0
-                is_active: true
-                name: name
-                port: 7
-                s3_bucket_id: 0
-                skip_ssl_verification: true
-                updated_at: 2000-01-23T04:56:07.000+00:00
               server_id: 0
               services: services
               stack_name: stack_name
@@ -15449,36 +15288,6 @@ components:
               success: true
               summary: summary
               updated_at: 2000-01-23T04:56:07.000+00:00
-              user:
-                created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                email: email
-                email_verified_at: 2000-01-23T04:56:07.000+00:00
-                id: 0
-                last_login_at: 2000-01-23T04:56:07.000+00:00
-                roles:
-                - created_at: 2000-01-23T04:56:07.000+00:00
-                  deleted_at:
-                    Time: 2000-01-23T04:56:07.000+00:00
-                    Valid: true
-                  description: description
-                  id: 0
-                  is_admin: true
-                  name: name
-                  updated_at: 2000-01-23T04:56:07.000+00:00
-                - created_at: 2000-01-23T04:56:07.000+00:00
-                  deleted_at:
-                    Time: 2000-01-23T04:56:07.000+00:00
-                    Valid: true
-                  description: description
-                  id: 0
-                  is_admin: true
-                  name: name
-                  updated_at: 2000-01-23T04:56:07.000+00:00
-                updated_at: 2000-01-23T04:56:07.000+00:00
-                username: username
               user_id: 0
             operation_log_id: 0
             sequence_number: 9
@@ -15523,21 +15332,6 @@ components:
           operation_id: operation_id
           options: options
           partial_duration_ms: 5
-          server:
-            backups_enabled: true
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            host: host
-            id: 0
-            is_active: true
-            name: name
-            port: 7
-            s3_bucket_id: 0
-            skip_ssl_verification: true
-            updated_at: 2000-01-23T04:56:07.000+00:00
           server_id: 0
           server_name: server_name
           services: services
@@ -15548,36 +15342,6 @@ components:
           summary: summary
           trigger_source: trigger_source
           updated_at: 2000-01-23T04:56:07.000+00:00
-          user:
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            email: email
-            email_verified_at: 2000-01-23T04:56:07.000+00:00
-            id: 0
-            last_login_at: 2000-01-23T04:56:07.000+00:00
-            roles:
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2000-01-23T04:56:07.000+00:00
-            username: username
           user_id: 0
           user_name: user_name
         - command: command
@@ -15596,21 +15360,6 @@ components:
           operation_id: operation_id
           options: options
           partial_duration_ms: 5
-          server:
-            backups_enabled: true
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            host: host
-            id: 0
-            is_active: true
-            name: name
-            port: 7
-            s3_bucket_id: 0
-            skip_ssl_verification: true
-            updated_at: 2000-01-23T04:56:07.000+00:00
           server_id: 0
           server_name: server_name
           services: services
@@ -15621,36 +15370,6 @@ components:
           summary: summary
           trigger_source: trigger_source
           updated_at: 2000-01-23T04:56:07.000+00:00
-          user:
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            email: email
-            email_verified_at: 2000-01-23T04:56:07.000+00:00
-            id: 0
-            last_login_at: 2000-01-23T04:56:07.000+00:00
-            roles:
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2000-01-23T04:56:07.000+00:00
-            username: username
           user_id: 0
           user_name: user_name
         error: ""
@@ -16039,21 +15758,6 @@ components:
             operation_id: operation_id
             options: options
             partial_duration_ms: 5
-            server:
-              backups_enabled: true
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              host: host
-              id: 0
-              is_active: true
-              name: name
-              port: 7
-              s3_bucket_id: 0
-              skip_ssl_verification: true
-              updated_at: 2000-01-23T04:56:07.000+00:00
             server_id: 0
             server_name: server_name
             services: services
@@ -16064,36 +15768,6 @@ components:
             summary: summary
             trigger_source: trigger_source
             updated_at: 2000-01-23T04:56:07.000+00:00
-            user:
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              email: email
-              email_verified_at: 2000-01-23T04:56:07.000+00:00
-              id: 0
-              last_login_at: 2000-01-23T04:56:07.000+00:00
-              roles:
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              updated_at: 2000-01-23T04:56:07.000+00:00
-              username: username
             user_id: 0
             user_name: user_name
           - command: command
@@ -16112,21 +15786,6 @@ components:
             operation_id: operation_id
             options: options
             partial_duration_ms: 5
-            server:
-              backups_enabled: true
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              host: host
-              id: 0
-              is_active: true
-              name: name
-              port: 7
-              s3_bucket_id: 0
-              skip_ssl_verification: true
-              updated_at: 2000-01-23T04:56:07.000+00:00
             server_id: 0
             server_name: server_name
             services: services
@@ -16137,36 +15796,6 @@ components:
             summary: summary
             trigger_source: trigger_source
             updated_at: 2000-01-23T04:56:07.000+00:00
-            user:
-              created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              email: email
-              email_verified_at: 2000-01-23T04:56:07.000+00:00
-              id: 0
-              last_login_at: 2000-01-23T04:56:07.000+00:00
-              roles:
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              - created_at: 2000-01-23T04:56:07.000+00:00
-                deleted_at:
-                  Time: 2000-01-23T04:56:07.000+00:00
-                  Valid: true
-                description: description
-                id: 0
-                is_admin: true
-                name: name
-                updated_at: 2000-01-23T04:56:07.000+00:00
-              updated_at: 2000-01-23T04:56:07.000+00:00
-              username: username
             user_id: 0
             user_name: user_name
         error: ""
@@ -17123,12 +16752,33 @@ components:
               Time: 2000-01-23T04:56:07.000+00:00
               Valid: true
             error_message: error_message
+            failed_images:
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
+            - created_at: 2000-01-23T04:56:07.000+00:00
+              deleted_at:
+                Time: 2000-01-23T04:56:07.000+00:00
+                Valid: true
+              error: error
+              id: 0
+              image_name: image_name
+              scan_id: 0
+              status: status
+              updated_at: 2000-01-23T04:56:07.000+00:00
             full_coverage: true
             id: 0
             last_poll_error: last_poll_error
             last_polled_at: 2000-01-23T04:56:07.000+00:00
-            poll_failures: 6
-            scanned_images: 1
+            poll_failures: 5
+            scanned_images: 5
             scanner_db_built: 2000-01-23T04:56:07.000+00:00
             scanner_version: scanner_version
             scopes:
@@ -17176,11 +16826,11 @@ components:
             stack_name: stack_name
             started_at: 2000-01-23T04:56:07.000+00:00
             status: status
-            total_images: 3
+            total_images: 4
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerabilities:
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -17199,7 +16849,7 @@ components:
               updated_at: 2000-01-23T04:56:07.000+00:00
               vulnerability_id: vulnerability_id
             - created_at: 2000-01-23T04:56:07.000+00:00
-              cvss: 2.027123023002322
+              cvss: 7.386281948385884
               data_source: data_source
               deleted_at:
                 Time: 2000-01-23T04:56:07.000+00:00
@@ -17503,43 +17153,6 @@ components:
       required:
       - session_id
       type: object
-    Role:
-      example:
-        created_at: 2000-01-23T04:56:07.000+00:00
-        deleted_at:
-          Time: 2000-01-23T04:56:07.000+00:00
-          Valid: true
-        description: description
-        id: 0
-        is_admin: true
-        name: name
-        updated_at: 2000-01-23T04:56:07.000+00:00
-      properties:
-        created_at:
-          format: date-time
-          type: string
-        deleted_at:
-          $ref: "#/components/schemas/DeletedAt"
-        description:
-          type: string
-        id:
-          minimum: 0
-          type: integer
-        is_admin:
-          type: boolean
-        name:
-          type: string
-        updated_at:
-          format: date-time
-          type: string
-      required:
-      - created_at
-      - description
-      - id
-      - is_admin
-      - name
-      - updated_at
-      type: object
     RoleInfo:
       example:
         description: description
@@ -17803,21 +17416,6 @@ components:
           operation_id: operation_id
           options: options
           partial_duration_ms: 5
-          server:
-            backups_enabled: true
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            host: host
-            id: 0
-            is_active: true
-            name: name
-            port: 7
-            s3_bucket_id: 0
-            skip_ssl_verification: true
-            updated_at: 2000-01-23T04:56:07.000+00:00
           server_id: 0
           server_name: server_name
           services: services
@@ -17828,36 +17426,6 @@ components:
           summary: summary
           trigger_source: trigger_source
           updated_at: 2000-01-23T04:56:07.000+00:00
-          user:
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            email: email
-            email_verified_at: 2000-01-23T04:56:07.000+00:00
-            id: 0
-            last_login_at: 2000-01-23T04:56:07.000+00:00
-            roles:
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2000-01-23T04:56:07.000+00:00
-            username: username
           user_id: 0
           user_name: user_name
         - command: command
@@ -17876,21 +17444,6 @@ components:
           operation_id: operation_id
           options: options
           partial_duration_ms: 5
-          server:
-            backups_enabled: true
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            description: description
-            host: host
-            id: 0
-            is_active: true
-            name: name
-            port: 7
-            s3_bucket_id: 0
-            skip_ssl_verification: true
-            updated_at: 2000-01-23T04:56:07.000+00:00
           server_id: 0
           server_name: server_name
           services: services
@@ -17901,36 +17454,6 @@ components:
           summary: summary
           trigger_source: trigger_source
           updated_at: 2000-01-23T04:56:07.000+00:00
-          user:
-            created_at: 2000-01-23T04:56:07.000+00:00
-            deleted_at:
-              Time: 2000-01-23T04:56:07.000+00:00
-              Valid: true
-            email: email
-            email_verified_at: 2000-01-23T04:56:07.000+00:00
-            id: 0
-            last_login_at: 2000-01-23T04:56:07.000+00:00
-            roles:
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            - created_at: 2000-01-23T04:56:07.000+00:00
-              deleted_at:
-                Time: 2000-01-23T04:56:07.000+00:00
-                Valid: true
-              description: description
-              id: 0
-              is_admin: true
-              name: name
-              updated_at: 2000-01-23T04:56:07.000+00:00
-            updated_at: 2000-01-23T04:56:07.000+00:00
-            username: username
           user_id: 0
           user_name: user_name
       properties:
@@ -17956,7 +17479,7 @@ components:
         compare_scan: ""
         fixed_vulnerabilities:
         - created_at: 2000-01-23T04:56:07.000+00:00
-          cvss: 2.027123023002322
+          cvss: 7.386281948385884
           data_source: data_source
           deleted_at:
             Time: 2000-01-23T04:56:07.000+00:00
@@ -17975,7 +17498,7 @@ components:
           updated_at: 2000-01-23T04:56:07.000+00:00
           vulnerability_id: vulnerability_id
         - created_at: 2000-01-23T04:56:07.000+00:00
-          cvss: 2.027123023002322
+          cvss: 7.386281948385884
           data_source: data_source
           deleted_at:
             Time: 2000-01-23T04:56:07.000+00:00
@@ -17995,7 +17518,7 @@ components:
           vulnerability_id: vulnerability_id
         new_vulnerabilities:
         - created_at: 2000-01-23T04:56:07.000+00:00
-          cvss: 2.027123023002322
+          cvss: 7.386281948385884
           data_source: data_source
           deleted_at:
             Time: 2000-01-23T04:56:07.000+00:00
@@ -18014,7 +17537,7 @@ components:
           updated_at: 2000-01-23T04:56:07.000+00:00
           vulnerability_id: vulnerability_id
         - created_at: 2000-01-23T04:56:07.000+00:00
-          cvss: 2.027123023002322
+          cvss: 7.386281948385884
           data_source: data_source
           deleted_at:
             Time: 2000-01-23T04:56:07.000+00:00
@@ -18089,6 +17612,48 @@ components:
       - scanner_db_differs
       - service_names
       - unchanged_count
+      type: object
+    ScanImageFailure:
+      example:
+        created_at: 2000-01-23T04:56:07.000+00:00
+        deleted_at:
+          Time: 2000-01-23T04:56:07.000+00:00
+          Valid: true
+        error: error
+        id: 0
+        image_name: image_name
+        scan_id: 0
+        status: status
+        updated_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        created_at:
+          format: date-time
+          type: string
+        deleted_at:
+          $ref: "#/components/schemas/DeletedAt"
+        error:
+          type: string
+        id:
+          minimum: 0
+          type: integer
+        image_name:
+          type: string
+        scan_id:
+          minimum: 0
+          type: integer
+        status:
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+      required:
+      - created_at
+      - error
+      - id
+      - image_name
+      - scan_id
+      - status
+      - updated_at
       type: object
     ScanScope:
       example:
@@ -18199,12 +17764,33 @@ components:
             Time: 2000-01-23T04:56:07.000+00:00
             Valid: true
           error_message: error_message
+          failed_images:
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            deleted_at:
+              Time: 2000-01-23T04:56:07.000+00:00
+              Valid: true
+            error: error
+            id: 0
+            image_name: image_name
+            scan_id: 0
+            status: status
+            updated_at: 2000-01-23T04:56:07.000+00:00
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            deleted_at:
+              Time: 2000-01-23T04:56:07.000+00:00
+              Valid: true
+            error: error
+            id: 0
+            image_name: image_name
+            scan_id: 0
+            status: status
+            updated_at: 2000-01-23T04:56:07.000+00:00
           full_coverage: true
           id: 0
           last_poll_error: last_poll_error
           last_polled_at: 2000-01-23T04:56:07.000+00:00
-          poll_failures: 6
-          scanned_images: 1
+          poll_failures: 5
+          scanned_images: 5
           scanner_db_built: 2000-01-23T04:56:07.000+00:00
           scanner_version: scanner_version
           scopes:
@@ -18252,11 +17838,11 @@ components:
           stack_name: stack_name
           started_at: 2000-01-23T04:56:07.000+00:00
           status: status
-          total_images: 3
+          total_images: 4
           updated_at: 2000-01-23T04:56:07.000+00:00
           vulnerabilities:
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -18275,7 +17861,7 @@ components:
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerability_id: vulnerability_id
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -18409,64 +17995,6 @@ components:
       - target_name
       - target_type
       - target_user_id
-      - updated_at
-      type: object
-    Server:
-      example:
-        backups_enabled: true
-        created_at: 2000-01-23T04:56:07.000+00:00
-        deleted_at:
-          Time: 2000-01-23T04:56:07.000+00:00
-          Valid: true
-        description: description
-        host: host
-        id: 0
-        is_active: true
-        name: name
-        port: 7
-        s3_bucket_id: 0
-        skip_ssl_verification: true
-        updated_at: 2000-01-23T04:56:07.000+00:00
-      properties:
-        backups_enabled:
-          type: boolean
-        created_at:
-          format: date-time
-          type: string
-        deleted_at:
-          $ref: "#/components/schemas/DeletedAt"
-        description:
-          type: string
-        host:
-          type: string
-        id:
-          minimum: 0
-          type: integer
-        is_active:
-          type: boolean
-        name:
-          type: string
-        port:
-          type: integer
-        s3_bucket_id:
-          minimum: 0
-          nullable: true
-          type: integer
-        skip_ssl_verification:
-          nullable: true
-          type: boolean
-        updated_at:
-          format: date-time
-          type: string
-      required:
-      - backups_enabled
-      - created_at
-      - description
-      - host
-      - id
-      - is_active
-      - name
-      - port
       - updated_at
       type: object
     ServerBackups:
@@ -19817,12 +19345,33 @@ components:
             Time: 2000-01-23T04:56:07.000+00:00
             Valid: true
           error_message: error_message
+          failed_images:
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            deleted_at:
+              Time: 2000-01-23T04:56:07.000+00:00
+              Valid: true
+            error: error
+            id: 0
+            image_name: image_name
+            scan_id: 0
+            status: status
+            updated_at: 2000-01-23T04:56:07.000+00:00
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            deleted_at:
+              Time: 2000-01-23T04:56:07.000+00:00
+              Valid: true
+            error: error
+            id: 0
+            image_name: image_name
+            scan_id: 0
+            status: status
+            updated_at: 2000-01-23T04:56:07.000+00:00
           full_coverage: true
           id: 0
           last_poll_error: last_poll_error
           last_polled_at: 2000-01-23T04:56:07.000+00:00
-          poll_failures: 6
-          scanned_images: 1
+          poll_failures: 5
+          scanned_images: 5
           scanner_db_built: 2000-01-23T04:56:07.000+00:00
           scanner_version: scanner_version
           scopes:
@@ -19870,11 +19419,11 @@ components:
           stack_name: stack_name
           started_at: 2000-01-23T04:56:07.000+00:00
           status: status
-          total_images: 3
+          total_images: 4
           updated_at: 2000-01-23T04:56:07.000+00:00
           vulnerabilities:
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -19893,7 +19442,7 @@ components:
             updated_at: 2000-01-23T04:56:07.000+00:00
             vulnerability_id: vulnerability_id
           - created_at: 2000-01-23T04:56:07.000+00:00
-            cvss: 2.027123023002322
+            cvss: 7.386281948385884
             data_source: data_source
             deleted_at:
               Time: 2000-01-23T04:56:07.000+00:00
@@ -20417,72 +19966,6 @@ components:
         parallelism:
           nullable: true
           type: integer
-      type: object
-    User:
-      example:
-        created_at: 2000-01-23T04:56:07.000+00:00
-        deleted_at:
-          Time: 2000-01-23T04:56:07.000+00:00
-          Valid: true
-        email: email
-        email_verified_at: 2000-01-23T04:56:07.000+00:00
-        id: 0
-        last_login_at: 2000-01-23T04:56:07.000+00:00
-        roles:
-        - created_at: 2000-01-23T04:56:07.000+00:00
-          deleted_at:
-            Time: 2000-01-23T04:56:07.000+00:00
-            Valid: true
-          description: description
-          id: 0
-          is_admin: true
-          name: name
-          updated_at: 2000-01-23T04:56:07.000+00:00
-        - created_at: 2000-01-23T04:56:07.000+00:00
-          deleted_at:
-            Time: 2000-01-23T04:56:07.000+00:00
-            Valid: true
-          description: description
-          id: 0
-          is_admin: true
-          name: name
-          updated_at: 2000-01-23T04:56:07.000+00:00
-        updated_at: 2000-01-23T04:56:07.000+00:00
-        username: username
-      properties:
-        created_at:
-          format: date-time
-          type: string
-        deleted_at:
-          $ref: "#/components/schemas/DeletedAt"
-        email:
-          type: string
-        email_verified_at:
-          format: date-time
-          nullable: true
-          type: string
-        id:
-          minimum: 0
-          type: integer
-        last_login_at:
-          format: date-time
-          nullable: true
-          type: string
-        roles:
-          items:
-            $ref: "#/components/schemas/Role"
-          type: array
-        updated_at:
-          format: date-time
-          type: string
-        username:
-          type: string
-      required:
-      - created_at
-      - email
-      - id
-      - updated_at
-      - username
       type: object
     UserIdentity:
       properties:
