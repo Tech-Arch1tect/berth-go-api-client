@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **Networks** | Pointer to [**map[string]ServiceNetworkConfig**](ServiceNetworkConfig.md) |  | [optional] 
 **Ports** | Pointer to [**[]PortMapping**](PortMapping.md) |  | [optional] 
 **Restart** | Pointer to **NullableString** |  | [optional] 
+**Secrets** | Pointer to **[]string** |  | [optional] 
 **Volumes** | Pointer to [**[]VolumeMount2**](VolumeMount2.md) |  | [optional] 
 
 ## Methods
@@ -427,6 +428,41 @@ HasRestart returns a boolean if a field has been set.
 `func (o *ServiceChanges) UnsetRestart()`
 
 UnsetRestart ensures that no value is present for Restart, not even an explicit nil
+### GetSecrets
+
+`func (o *ServiceChanges) GetSecrets() []string`
+
+GetSecrets returns the Secrets field if non-nil, zero value otherwise.
+
+### GetSecretsOk
+
+`func (o *ServiceChanges) GetSecretsOk() (*[]string, bool)`
+
+GetSecretsOk returns a tuple with the Secrets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecrets
+
+`func (o *ServiceChanges) SetSecrets(v []string)`
+
+SetSecrets sets Secrets field to given value.
+
+### HasSecrets
+
+`func (o *ServiceChanges) HasSecrets() bool`
+
+HasSecrets returns a boolean if a field has been set.
+
+### SetSecretsNil
+
+`func (o *ServiceChanges) SetSecretsNil(b bool)`
+
+ SetSecretsNil sets the value for Secrets to be an explicit nil
+
+### UnsetSecrets
+`func (o *ServiceChanges) UnsetSecrets()`
+
+UnsetSecrets ensures that no value is present for Secrets, not even an explicit nil
 ### GetVolumes
 
 `func (o *ServiceChanges) GetVolumes() []VolumeMount2`

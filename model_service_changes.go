@@ -31,6 +31,7 @@ type ServiceChanges struct {
 	Networks map[string]*ServiceNetworkConfig `json:"networks,omitempty"`
 	Ports []PortMapping `json:"ports,omitempty"`
 	Restart NullableString `json:"restart,omitempty"`
+	Secrets []string `json:"secrets,omitempty"`
 	Volumes []VolumeMount2 `json:"volumes,omitempty"`
 }
 
@@ -507,6 +508,39 @@ func (o *ServiceChanges) UnsetRestart() {
 	o.Restart.Unset()
 }
 
+// GetSecrets returns the Secrets field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ServiceChanges) GetSecrets() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.Secrets
+}
+
+// GetSecretsOk returns a tuple with the Secrets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServiceChanges) GetSecretsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Secrets) {
+		return nil, false
+	}
+	return o.Secrets, true
+}
+
+// HasSecrets returns a boolean if a field has been set.
+func (o *ServiceChanges) HasSecrets() bool {
+	if o != nil && !IsNil(o.Secrets) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecrets gets a reference to the given []string and assigns it to the Secrets field.
+func (o *ServiceChanges) SetSecrets(v []string) {
+	o.Secrets = v
+}
+
 // GetVolumes returns the Volumes field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ServiceChanges) GetVolumes() []VolumeMount2 {
 	if o == nil {
@@ -585,6 +619,9 @@ func (o ServiceChanges) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Restart.IsSet() {
 		toSerialize["restart"] = o.Restart.Get()
+	}
+	if o.Secrets != nil {
+		toSerialize["secrets"] = o.Secrets
 	}
 	if o.Volumes != nil {
 		toSerialize["volumes"] = o.Volumes

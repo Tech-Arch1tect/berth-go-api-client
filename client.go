@@ -77,6 +77,8 @@ type APIClient struct {
 
 	S3BucketsAPI *S3BucketsAPIService
 
+	SecretsAPI *SecretsAPIService
+
 	ServersAPI *ServersAPIService
 
 	SessionsAPI *SessionsAPIService
@@ -134,6 +136,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ProfileAPI = (*ProfileAPIService)(&c.common)
 	c.RegistriesAPI = (*RegistriesAPIService)(&c.common)
 	c.S3BucketsAPI = (*S3BucketsAPIService)(&c.common)
+	c.SecretsAPI = (*SecretsAPIService)(&c.common)
 	c.ServersAPI = (*ServersAPIService)(&c.common)
 	c.SessionsAPI = (*SessionsAPIService)(&c.common)
 	c.StacksAPI = (*StacksAPIService)(&c.common)

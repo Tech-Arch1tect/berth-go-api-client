@@ -4556,7 +4556,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
-          description: Insufficient permissions
+          description: "Insufficient permissions, or the component holds secrets,\
+            \ which cannot be downloaded"
         "404":
           content:
             application/json:
@@ -4651,7 +4652,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
-          description: Insufficient permissions
+          description: "Insufficient permissions, or the component holds secrets,\
+            \ which cannot be browsed"
         "404":
           content:
             application/json:
@@ -6087,6 +6089,291 @@ paths:
       summary: Check stack permissions
       tags:
       - stacks
+  /api/v1/servers/{serverid}/stacks/{stackname}/secrets:
+    get:
+      description: "Lists the stack's secrets: name, when it was last written, and\
+        \ the absolute path on the server to reference as a compose secret file. Values\
+        \ are never returned. Requires secrets.manage."
+      parameters:
+      - description: Server ID
+        explode: false
+        in: path
+        name: serverid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Stack name
+        explode: false
+        in: path
+        name: stackname
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_ListSecretsData"
+          description: Secrets of the stack
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - apiKey: []
+      - session: []
+      summary: List stack secrets
+      tags:
+      - secrets
+  /api/v1/servers/{serverid}/stacks/{stackname}/secrets/{name}:
+    delete:
+      description: Deletes a secret file. Containers already running keep the copy
+        they mounted until recreated. Requires secrets.manage.
+      parameters:
+      - description: Server ID
+        explode: false
+        in: path
+        name: serverid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Stack name
+        explode: false
+        in: path
+        name: stackname
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: Secret name
+        explode: false
+        in: path
+        name: name
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: Secret deleted
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid name
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Secret or stack not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - apiKey: []
+      - session: []
+      summary: Delete a stack secret
+      tags:
+      - secrets
+    put:
+      description: Creates or replaces a secret's value. The value is written on the
+        server and can never be read back through Berth. Requires secrets.manage.
+      parameters:
+      - description: Server ID
+        explode: false
+        in: path
+        name: serverid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Stack name
+        explode: false
+        in: path
+        name: stackname
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: "Secret name: letters, digits, dots, dashes and underscores,\
+          \ not starting with a dot"
+        explode: false
+        in: path
+        name: name
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetSecretRequest"
+        description: The secret value
+        required: true
+      responses:
+        "204":
+          description: Secret written
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid name or value
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - apiKey: []
+      - session: []
+      summary: Set a stack secret
+      tags:
+      - secrets
+  /api/v1/servers/{serverid}/stacks/{stackname}/secrets/{name}/generate:
+    post:
+      description: "Creates or replaces a secret with a random value generated on\
+        \ the server. Nobody sees the value. Every setting is optional: length 4 to\
+        \ 256 (default 32); lowercase, uppercase and digits default on, symbols (!#%&*+-=?@^_~)\
+        \ and exclude_ambiguous (drops 0 O o 1 l I) default off. At least one character\
+        \ set must be on, and the value contains at least one character from each.\
+        \ Requires secrets.manage."
+      parameters:
+      - description: Server ID
+        explode: false
+        in: path
+        name: serverid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Stack name
+        explode: false
+        in: path
+        name: stackname
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: Secret name
+        explode: false
+        in: path
+        name: name
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateSecretRequest"
+        description: Generation settings
+        required: true
+      responses:
+        "204":
+          description: Secret generated
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid name or generation settings
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - apiKey: []
+      - session: []
+      summary: Generate a stack secret
+      tags:
+      - secrets
   /api/v1/servers/{serverid}/stacks/{stackname}/stats:
     get:
       description: Returns resource usage statistics for all containers in a stack
@@ -8117,6 +8404,9 @@ components:
               published: published
               target: target
             restart: restart
+            secrets:
+            - secrets
+            - secrets
             volumes:
             - read_only: true
               source: source
@@ -9548,6 +9838,34 @@ components:
           type: string
       required:
       - message
+      type: object
+    GenerateSecretRequest:
+      example:
+        digits: true
+        exclude_ambiguous: true
+        length: 0
+        lowercase: true
+        symbols: true
+        uppercase: true
+      properties:
+        digits:
+          nullable: true
+          type: boolean
+        exclude_ambiguous:
+          nullable: true
+          type: boolean
+        length:
+          nullable: true
+          type: integer
+        lowercase:
+          nullable: true
+          type: boolean
+        symbols:
+          nullable: true
+          type: boolean
+        uppercase:
+          nullable: true
+          type: boolean
       type: object
     GetCredentialData:
       example:
@@ -11368,6 +11686,23 @@ components:
           type: array
       required:
       - roles
+      type: object
+    ListSecretsData:
+      example:
+        secrets:
+        - name: name
+          path: path
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        - name: name
+          path: path
+          updated_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        secrets:
+          items:
+            $ref: "#/components/schemas/Secret"
+          type: array
+      required:
+      - secrets
       type: object
     ListServersData:
       example:
@@ -15147,6 +15482,36 @@ components:
       - data
       - success
       type: object
+    Response_ListSecretsData:
+      example:
+        data:
+          secrets:
+          - name: name
+            path: path
+            updated_at: 2000-01-23T04:56:07.000+00:00
+          - name: name
+            path: path
+            updated_at: 2000-01-23T04:56:07.000+00:00
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/ListSecretsData"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
     Response_ListServersData:
       example:
         data:
@@ -18306,6 +18671,24 @@ components:
       required:
       - scan
       type: object
+    Secret:
+      example:
+        name: name
+        path: path
+        updated_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        name:
+          type: string
+        path:
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+      required:
+      - name
+      - path
+      - updated_at
+      type: object
     SecretConfig:
       properties:
         environment:
@@ -18666,6 +19049,9 @@ components:
           published: published
           target: target
         restart: restart
+        secrets:
+        - secrets
+        - secrets
         volumes:
         - read_only: true
           source: source
@@ -18728,6 +19114,11 @@ components:
         restart:
           nullable: true
           type: string
+        secrets:
+          items:
+            type: string
+          nullable: true
+          type: array
         volumes:
           items:
             $ref: "#/components/schemas/VolumeMount2"
@@ -18865,6 +19256,15 @@ components:
           type: string
       required:
       - message
+      type: object
+    SetSecretRequest:
+      example:
+        value: value
+      properties:
+        value:
+          type: string
+      required:
+      - value
       type: object
     SkippedMount:
       example:
@@ -20267,6 +20667,9 @@ components:
                 published: published
                 target: target
               restart: restart
+              secrets:
+              - secrets
+              - secrets
               volumes:
               - read_only: true
                 source: source

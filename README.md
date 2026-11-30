@@ -170,6 +170,10 @@ Class | Method | HTTP request | Description
 *S3BucketsAPI* | [**ApiV1AdminS3BucketsIdGet**](docs/S3BucketsAPI.md#apiv1admins3bucketsidget) | **Get** /api/v1/admin/s3-buckets/{id} | Get an S3 bucket configuration
 *S3BucketsAPI* | [**ApiV1AdminS3BucketsIdPut**](docs/S3BucketsAPI.md#apiv1admins3bucketsidput) | **Put** /api/v1/admin/s3-buckets/{id} | Update an S3 bucket configuration
 *S3BucketsAPI* | [**ApiV1AdminS3BucketsPost**](docs/S3BucketsAPI.md#apiv1admins3bucketspost) | **Post** /api/v1/admin/s3-buckets | Create an S3 bucket configuration
+*SecretsAPI* | [**ApiV1ServersServeridStacksStacknameSecretsGet**](docs/SecretsAPI.md#apiv1serversserveridstacksstacknamesecretsget) | **Get** /api/v1/servers/{serverid}/stacks/{stackname}/secrets | List stack secrets
+*SecretsAPI* | [**ApiV1ServersServeridStacksStacknameSecretsNameDelete**](docs/SecretsAPI.md#apiv1serversserveridstacksstacknamesecretsnamedelete) | **Delete** /api/v1/servers/{serverid}/stacks/{stackname}/secrets/{name} | Delete a stack secret
+*SecretsAPI* | [**ApiV1ServersServeridStacksStacknameSecretsNameGeneratePost**](docs/SecretsAPI.md#apiv1serversserveridstacksstacknamesecretsnamegeneratepost) | **Post** /api/v1/servers/{serverid}/stacks/{stackname}/secrets/{name}/generate | Generate a stack secret
+*SecretsAPI* | [**ApiV1ServersServeridStacksStacknameSecretsNamePut**](docs/SecretsAPI.md#apiv1serversserveridstacksstacknamesecretsnameput) | **Put** /api/v1/servers/{serverid}/stacks/{stackname}/secrets/{name} | Set a stack secret
 *ServersAPI* | [**ApiV1ServersGet**](docs/ServersAPI.md#apiv1serversget) | **Get** /api/v1/servers | List accessible servers
 *ServersAPI* | [**ApiV1ServersServeridGet**](docs/ServersAPI.md#apiv1serversserveridget) | **Get** /api/v1/servers/{serverid} | Get server
 *ServersAPI* | [**ApiV1ServersServeridStatisticsGet**](docs/ServersAPI.md#apiv1serversserveridstatisticsget) | **Get** /api/v1/servers/{serverid}/statistics | Get server statistics
@@ -285,6 +289,7 @@ Class | Method | HTTP request | Description
  - [FileContent](docs/FileContent.md)
  - [FileEntry](docs/FileEntry.md)
  - [FileMessageData](docs/FileMessageData.md)
+ - [GenerateSecretRequest](docs/GenerateSecretRequest.md)
  - [GetCredentialData](docs/GetCredentialData.md)
  - [GetLatestScanData](docs/GetLatestScanData.md)
  - [GetScanData](docs/GetScanData.md)
@@ -321,6 +326,7 @@ Class | Method | HTTP request | Description
  - [ListResponse](docs/ListResponse.md)
  - [ListRoleStackPermissionsData](docs/ListRoleStackPermissionsData.md)
  - [ListRolesData](docs/ListRolesData.md)
+ - [ListSecretsData](docs/ListSecretsData.md)
  - [ListServersData](docs/ListServersData.md)
  - [ListStacksData](docs/ListStacksData.md)
  - [ListUsersData](docs/ListUsersData.md)
@@ -415,6 +421,7 @@ Class | Method | HTTP request | Description
  - [ResponseListResponse](docs/ResponseListResponse.md)
  - [ResponseListRoleStackPermissionsData](docs/ResponseListRoleStackPermissionsData.md)
  - [ResponseListRolesData](docs/ResponseListRolesData.md)
+ - [ResponseListSecretsData](docs/ResponseListSecretsData.md)
  - [ResponseListServersData](docs/ResponseListServersData.md)
  - [ResponseListStacksData](docs/ResponseListStacksData.md)
  - [ResponseListUsersData](docs/ResponseListUsersData.md)
@@ -472,6 +479,7 @@ Class | Method | HTTP request | Description
  - [ScanServiceImage](docs/ScanServiceImage.md)
  - [ScanTrendPoint](docs/ScanTrendPoint.md)
  - [ScanWithSummary](docs/ScanWithSummary.md)
+ - [Secret](docs/Secret.md)
  - [SecretConfig](docs/SecretConfig.md)
  - [SecurityAuditLogInfo](docs/SecurityAuditLogInfo.md)
  - [ServerBackups](docs/ServerBackups.md)
@@ -485,6 +493,7 @@ Class | Method | HTTP request | Description
  - [ServiceNetworkConfig](docs/ServiceNetworkConfig.md)
  - [SessionItem](docs/SessionItem.md)
  - [SessionMessageData](docs/SessionMessageData.md)
+ - [SetSecretRequest](docs/SetSecretRequest.md)
  - [SkippedMount](docs/SkippedMount.md)
  - [Stack](docs/Stack.md)
  - [StackBackupSummary](docs/StackBackupSummary.md)
