@@ -20,6 +20,7 @@ Method | HTTP request | Description
 [**ApiV1AdminRolesRoleIdStackPermissionsGet**](AdminAPI.md#ApiV1AdminRolesRoleIdStackPermissionsGet) | **Get** /api/v1/admin/roles/{roleId}/stack-permissions | List role stack permissions
 [**ApiV1AdminRolesRoleIdStackPermissionsPermissionIdDelete**](AdminAPI.md#ApiV1AdminRolesRoleIdStackPermissionsPermissionIdDelete) | **Delete** /api/v1/admin/roles/{roleId}/stack-permissions/{permissionId} | Delete a role stack permission
 [**ApiV1AdminRolesRoleIdStackPermissionsPost**](AdminAPI.md#ApiV1AdminRolesRoleIdStackPermissionsPost) | **Post** /api/v1/admin/roles/{roleId}/stack-permissions | Create a role stack permission
+[**ApiV1AdminRolesRoleIdStackPermissionsPut**](AdminAPI.md#ApiV1AdminRolesRoleIdStackPermissionsPut) | **Put** /api/v1/admin/roles/{roleId}/stack-permissions | Replace a role&#39;s stack permissions
 [**ApiV1AdminSecurityAuditLogsGet**](AdminAPI.md#ApiV1AdminSecurityAuditLogsGet) | **Get** /api/v1/admin/security-audit-logs | List security audit logs
 [**ApiV1AdminSecurityAuditLogsIdGet**](AdminAPI.md#ApiV1AdminSecurityAuditLogsIdGet) | **Get** /api/v1/admin/security-audit-logs/{id} | Get security audit log details
 [**ApiV1AdminSecurityAuditLogsStatsGet**](AdminAPI.md#ApiV1AdminSecurityAuditLogsStatsGet) | **Get** /api/v1/admin/security-audit-logs/stats | Get security audit statistics
@@ -1102,6 +1103,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ResponseMessageData**](ResponseMessageData.md)
+
+### Authorization
+
+[apiKey](../README.md#apiKey), [session](../README.md#session), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiV1AdminRolesRoleIdStackPermissionsPut
+
+> ResponseStackPermissionRule ApiV1AdminRolesRoleIdStackPermissionsPut(ctx, roleId).ReplaceStackPermissionsRequest(replaceStackPermissionsRequest).Execute()
+
+Replace a role's stack permissions
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/tech-arch1tect/berth-go-api-client"
+)
+
+func main() {
+	roleId := int32(56) // int32 | Role ID
+	replaceStackPermissionsRequest := *openapiclient.NewReplaceStackPermissionsRequest([]openapiclient.CreateStackPermissionRequest{*openapiclient.NewCreateStackPermissionRequest(int32(123), int32(123), "StackPattern_example")}) // ReplaceStackPermissionsRequest | The complete desired rule list
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminAPI.ApiV1AdminRolesRoleIdStackPermissionsPut(context.Background(), roleId).ReplaceStackPermissionsRequest(replaceStackPermissionsRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminAPI.ApiV1AdminRolesRoleIdStackPermissionsPut``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiV1AdminRolesRoleIdStackPermissionsPut`: ResponseStackPermissionRule
+	fmt.Fprintf(os.Stdout, "Response from `AdminAPI.ApiV1AdminRolesRoleIdStackPermissionsPut`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**roleId** | **int32** | Role ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiV1AdminRolesRoleIdStackPermissionsPutRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **replaceStackPermissionsRequest** | [**ReplaceStackPermissionsRequest**](ReplaceStackPermissionsRequest.md) | The complete desired rule list | 
+
+### Return type
+
+[**ResponseStackPermissionRule**](ResponseStackPermissionRule.md)
 
 ### Authorization
 

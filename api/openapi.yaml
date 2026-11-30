@@ -767,8 +767,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
-          description: "Invalid request, administrator role, duplicate rule, or API-key-only\
-            \ permission"
+          description: "Invalid request or stack pattern, administrator role, unknown\
+            \ server, duplicate rule, or API-key-only permission"
         "401":
           content:
             application/json:
@@ -798,6 +798,79 @@ paths:
       - apiKey: []
       - session: []
       summary: Create a role stack permission
+      tags:
+      - admin
+    put:
+      description: Replaces every stack permission rule of a role with the given list
+        in one transaction. Each rule is checked with the same rules as creating a
+        single one; if any rule cannot be saved nothing changes and the response names
+        each failing rule by its index (details key rules.N). Duplicate rules are
+        merged and unchanged rules keep their IDs. An empty list removes every rule.
+        Requires admin permissions.
+      parameters:
+      - description: Role ID
+        explode: false
+        in: path
+        name: roleId
+        required: true
+        schema:
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplaceStackPermissionsRequest"
+        description: The complete desired rule list
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_StackPermissionRule"
+          description: Rules after the replacement
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid request or administrator role
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Admin access required
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Role not found
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Some rules cannot be saved; nothing was changed
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - apiKey: []
+      - session: []
+      summary: Replace a role's stack permissions
       tags:
       - admin
   /api/v1/admin/roles/{roleId}/stack-permissions/{permissionId}:
@@ -2269,6 +2342,36 @@ paths:
       summary: Create API key
       tags:
       - api-keys
+  /api/v1/api-keys/grantable-permissions:
+    get:
+      description: "Returns every permission with its description, the permissions\
+        \ the caller can grant on all servers, and per accessible server the permissions\
+        \ the caller can grant there. Uses the same rules as adding a scope."
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_GrantablePermissionsData"
+          description: Grantable permissions
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: List permissions the caller can grant to API keys
+      tags:
+      - api-keys
   /api/v1/api-keys/{id}:
     delete:
       description: Revokes (deletes) an API key. This action cannot be undone.
@@ -2439,6 +2542,71 @@ paths:
       - bearerAuth: []
       - session: []
       summary: Add scope to API key
+      tags:
+      - api-keys
+    put:
+      description: Replaces every scope of an API key with the given list in one transaction.
+        Each entry is checked with the same rules as adding a single scope; if any
+        entry cannot be granted nothing changes and the response names each failing
+        entry by its index (details key scopes.N). Duplicate entries are merged. An
+        empty list removes every scope.
+      parameters:
+      - description: API key ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplaceScopesRequest"
+        description: The complete desired scope list
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_APIKeyScopeInfo"
+          description: Scopes after the replacement
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: API key not found
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Some entries cannot be granted; nothing was changed
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Replace API key scopes
       tags:
       - api-keys
   /api/v1/api-keys/{id}/scopes/{scopeId}:
@@ -4003,6 +4171,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Access denied
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
         "500":
           content:
             application/json:
@@ -4543,6 +4717,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
         "500":
           content:
             application/json:
@@ -4609,6 +4789,19 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: The change cannot be applied or the resulting compose file
+            is invalid; the message gives the reason
         "500":
           content:
             application/json:
@@ -4768,6 +4961,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Access denied
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
         "500":
           content:
             application/json:
@@ -5614,6 +5813,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Access denied
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
         "500":
           content:
             application/json:
@@ -5750,6 +5955,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Access denied
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
         "500":
           content:
             application/json:
@@ -5967,6 +6178,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Access denied
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Stack not found
         "500":
           content:
             application/json:
@@ -6275,6 +6492,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Server not found
         "500":
           content:
             application/json:
@@ -10054,6 +10277,86 @@ components:
       - all_roles
       - user
       type: object
+    GrantablePermission:
+      example:
+        description: description
+        is_api_key_only: true
+        name: name
+      properties:
+        description:
+          type: string
+        is_api_key_only:
+          type: boolean
+        name:
+          type: string
+      required:
+      - description
+      - is_api_key_only
+      - name
+      type: object
+    GrantablePermissionsData:
+      example:
+        all_servers:
+        - all_servers
+        - all_servers
+        permissions:
+        - description: description
+          is_api_key_only: true
+          name: name
+        - description: description
+          is_api_key_only: true
+          name: name
+        servers:
+        - permissions:
+          - permissions
+          - permissions
+          server_id: 0
+          server_name: server_name
+        - permissions:
+          - permissions
+          - permissions
+          server_id: 0
+          server_name: server_name
+      properties:
+        all_servers:
+          items:
+            type: string
+          type: array
+        permissions:
+          items:
+            $ref: "#/components/schemas/GrantablePermission"
+          type: array
+        servers:
+          items:
+            $ref: "#/components/schemas/GrantableServer"
+          type: array
+      required:
+      - all_servers
+      - permissions
+      - servers
+      type: object
+    GrantableServer:
+      example:
+        permissions:
+        - permissions
+        - permissions
+        server_id: 0
+        server_name: server_name
+      properties:
+        permissions:
+          items:
+            type: string
+          type: array
+        server_id:
+          minimum: 0
+          type: integer
+        server_name:
+          type: string
+      required:
+      - permissions
+      - server_id
+      - server_name
+      type: object
     HealthLog:
       properties:
         end:
@@ -12478,6 +12781,40 @@ components:
       - new_path
       - old_path
       type: object
+    ReplaceScopesRequest:
+      example:
+        scopes:
+        - permission: permission
+          server_id: 0
+          stack_pattern: stack_pattern
+        - permission: permission
+          server_id: 0
+          stack_pattern: stack_pattern
+      properties:
+        scopes:
+          items:
+            $ref: "#/components/schemas/AddScopeRequest"
+          type: array
+      required:
+      - scopes
+      type: object
+    ReplaceStackPermissionsRequest:
+      example:
+        rules:
+        - permission_id: 0
+          server_id: 0
+          stack_pattern: stack_pattern
+        - permission_id: 0
+          server_id: 0
+          stack_pattern: stack_pattern
+      properties:
+        rules:
+          items:
+            $ref: "#/components/schemas/CreateStackPermissionRequest"
+          type: array
+      required:
+      - rules
+      type: object
     ResourceLimits:
       properties:
         cpu_cores:
@@ -14395,6 +14732,50 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/GetUserRolesData"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_GrantablePermissionsData:
+      example:
+        data:
+          all_servers:
+          - all_servers
+          - all_servers
+          permissions:
+          - description: description
+            is_api_key_only: true
+            name: name
+          - description: description
+            is_api_key_only: true
+            name: name
+          servers:
+          - permissions:
+            - permissions
+            - permissions
+            server_id: 0
+            server_name: server_name
+          - permissions:
+            - permissions
+            - permissions
+            server_id: 0
+            server_name: server_name
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/GrantablePermissionsData"
         error:
           allOf:
           - $ref: "#/components/schemas/Error"
@@ -16485,6 +16866,41 @@ components:
       - data
       - success
       type: object
+    Response_StackPermissionRule:
+      example:
+        data:
+        - id: 0
+          is_stack_based: true
+          permission_id: 0
+          server_id: 0
+          stack_pattern: stack_pattern
+        - id: 0
+          is_stack_based: true
+          permission_id: 0
+          server_id: 0
+          stack_pattern: stack_pattern
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/StackPermissionRule"
+          type: array
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
     Response_StackPermissionsData:
       example:
         data:
@@ -18302,6 +18718,7 @@ components:
             allOf:
             - $ref: "#/components/schemas/ServiceNetworkConfig"
             nullable: true
+          nullable: true
           type: object
         ports:
           items:

@@ -347,6 +347,16 @@ SetNetworks sets Networks field to given value.
 
 HasNetworks returns a boolean if a field has been set.
 
+### SetNetworksNil
+
+`func (o *ServiceChanges) SetNetworksNil(b bool)`
+
+ SetNetworksNil sets the value for Networks to be an explicit nil
+
+### UnsetNetworks
+`func (o *ServiceChanges) UnsetNetworks()`
+
+UnsetNetworks ensures that no value is present for Networks, not even an explicit nil
 ### GetPorts
 
 `func (o *ServiceChanges) GetPorts() []PortMapping`

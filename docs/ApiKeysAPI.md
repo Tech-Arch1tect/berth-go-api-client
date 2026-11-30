@@ -5,10 +5,12 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**ApiV1ApiKeysGet**](ApiKeysAPI.md#ApiV1ApiKeysGet) | **Get** /api/v1/api-keys | List API keys
+[**ApiV1ApiKeysGrantablePermissionsGet**](ApiKeysAPI.md#ApiV1ApiKeysGrantablePermissionsGet) | **Get** /api/v1/api-keys/grantable-permissions | List permissions the caller can grant to API keys
 [**ApiV1ApiKeysIdDelete**](ApiKeysAPI.md#ApiV1ApiKeysIdDelete) | **Delete** /api/v1/api-keys/{id} | Revoke API key
 [**ApiV1ApiKeysIdGet**](ApiKeysAPI.md#ApiV1ApiKeysIdGet) | **Get** /api/v1/api-keys/{id} | Get API key
 [**ApiV1ApiKeysIdScopesGet**](ApiKeysAPI.md#ApiV1ApiKeysIdScopesGet) | **Get** /api/v1/api-keys/{id}/scopes | List API key scopes
 [**ApiV1ApiKeysIdScopesPost**](ApiKeysAPI.md#ApiV1ApiKeysIdScopesPost) | **Post** /api/v1/api-keys/{id}/scopes | Add scope to API key
+[**ApiV1ApiKeysIdScopesPut**](ApiKeysAPI.md#ApiV1ApiKeysIdScopesPut) | **Put** /api/v1/api-keys/{id}/scopes | Replace API key scopes
 [**ApiV1ApiKeysIdScopesScopeIdDelete**](ApiKeysAPI.md#ApiV1ApiKeysIdScopesScopeIdDelete) | **Delete** /api/v1/api-keys/{id}/scopes/{scopeId} | Remove scope from API key
 [**ApiV1ApiKeysPost**](ApiKeysAPI.md#ApiV1ApiKeysPost) | **Post** /api/v1/api-keys | Create API key
 
@@ -60,6 +62,67 @@ Other parameters are passed through a pointer to a apiApiV1ApiKeysGetRequest str
 ### Return type
 
 [**ResponseAPIKeyInfo**](ResponseAPIKeyInfo.md)
+
+### Authorization
+
+[session](../README.md#session), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiV1ApiKeysGrantablePermissionsGet
+
+> ResponseGrantablePermissionsData ApiV1ApiKeysGrantablePermissionsGet(ctx).Execute()
+
+List permissions the caller can grant to API keys
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/tech-arch1tect/berth-go-api-client"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApiKeysAPI.ApiV1ApiKeysGrantablePermissionsGet(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApiKeysAPI.ApiV1ApiKeysGrantablePermissionsGet``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiV1ApiKeysGrantablePermissionsGet`: ResponseGrantablePermissionsData
+	fmt.Fprintf(os.Stdout, "Response from `ApiKeysAPI.ApiV1ApiKeysGrantablePermissionsGet`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiV1ApiKeysGrantablePermissionsGetRequest struct via the builder pattern
+
+
+### Return type
+
+[**ResponseGrantablePermissionsData**](ResponseGrantablePermissionsData.md)
 
 ### Authorization
 
@@ -342,6 +405,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ResponseMessageData3**](ResponseMessageData3.md)
+
+### Authorization
+
+[session](../README.md#session), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiV1ApiKeysIdScopesPut
+
+> ResponseAPIKeyScopeInfo ApiV1ApiKeysIdScopesPut(ctx, id).ReplaceScopesRequest(replaceScopesRequest).Execute()
+
+Replace API key scopes
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/tech-arch1tect/berth-go-api-client"
+)
+
+func main() {
+	id := int32(56) // int32 | API key ID
+	replaceScopesRequest := *openapiclient.NewReplaceScopesRequest([]openapiclient.AddScopeRequest{*openapiclient.NewAddScopeRequest("Permission_example", "StackPattern_example")}) // ReplaceScopesRequest | The complete desired scope list
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApiKeysAPI.ApiV1ApiKeysIdScopesPut(context.Background(), id).ReplaceScopesRequest(replaceScopesRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApiKeysAPI.ApiV1ApiKeysIdScopesPut``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiV1ApiKeysIdScopesPut`: ResponseAPIKeyScopeInfo
+	fmt.Fprintf(os.Stdout, "Response from `ApiKeysAPI.ApiV1ApiKeysIdScopesPut`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** | API key ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiV1ApiKeysIdScopesPutRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **replaceScopesRequest** | [**ReplaceScopesRequest**](ReplaceScopesRequest.md) | The complete desired scope list | 
+
+### Return type
+
+[**ResponseAPIKeyScopeInfo**](ResponseAPIKeyScopeInfo.md)
 
 ### Authorization
 

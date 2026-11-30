@@ -399,9 +399,9 @@ func (o *ServiceChanges) SetLabels(v map[string]*string) {
 	o.Labels = &v
 }
 
-// GetNetworks returns the Networks field value if set, zero value otherwise.
+// GetNetworks returns the Networks field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ServiceChanges) GetNetworks() map[string]*ServiceNetworkConfig {
-	if o == nil || IsNil(o.Networks) {
+	if o == nil {
 		var ret map[string]*ServiceNetworkConfig
 		return ret
 	}
@@ -410,6 +410,7 @@ func (o *ServiceChanges) GetNetworks() map[string]*ServiceNetworkConfig {
 
 // GetNetworksOk returns a tuple with the Networks field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceChanges) GetNetworksOk() (map[string]*ServiceNetworkConfig, bool) {
 	if o == nil || IsNil(o.Networks) {
 		return map[string]*ServiceNetworkConfig{}, false
@@ -576,7 +577,7 @@ func (o ServiceChanges) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Labels) {
 		toSerialize["labels"] = o.Labels
 	}
-	if !IsNil(o.Networks) {
+	if o.Networks != nil {
 		toSerialize["networks"] = o.Networks
 	}
 	if o.Ports != nil {

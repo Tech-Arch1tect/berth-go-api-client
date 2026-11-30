@@ -87,6 +87,7 @@ Class | Method | HTTP request | Description
 *AdminAPI* | [**ApiV1AdminRolesRoleIdStackPermissionsGet**](docs/AdminAPI.md#apiv1adminrolesroleidstackpermissionsget) | **Get** /api/v1/admin/roles/{roleId}/stack-permissions | List role stack permissions
 *AdminAPI* | [**ApiV1AdminRolesRoleIdStackPermissionsPermissionIdDelete**](docs/AdminAPI.md#apiv1adminrolesroleidstackpermissionspermissioniddelete) | **Delete** /api/v1/admin/roles/{roleId}/stack-permissions/{permissionId} | Delete a role stack permission
 *AdminAPI* | [**ApiV1AdminRolesRoleIdStackPermissionsPost**](docs/AdminAPI.md#apiv1adminrolesroleidstackpermissionspost) | **Post** /api/v1/admin/roles/{roleId}/stack-permissions | Create a role stack permission
+*AdminAPI* | [**ApiV1AdminRolesRoleIdStackPermissionsPut**](docs/AdminAPI.md#apiv1adminrolesroleidstackpermissionsput) | **Put** /api/v1/admin/roles/{roleId}/stack-permissions | Replace a role&#39;s stack permissions
 *AdminAPI* | [**ApiV1AdminSecurityAuditLogsGet**](docs/AdminAPI.md#apiv1adminsecurityauditlogsget) | **Get** /api/v1/admin/security-audit-logs | List security audit logs
 *AdminAPI* | [**ApiV1AdminSecurityAuditLogsIdGet**](docs/AdminAPI.md#apiv1adminsecurityauditlogsidget) | **Get** /api/v1/admin/security-audit-logs/{id} | Get security audit log details
 *AdminAPI* | [**ApiV1AdminSecurityAuditLogsStatsGet**](docs/AdminAPI.md#apiv1adminsecurityauditlogsstatsget) | **Get** /api/v1/admin/security-audit-logs/stats | Get security audit statistics
@@ -104,10 +105,12 @@ Class | Method | HTTP request | Description
 *AdminAPI* | [**ApiV1AdminUsersPost**](docs/AdminAPI.md#apiv1adminuserspost) | **Post** /api/v1/admin/users | Create a new user
 *AdminAPI* | [**ApiV1AdminUsersRevokeRolePost**](docs/AdminAPI.md#apiv1adminusersrevokerolepost) | **Post** /api/v1/admin/users/revoke-role | Revoke a role from a user
 *ApiKeysAPI* | [**ApiV1ApiKeysGet**](docs/ApiKeysAPI.md#apiv1apikeysget) | **Get** /api/v1/api-keys | List API keys
+*ApiKeysAPI* | [**ApiV1ApiKeysGrantablePermissionsGet**](docs/ApiKeysAPI.md#apiv1apikeysgrantablepermissionsget) | **Get** /api/v1/api-keys/grantable-permissions | List permissions the caller can grant to API keys
 *ApiKeysAPI* | [**ApiV1ApiKeysIdDelete**](docs/ApiKeysAPI.md#apiv1apikeysiddelete) | **Delete** /api/v1/api-keys/{id} | Revoke API key
 *ApiKeysAPI* | [**ApiV1ApiKeysIdGet**](docs/ApiKeysAPI.md#apiv1apikeysidget) | **Get** /api/v1/api-keys/{id} | Get API key
 *ApiKeysAPI* | [**ApiV1ApiKeysIdScopesGet**](docs/ApiKeysAPI.md#apiv1apikeysidscopesget) | **Get** /api/v1/api-keys/{id}/scopes | List API key scopes
 *ApiKeysAPI* | [**ApiV1ApiKeysIdScopesPost**](docs/ApiKeysAPI.md#apiv1apikeysidscopespost) | **Post** /api/v1/api-keys/{id}/scopes | Add scope to API key
+*ApiKeysAPI* | [**ApiV1ApiKeysIdScopesPut**](docs/ApiKeysAPI.md#apiv1apikeysidscopesput) | **Put** /api/v1/api-keys/{id}/scopes | Replace API key scopes
 *ApiKeysAPI* | [**ApiV1ApiKeysIdScopesScopeIdDelete**](docs/ApiKeysAPI.md#apiv1apikeysidscopesscopeiddelete) | **Delete** /api/v1/api-keys/{id}/scopes/{scopeId} | Remove scope from API key
 *ApiKeysAPI* | [**ApiV1ApiKeysPost**](docs/ApiKeysAPI.md#apiv1apikeyspost) | **Post** /api/v1/api-keys | Create API key
 *AuthAPI* | [**ApiV1AuthLoginPost**](docs/AuthAPI.md#apiv1authloginpost) | **Post** /api/v1/auth/login | Login with username and password
@@ -291,6 +294,9 @@ Class | Method | HTTP request | Description
  - [GetServerData](docs/GetServerData.md)
  - [GetSessionsData](docs/GetSessionsData.md)
  - [GetUserRolesData](docs/GetUserRolesData.md)
+ - [GrantablePermission](docs/GrantablePermission.md)
+ - [GrantablePermissionsData](docs/GrantablePermissionsData.md)
+ - [GrantableServer](docs/GrantableServer.md)
  - [HealthLog](docs/HealthLog.md)
  - [HealthStatus](docs/HealthStatus.md)
  - [HealthcheckConfig](docs/HealthcheckConfig.md)
@@ -356,6 +362,8 @@ Class | Method | HTTP request | Description
  - [RegistryCredential](docs/RegistryCredential.md)
  - [RegistryCredentialInfo](docs/RegistryCredentialInfo.md)
  - [RenameRequest](docs/RenameRequest.md)
+ - [ReplaceScopesRequest](docs/ReplaceScopesRequest.md)
+ - [ReplaceStackPermissionsRequest](docs/ReplaceStackPermissionsRequest.md)
  - [ResourceLimits](docs/ResourceLimits.md)
  - [ResourceLimits2](docs/ResourceLimits2.md)
  - [ResourcesConfig](docs/ResourcesConfig.md)
@@ -398,6 +406,7 @@ Class | Method | HTTP request | Description
  - [ResponseGetServerData](docs/ResponseGetServerData.md)
  - [ResponseGetSessionsData](docs/ResponseGetSessionsData.md)
  - [ResponseGetUserRolesData](docs/ResponseGetUserRolesData.md)
+ - [ResponseGrantablePermissionsData](docs/ResponseGrantablePermissionsData.md)
  - [ResponseHistoryState](docs/ResponseHistoryState.md)
  - [ResponseImageUpdatesData](docs/ResponseImageUpdatesData.md)
  - [ResponseImportData](docs/ResponseImportData.md)
@@ -434,6 +443,7 @@ Class | Method | HTTP request | Description
  - [ResponseStackEnvironmentData](docs/ResponseStackEnvironmentData.md)
  - [ResponseStackImagesData](docs/ResponseStackImagesData.md)
  - [ResponseStackNetworksData](docs/ResponseStackNetworksData.md)
+ - [ResponseStackPermissionRule](docs/ResponseStackPermissionRule.md)
  - [ResponseStackPermissionsData](docs/ResponseStackPermissionsData.md)
  - [ResponseStackStats](docs/ResponseStackStats.md)
  - [ResponseStackVolumesData](docs/ResponseStackVolumesData.md)
