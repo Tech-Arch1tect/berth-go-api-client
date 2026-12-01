@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Environment** | Pointer to **map[string]string** |  | [optional] 
 **Healthcheck** | Pointer to [**NullableHealthcheckConfig**](HealthcheckConfig.md) |  | [optional] 
 **Image** | Pointer to **NullableString** |  | [optional] 
+**Init** | Pointer to **NullableBool** |  | [optional] 
 **Labels** | Pointer to **map[string]string** |  | [optional] 
 **Networks** | Pointer to [**map[string]ServiceNetworkConfig**](ServiceNetworkConfig.md) |  | [optional] 
 **Ports** | Pointer to [**[]PortMapping**](PortMapping.md) |  | [optional] 
@@ -133,6 +134,16 @@ SetDependsOn sets DependsOn field to given value.
 
 HasDependsOn returns a boolean if a field has been set.
 
+### SetDependsOnNil
+
+`func (o *ServiceChanges) SetDependsOnNil(b bool)`
+
+ SetDependsOnNil sets the value for DependsOn to be an explicit nil
+
+### UnsetDependsOn
+`func (o *ServiceChanges) UnsetDependsOn()`
+
+UnsetDependsOn ensures that no value is present for DependsOn, not even an explicit nil
 ### GetDeploy
 
 `func (o *ServiceChanges) GetDeploy() DeployConfig`
@@ -298,6 +309,41 @@ HasImage returns a boolean if a field has been set.
 `func (o *ServiceChanges) UnsetImage()`
 
 UnsetImage ensures that no value is present for Image, not even an explicit nil
+### GetInit
+
+`func (o *ServiceChanges) GetInit() bool`
+
+GetInit returns the Init field if non-nil, zero value otherwise.
+
+### GetInitOk
+
+`func (o *ServiceChanges) GetInitOk() (*bool, bool)`
+
+GetInitOk returns a tuple with the Init field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInit
+
+`func (o *ServiceChanges) SetInit(v bool)`
+
+SetInit sets Init field to given value.
+
+### HasInit
+
+`func (o *ServiceChanges) HasInit() bool`
+
+HasInit returns a boolean if a field has been set.
+
+### SetInitNil
+
+`func (o *ServiceChanges) SetInitNil(b bool)`
+
+ SetInitNil sets the value for Init to be an explicit nil
+
+### UnsetInit
+`func (o *ServiceChanges) UnsetInit()`
+
+UnsetInit ensures that no value is present for Init, not even an explicit nil
 ### GetLabels
 
 `func (o *ServiceChanges) GetLabels() map[string]*string`

@@ -21,12 +21,13 @@ var _ MappedNullable = &ServiceChanges{}
 type ServiceChanges struct {
 	Build NullableBuildConfig `json:"build,omitempty"`
 	Command NullableCommandConfig `json:"command,omitempty"`
-	DependsOn *map[string]DependsOnConfig `json:"depends_on,omitempty"`
+	DependsOn map[string]DependsOnConfig `json:"depends_on,omitempty"`
 	Deploy NullableDeployConfig `json:"deploy,omitempty"`
 	Entrypoint NullableCommandConfig `json:"entrypoint,omitempty"`
 	Environment *map[string]*string `json:"environment,omitempty"`
 	Healthcheck NullableHealthcheckConfig `json:"healthcheck,omitempty"`
 	Image NullableString `json:"image,omitempty"`
+	Init NullableBool `json:"init,omitempty"`
 	Labels *map[string]*string `json:"labels,omitempty"`
 	Networks map[string]*ServiceNetworkConfig `json:"networks,omitempty"`
 	Ports []PortMapping `json:"ports,omitempty"`
@@ -136,22 +137,23 @@ func (o *ServiceChanges) UnsetCommand() {
 	o.Command.Unset()
 }
 
-// GetDependsOn returns the DependsOn field value if set, zero value otherwise.
+// GetDependsOn returns the DependsOn field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ServiceChanges) GetDependsOn() map[string]DependsOnConfig {
-	if o == nil || IsNil(o.DependsOn) {
+	if o == nil {
 		var ret map[string]DependsOnConfig
 		return ret
 	}
-	return *o.DependsOn
+	return o.DependsOn
 }
 
 // GetDependsOnOk returns a tuple with the DependsOn field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceChanges) GetDependsOnOk() (*map[string]DependsOnConfig, bool) {
 	if o == nil || IsNil(o.DependsOn) {
 		return nil, false
 	}
-	return o.DependsOn, true
+	return &o.DependsOn, true
 }
 
 // HasDependsOn returns a boolean if a field has been set.
@@ -165,7 +167,7 @@ func (o *ServiceChanges) HasDependsOn() bool {
 
 // SetDependsOn gets a reference to the given map[string]DependsOnConfig and assigns it to the DependsOn field.
 func (o *ServiceChanges) SetDependsOn(v map[string]DependsOnConfig) {
-	o.DependsOn = &v
+	o.DependsOn = v
 }
 
 // GetDeploy returns the Deploy field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -366,6 +368,48 @@ func (o *ServiceChanges) SetImageNil() {
 // UnsetImage ensures that no value is present for Image, not even an explicit nil
 func (o *ServiceChanges) UnsetImage() {
 	o.Image.Unset()
+}
+
+// GetInit returns the Init field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ServiceChanges) GetInit() bool {
+	if o == nil || IsNil(o.Init.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Init.Get()
+}
+
+// GetInitOk returns a tuple with the Init field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServiceChanges) GetInitOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Init.Get(), o.Init.IsSet()
+}
+
+// HasInit returns a boolean if a field has been set.
+func (o *ServiceChanges) HasInit() bool {
+	if o != nil && o.Init.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInit gets a reference to the given NullableBool and assigns it to the Init field.
+func (o *ServiceChanges) SetInit(v bool) {
+	o.Init.Set(&v)
+}
+// SetInitNil sets the value for Init to be an explicit nil
+func (o *ServiceChanges) SetInitNil() {
+	o.Init.Set(nil)
+}
+
+// UnsetInit ensures that no value is present for Init, not even an explicit nil
+func (o *ServiceChanges) UnsetInit() {
+	o.Init.Unset()
 }
 
 // GetLabels returns the Labels field value if set, zero value otherwise.
@@ -590,7 +634,7 @@ func (o ServiceChanges) ToMap() (map[string]interface{}, error) {
 	if o.Command.IsSet() {
 		toSerialize["command"] = o.Command.Get()
 	}
-	if !IsNil(o.DependsOn) {
+	if o.DependsOn != nil {
 		toSerialize["depends_on"] = o.DependsOn
 	}
 	if o.Deploy.IsSet() {
@@ -607,6 +651,9 @@ func (o ServiceChanges) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Image.IsSet() {
 		toSerialize["image"] = o.Image.Get()
+	}
+	if o.Init.IsSet() {
+		toSerialize["init"] = o.Init.Get()
 	}
 	if !IsNil(o.Labels) {
 		toSerialize["labels"] = o.Labels

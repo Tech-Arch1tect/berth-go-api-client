@@ -8390,6 +8390,7 @@ components:
               key: environment
             healthcheck: ""
             image: image
+            init: true
             labels:
               key: labels
             networks:
@@ -19035,6 +19036,7 @@ components:
           key: environment
         healthcheck: ""
         image: image
+        init: true
         labels:
           key: labels
         networks:
@@ -19073,6 +19075,7 @@ components:
         depends_on:
           additionalProperties:
             $ref: "#/components/schemas/DependsOnConfig"
+          nullable: true
           type: object
         deploy:
           allOf:
@@ -19094,6 +19097,9 @@ components:
         image:
           nullable: true
           type: string
+        init:
+          nullable: true
+          type: boolean
         labels:
           additionalProperties:
             nullable: true
@@ -20653,6 +20659,7 @@ components:
                 key: environment
               healthcheck: ""
               image: image
+              init: true
               labels:
                 key: labels
               networks:
