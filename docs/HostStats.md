@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CpuCores** | **int32** |  | 
-**Load1** | **float32** |  | 
-**Load15** | **float32** |  | 
-**Load5** | **float32** |  | 
-**MemoryAvailable** | **uint64** |  | 
-**MemoryTotal** | **uint64** |  | 
+**CpuCores** | **NullableInt32** |  | 
+**Load1** | **NullableFloat32** |  | 
+**Load15** | **NullableFloat32** |  | 
+**Load5** | **NullableFloat32** |  | 
+**MemoryAvailableBytes** | **NullableUint64** |  | 
+**MemoryTotalBytes** | **NullableUint64** |  | 
 
 ## Methods
 
 ### NewHostStats
 
-`func NewHostStats(cpuCores int32, load1 float32, load15 float32, load5 float32, memoryAvailable uint64, memoryTotal uint64, ) *HostStats`
+`func NewHostStats(cpuCores NullableInt32, load1 NullableFloat32, load15 NullableFloat32, load5 NullableFloat32, memoryAvailableBytes NullableUint64, memoryTotalBytes NullableUint64, ) *HostStats`
 
 NewHostStats instantiates a new HostStats object
 This constructor will assign default values to properties that have it defined,
@@ -50,6 +50,16 @@ and a boolean to check if the value has been set.
 SetCpuCores sets CpuCores field to given value.
 
 
+### SetCpuCoresNil
+
+`func (o *HostStats) SetCpuCoresNil(b bool)`
+
+ SetCpuCoresNil sets the value for CpuCores to be an explicit nil
+
+### UnsetCpuCores
+`func (o *HostStats) UnsetCpuCores()`
+
+UnsetCpuCores ensures that no value is present for CpuCores, not even an explicit nil
 ### GetLoad1
 
 `func (o *HostStats) GetLoad1() float32`
@@ -70,6 +80,16 @@ and a boolean to check if the value has been set.
 SetLoad1 sets Load1 field to given value.
 
 
+### SetLoad1Nil
+
+`func (o *HostStats) SetLoad1Nil(b bool)`
+
+ SetLoad1Nil sets the value for Load1 to be an explicit nil
+
+### UnsetLoad1
+`func (o *HostStats) UnsetLoad1()`
+
+UnsetLoad1 ensures that no value is present for Load1, not even an explicit nil
 ### GetLoad15
 
 `func (o *HostStats) GetLoad15() float32`
@@ -90,6 +110,16 @@ and a boolean to check if the value has been set.
 SetLoad15 sets Load15 field to given value.
 
 
+### SetLoad15Nil
+
+`func (o *HostStats) SetLoad15Nil(b bool)`
+
+ SetLoad15Nil sets the value for Load15 to be an explicit nil
+
+### UnsetLoad15
+`func (o *HostStats) UnsetLoad15()`
+
+UnsetLoad15 ensures that no value is present for Load15, not even an explicit nil
 ### GetLoad5
 
 `func (o *HostStats) GetLoad5() float32`
@@ -110,46 +140,76 @@ and a boolean to check if the value has been set.
 SetLoad5 sets Load5 field to given value.
 
 
-### GetMemoryAvailable
+### SetLoad5Nil
 
-`func (o *HostStats) GetMemoryAvailable() uint64`
+`func (o *HostStats) SetLoad5Nil(b bool)`
 
-GetMemoryAvailable returns the MemoryAvailable field if non-nil, zero value otherwise.
+ SetLoad5Nil sets the value for Load5 to be an explicit nil
 
-### GetMemoryAvailableOk
+### UnsetLoad5
+`func (o *HostStats) UnsetLoad5()`
 
-`func (o *HostStats) GetMemoryAvailableOk() (*uint64, bool)`
+UnsetLoad5 ensures that no value is present for Load5, not even an explicit nil
+### GetMemoryAvailableBytes
 
-GetMemoryAvailableOk returns a tuple with the MemoryAvailable field if it's non-nil, zero value otherwise
+`func (o *HostStats) GetMemoryAvailableBytes() uint64`
+
+GetMemoryAvailableBytes returns the MemoryAvailableBytes field if non-nil, zero value otherwise.
+
+### GetMemoryAvailableBytesOk
+
+`func (o *HostStats) GetMemoryAvailableBytesOk() (*uint64, bool)`
+
+GetMemoryAvailableBytesOk returns a tuple with the MemoryAvailableBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryAvailable
+### SetMemoryAvailableBytes
 
-`func (o *HostStats) SetMemoryAvailable(v uint64)`
+`func (o *HostStats) SetMemoryAvailableBytes(v uint64)`
 
-SetMemoryAvailable sets MemoryAvailable field to given value.
+SetMemoryAvailableBytes sets MemoryAvailableBytes field to given value.
 
 
-### GetMemoryTotal
+### SetMemoryAvailableBytesNil
 
-`func (o *HostStats) GetMemoryTotal() uint64`
+`func (o *HostStats) SetMemoryAvailableBytesNil(b bool)`
 
-GetMemoryTotal returns the MemoryTotal field if non-nil, zero value otherwise.
+ SetMemoryAvailableBytesNil sets the value for MemoryAvailableBytes to be an explicit nil
 
-### GetMemoryTotalOk
+### UnsetMemoryAvailableBytes
+`func (o *HostStats) UnsetMemoryAvailableBytes()`
 
-`func (o *HostStats) GetMemoryTotalOk() (*uint64, bool)`
+UnsetMemoryAvailableBytes ensures that no value is present for MemoryAvailableBytes, not even an explicit nil
+### GetMemoryTotalBytes
 
-GetMemoryTotalOk returns a tuple with the MemoryTotal field if it's non-nil, zero value otherwise
+`func (o *HostStats) GetMemoryTotalBytes() uint64`
+
+GetMemoryTotalBytes returns the MemoryTotalBytes field if non-nil, zero value otherwise.
+
+### GetMemoryTotalBytesOk
+
+`func (o *HostStats) GetMemoryTotalBytesOk() (*uint64, bool)`
+
+GetMemoryTotalBytesOk returns a tuple with the MemoryTotalBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryTotal
+### SetMemoryTotalBytes
 
-`func (o *HostStats) SetMemoryTotal(v uint64)`
+`func (o *HostStats) SetMemoryTotalBytes(v uint64)`
 
-SetMemoryTotal sets MemoryTotal field to given value.
+SetMemoryTotalBytes sets MemoryTotalBytes field to given value.
 
 
+### SetMemoryTotalBytesNil
+
+`func (o *HostStats) SetMemoryTotalBytesNil(b bool)`
+
+ SetMemoryTotalBytesNil sets the value for MemoryTotalBytes to be an explicit nil
+
+### UnsetMemoryTotalBytes
+`func (o *HostStats) UnsetMemoryTotalBytes()`
+
+UnsetMemoryTotalBytes ensures that no value is present for MemoryTotalBytes, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

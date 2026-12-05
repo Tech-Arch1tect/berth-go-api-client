@@ -25,7 +25,7 @@ type StackStats struct {
 	CollectedAt time.Time `json:"collected_at"`
 	Containers []ContainerStats `json:"containers"`
 	Host HostStats `json:"host"`
-	SampleWindowSeconds NullableFloat32 `json:"sample_window_seconds"`
+	SampleWindowSeconds float32 `json:"sample_window_seconds"`
 	StackName string `json:"stack_name"`
 }
 
@@ -35,7 +35,7 @@ type _StackStats StackStats
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStackStats(collectedAt time.Time, containers []ContainerStats, host HostStats, sampleWindowSeconds NullableFloat32, stackName string) *StackStats {
+func NewStackStats(collectedAt time.Time, containers []ContainerStats, host HostStats, sampleWindowSeconds float32, stackName string) *StackStats {
 	this := StackStats{}
 	this.CollectedAt = collectedAt
 	this.Containers = containers
@@ -126,29 +126,27 @@ func (o *StackStats) SetHost(v HostStats) {
 }
 
 // GetSampleWindowSeconds returns the SampleWindowSeconds field value
-// If the value is explicit nil, the zero value for float32 will be returned
 func (o *StackStats) GetSampleWindowSeconds() float32 {
-	if o == nil || o.SampleWindowSeconds.Get() == nil {
+	if o == nil {
 		var ret float32
 		return ret
 	}
 
-	return *o.SampleWindowSeconds.Get()
+	return o.SampleWindowSeconds
 }
 
 // GetSampleWindowSecondsOk returns a tuple with the SampleWindowSeconds field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *StackStats) GetSampleWindowSecondsOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.SampleWindowSeconds.Get(), o.SampleWindowSeconds.IsSet()
+	return &o.SampleWindowSeconds, true
 }
 
 // SetSampleWindowSeconds sets field value
 func (o *StackStats) SetSampleWindowSeconds(v float32) {
-	o.SampleWindowSeconds.Set(&v)
+	o.SampleWindowSeconds = v
 }
 
 // GetStackName returns the StackName field value
@@ -188,7 +186,7 @@ func (o StackStats) ToMap() (map[string]interface{}, error) {
 	toSerialize["collected_at"] = o.CollectedAt
 	toSerialize["containers"] = o.Containers
 	toSerialize["host"] = o.Host
-	toSerialize["sample_window_seconds"] = o.SampleWindowSeconds.Get()
+	toSerialize["sample_window_seconds"] = o.SampleWindowSeconds
 	toSerialize["stack_name"] = o.StackName
 	return toSerialize, nil
 }

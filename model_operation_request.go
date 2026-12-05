@@ -23,7 +23,6 @@ var _ MappedNullable = &OperationRequest{}
 type OperationRequest struct {
 	Command string `json:"command"`
 	Options []string `json:"options"`
-	RegistryCredentials []RegistryCredential `json:"registry_credentials,omitempty"`
 	Services []string `json:"services"`
 }
 
@@ -97,38 +96,6 @@ func (o *OperationRequest) SetOptions(v []string) {
 	o.Options = v
 }
 
-// GetRegistryCredentials returns the RegistryCredentials field value if set, zero value otherwise.
-func (o *OperationRequest) GetRegistryCredentials() []RegistryCredential {
-	if o == nil || IsNil(o.RegistryCredentials) {
-		var ret []RegistryCredential
-		return ret
-	}
-	return o.RegistryCredentials
-}
-
-// GetRegistryCredentialsOk returns a tuple with the RegistryCredentials field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OperationRequest) GetRegistryCredentialsOk() ([]RegistryCredential, bool) {
-	if o == nil || IsNil(o.RegistryCredentials) {
-		return nil, false
-	}
-	return o.RegistryCredentials, true
-}
-
-// HasRegistryCredentials returns a boolean if a field has been set.
-func (o *OperationRequest) HasRegistryCredentials() bool {
-	if o != nil && !IsNil(o.RegistryCredentials) {
-		return true
-	}
-
-	return false
-}
-
-// SetRegistryCredentials gets a reference to the given []RegistryCredential and assigns it to the RegistryCredentials field.
-func (o *OperationRequest) SetRegistryCredentials(v []RegistryCredential) {
-	o.RegistryCredentials = v
-}
-
 // GetServices returns the Services field value
 func (o *OperationRequest) GetServices() []string {
 	if o == nil {
@@ -165,9 +132,6 @@ func (o OperationRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["command"] = o.Command
 	toSerialize["options"] = o.Options
-	if !IsNil(o.RegistryCredentials) {
-		toSerialize["registry_credentials"] = o.RegistryCredentials
-	}
 	toSerialize["services"] = o.Services
 	return toSerialize, nil
 }

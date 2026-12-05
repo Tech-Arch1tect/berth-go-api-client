@@ -4,48 +4,49 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BlockReadBytes** | **uint64** |  | 
+**BlockReadBytes** | **NullableUint64** |  | 
 **BlockReadBytesPerSecond** | **NullableFloat32** |  | 
-**BlockReadOps** | **uint64** |  | 
-**BlockWriteBytes** | **uint64** |  | 
+**BlockReadOps** | **NullableUint64** |  | 
+**BlockWriteBytes** | **NullableUint64** |  | 
 **BlockWriteBytesPerSecond** | **NullableFloat32** |  | 
-**BlockWriteOps** | **uint64** |  | 
+**BlockWriteOps** | **NullableUint64** |  | 
+**CpuLimitCores** | **NullableFloat32** |  | 
 **CpuPercentOfHost** | **NullableFloat32** |  | 
-**CpuPercentOfQuota** | **NullableFloat32** |  | 
-**CpuQuotaCores** | **float32** |  | 
-**CpuSystemTime** | **uint64** |  | 
+**CpuPercentOfLimit** | **NullableFloat32** |  | 
+**CpuSystemSeconds** | **NullableFloat32** |  | 
 **CpuThrottledPercent** | **NullableFloat32** |  | 
 **CpuUsageCores** | **NullableFloat32** |  | 
-**CpuUserTime** | **uint64** |  | 
-**MemoryAnon** | **uint64** |  | 
-**MemoryCurrent** | **uint64** |  | 
-**MemoryFile** | **uint64** |  | 
-**MemoryInactiveFile** | **uint64** |  | 
-**MemoryLimit** | **uint64** |  | 
-**MemoryLimitHits** | **uint64** |  | 
-**MemoryPeak** | **uint64** |  | 
+**CpuUserSeconds** | **NullableFloat32** |  | 
+**MemoryAnonBytes** | **NullableUint64** |  | 
+**MemoryCurrentBytes** | **NullableUint64** |  | 
+**MemoryFileBytes** | **NullableUint64** |  | 
+**MemoryInactiveFileBytes** | **NullableUint64** |  | 
+**MemoryLimitBytes** | **NullableUint64** |  | 
+**MemoryLimitHits** | **NullableUint64** |  | 
+**MemoryPeakBytes** | **NullableUint64** |  | 
 **MemoryPercentOfHost** | **NullableFloat32** |  | 
 **MemoryPercentOfLimit** | **NullableFloat32** |  | 
-**MemorySwap** | **uint64** |  | 
-**MemoryWorkingSet** | **uint64** |  | 
+**MemorySwapBytes** | **NullableUint64** |  | 
+**MemoryWorkingSetBytes** | **NullableUint64** |  | 
 **Name** | **string** |  | 
-**NetworkRxBytes** | **uint64** |  | 
+**NetworkRxBytes** | **NullableUint64** |  | 
 **NetworkRxBytesPerSecond** | **NullableFloat32** |  | 
-**NetworkRxPackets** | **uint64** |  | 
-**NetworkTxBytes** | **uint64** |  | 
+**NetworkRxPackets** | **NullableUint64** |  | 
+**NetworkTxBytes** | **NullableUint64** |  | 
 **NetworkTxBytesPerSecond** | **NullableFloat32** |  | 
-**NetworkTxPackets** | **uint64** |  | 
-**OomKills** | **uint64** |  | 
-**PageFaults** | **uint64** |  | 
-**PageMajorFaults** | **uint64** |  | 
+**NetworkTxPackets** | **NullableUint64** |  | 
+**OomKills** | **NullableUint64** |  | 
+**PageFaults** | **NullableUint64** |  | 
+**PageMajorFaults** | **NullableUint64** |  | 
 **ServiceName** | **string** |  | 
+**StartedAt** | **NullableTime** |  | 
 **State** | **string** |  | 
 
 ## Methods
 
 ### NewContainerStats
 
-`func NewContainerStats(blockReadBytes uint64, blockReadBytesPerSecond NullableFloat32, blockReadOps uint64, blockWriteBytes uint64, blockWriteBytesPerSecond NullableFloat32, blockWriteOps uint64, cpuPercentOfHost NullableFloat32, cpuPercentOfQuota NullableFloat32, cpuQuotaCores float32, cpuSystemTime uint64, cpuThrottledPercent NullableFloat32, cpuUsageCores NullableFloat32, cpuUserTime uint64, memoryAnon uint64, memoryCurrent uint64, memoryFile uint64, memoryInactiveFile uint64, memoryLimit uint64, memoryLimitHits uint64, memoryPeak uint64, memoryPercentOfHost NullableFloat32, memoryPercentOfLimit NullableFloat32, memorySwap uint64, memoryWorkingSet uint64, name string, networkRxBytes uint64, networkRxBytesPerSecond NullableFloat32, networkRxPackets uint64, networkTxBytes uint64, networkTxBytesPerSecond NullableFloat32, networkTxPackets uint64, oomKills uint64, pageFaults uint64, pageMajorFaults uint64, serviceName string, state string, ) *ContainerStats`
+`func NewContainerStats(blockReadBytes NullableUint64, blockReadBytesPerSecond NullableFloat32, blockReadOps NullableUint64, blockWriteBytes NullableUint64, blockWriteBytesPerSecond NullableFloat32, blockWriteOps NullableUint64, cpuLimitCores NullableFloat32, cpuPercentOfHost NullableFloat32, cpuPercentOfLimit NullableFloat32, cpuSystemSeconds NullableFloat32, cpuThrottledPercent NullableFloat32, cpuUsageCores NullableFloat32, cpuUserSeconds NullableFloat32, memoryAnonBytes NullableUint64, memoryCurrentBytes NullableUint64, memoryFileBytes NullableUint64, memoryInactiveFileBytes NullableUint64, memoryLimitBytes NullableUint64, memoryLimitHits NullableUint64, memoryPeakBytes NullableUint64, memoryPercentOfHost NullableFloat32, memoryPercentOfLimit NullableFloat32, memorySwapBytes NullableUint64, memoryWorkingSetBytes NullableUint64, name string, networkRxBytes NullableUint64, networkRxBytesPerSecond NullableFloat32, networkRxPackets NullableUint64, networkTxBytes NullableUint64, networkTxBytesPerSecond NullableFloat32, networkTxPackets NullableUint64, oomKills NullableUint64, pageFaults NullableUint64, pageMajorFaults NullableUint64, serviceName string, startedAt NullableTime, state string, ) *ContainerStats`
 
 NewContainerStats instantiates a new ContainerStats object
 This constructor will assign default values to properties that have it defined,
@@ -80,6 +81,16 @@ and a boolean to check if the value has been set.
 SetBlockReadBytes sets BlockReadBytes field to given value.
 
 
+### SetBlockReadBytesNil
+
+`func (o *ContainerStats) SetBlockReadBytesNil(b bool)`
+
+ SetBlockReadBytesNil sets the value for BlockReadBytes to be an explicit nil
+
+### UnsetBlockReadBytes
+`func (o *ContainerStats) UnsetBlockReadBytes()`
+
+UnsetBlockReadBytes ensures that no value is present for BlockReadBytes, not even an explicit nil
 ### GetBlockReadBytesPerSecond
 
 `func (o *ContainerStats) GetBlockReadBytesPerSecond() float32`
@@ -130,6 +141,16 @@ and a boolean to check if the value has been set.
 SetBlockReadOps sets BlockReadOps field to given value.
 
 
+### SetBlockReadOpsNil
+
+`func (o *ContainerStats) SetBlockReadOpsNil(b bool)`
+
+ SetBlockReadOpsNil sets the value for BlockReadOps to be an explicit nil
+
+### UnsetBlockReadOps
+`func (o *ContainerStats) UnsetBlockReadOps()`
+
+UnsetBlockReadOps ensures that no value is present for BlockReadOps, not even an explicit nil
 ### GetBlockWriteBytes
 
 `func (o *ContainerStats) GetBlockWriteBytes() uint64`
@@ -150,6 +171,16 @@ and a boolean to check if the value has been set.
 SetBlockWriteBytes sets BlockWriteBytes field to given value.
 
 
+### SetBlockWriteBytesNil
+
+`func (o *ContainerStats) SetBlockWriteBytesNil(b bool)`
+
+ SetBlockWriteBytesNil sets the value for BlockWriteBytes to be an explicit nil
+
+### UnsetBlockWriteBytes
+`func (o *ContainerStats) UnsetBlockWriteBytes()`
+
+UnsetBlockWriteBytes ensures that no value is present for BlockWriteBytes, not even an explicit nil
 ### GetBlockWriteBytesPerSecond
 
 `func (o *ContainerStats) GetBlockWriteBytesPerSecond() float32`
@@ -200,6 +231,46 @@ and a boolean to check if the value has been set.
 SetBlockWriteOps sets BlockWriteOps field to given value.
 
 
+### SetBlockWriteOpsNil
+
+`func (o *ContainerStats) SetBlockWriteOpsNil(b bool)`
+
+ SetBlockWriteOpsNil sets the value for BlockWriteOps to be an explicit nil
+
+### UnsetBlockWriteOps
+`func (o *ContainerStats) UnsetBlockWriteOps()`
+
+UnsetBlockWriteOps ensures that no value is present for BlockWriteOps, not even an explicit nil
+### GetCpuLimitCores
+
+`func (o *ContainerStats) GetCpuLimitCores() float32`
+
+GetCpuLimitCores returns the CpuLimitCores field if non-nil, zero value otherwise.
+
+### GetCpuLimitCoresOk
+
+`func (o *ContainerStats) GetCpuLimitCoresOk() (*float32, bool)`
+
+GetCpuLimitCoresOk returns a tuple with the CpuLimitCores field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCpuLimitCores
+
+`func (o *ContainerStats) SetCpuLimitCores(v float32)`
+
+SetCpuLimitCores sets CpuLimitCores field to given value.
+
+
+### SetCpuLimitCoresNil
+
+`func (o *ContainerStats) SetCpuLimitCoresNil(b bool)`
+
+ SetCpuLimitCoresNil sets the value for CpuLimitCores to be an explicit nil
+
+### UnsetCpuLimitCores
+`func (o *ContainerStats) UnsetCpuLimitCores()`
+
+UnsetCpuLimitCores ensures that no value is present for CpuLimitCores, not even an explicit nil
 ### GetCpuPercentOfHost
 
 `func (o *ContainerStats) GetCpuPercentOfHost() float32`
@@ -230,76 +301,66 @@ SetCpuPercentOfHost sets CpuPercentOfHost field to given value.
 `func (o *ContainerStats) UnsetCpuPercentOfHost()`
 
 UnsetCpuPercentOfHost ensures that no value is present for CpuPercentOfHost, not even an explicit nil
-### GetCpuPercentOfQuota
+### GetCpuPercentOfLimit
 
-`func (o *ContainerStats) GetCpuPercentOfQuota() float32`
+`func (o *ContainerStats) GetCpuPercentOfLimit() float32`
 
-GetCpuPercentOfQuota returns the CpuPercentOfQuota field if non-nil, zero value otherwise.
+GetCpuPercentOfLimit returns the CpuPercentOfLimit field if non-nil, zero value otherwise.
 
-### GetCpuPercentOfQuotaOk
+### GetCpuPercentOfLimitOk
 
-`func (o *ContainerStats) GetCpuPercentOfQuotaOk() (*float32, bool)`
+`func (o *ContainerStats) GetCpuPercentOfLimitOk() (*float32, bool)`
 
-GetCpuPercentOfQuotaOk returns a tuple with the CpuPercentOfQuota field if it's non-nil, zero value otherwise
+GetCpuPercentOfLimitOk returns a tuple with the CpuPercentOfLimit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCpuPercentOfQuota
+### SetCpuPercentOfLimit
 
-`func (o *ContainerStats) SetCpuPercentOfQuota(v float32)`
+`func (o *ContainerStats) SetCpuPercentOfLimit(v float32)`
 
-SetCpuPercentOfQuota sets CpuPercentOfQuota field to given value.
+SetCpuPercentOfLimit sets CpuPercentOfLimit field to given value.
 
 
-### SetCpuPercentOfQuotaNil
+### SetCpuPercentOfLimitNil
 
-`func (o *ContainerStats) SetCpuPercentOfQuotaNil(b bool)`
+`func (o *ContainerStats) SetCpuPercentOfLimitNil(b bool)`
 
- SetCpuPercentOfQuotaNil sets the value for CpuPercentOfQuota to be an explicit nil
+ SetCpuPercentOfLimitNil sets the value for CpuPercentOfLimit to be an explicit nil
 
-### UnsetCpuPercentOfQuota
-`func (o *ContainerStats) UnsetCpuPercentOfQuota()`
+### UnsetCpuPercentOfLimit
+`func (o *ContainerStats) UnsetCpuPercentOfLimit()`
 
-UnsetCpuPercentOfQuota ensures that no value is present for CpuPercentOfQuota, not even an explicit nil
-### GetCpuQuotaCores
+UnsetCpuPercentOfLimit ensures that no value is present for CpuPercentOfLimit, not even an explicit nil
+### GetCpuSystemSeconds
 
-`func (o *ContainerStats) GetCpuQuotaCores() float32`
+`func (o *ContainerStats) GetCpuSystemSeconds() float32`
 
-GetCpuQuotaCores returns the CpuQuotaCores field if non-nil, zero value otherwise.
+GetCpuSystemSeconds returns the CpuSystemSeconds field if non-nil, zero value otherwise.
 
-### GetCpuQuotaCoresOk
+### GetCpuSystemSecondsOk
 
-`func (o *ContainerStats) GetCpuQuotaCoresOk() (*float32, bool)`
+`func (o *ContainerStats) GetCpuSystemSecondsOk() (*float32, bool)`
 
-GetCpuQuotaCoresOk returns a tuple with the CpuQuotaCores field if it's non-nil, zero value otherwise
+GetCpuSystemSecondsOk returns a tuple with the CpuSystemSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCpuQuotaCores
+### SetCpuSystemSeconds
 
-`func (o *ContainerStats) SetCpuQuotaCores(v float32)`
+`func (o *ContainerStats) SetCpuSystemSeconds(v float32)`
 
-SetCpuQuotaCores sets CpuQuotaCores field to given value.
-
-
-### GetCpuSystemTime
-
-`func (o *ContainerStats) GetCpuSystemTime() uint64`
-
-GetCpuSystemTime returns the CpuSystemTime field if non-nil, zero value otherwise.
-
-### GetCpuSystemTimeOk
-
-`func (o *ContainerStats) GetCpuSystemTimeOk() (*uint64, bool)`
-
-GetCpuSystemTimeOk returns a tuple with the CpuSystemTime field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCpuSystemTime
-
-`func (o *ContainerStats) SetCpuSystemTime(v uint64)`
-
-SetCpuSystemTime sets CpuSystemTime field to given value.
+SetCpuSystemSeconds sets CpuSystemSeconds field to given value.
 
 
+### SetCpuSystemSecondsNil
+
+`func (o *ContainerStats) SetCpuSystemSecondsNil(b bool)`
+
+ SetCpuSystemSecondsNil sets the value for CpuSystemSeconds to be an explicit nil
+
+### UnsetCpuSystemSeconds
+`func (o *ContainerStats) UnsetCpuSystemSeconds()`
+
+UnsetCpuSystemSeconds ensures that no value is present for CpuSystemSeconds, not even an explicit nil
 ### GetCpuThrottledPercent
 
 `func (o *ContainerStats) GetCpuThrottledPercent() float32`
@@ -360,126 +421,186 @@ SetCpuUsageCores sets CpuUsageCores field to given value.
 `func (o *ContainerStats) UnsetCpuUsageCores()`
 
 UnsetCpuUsageCores ensures that no value is present for CpuUsageCores, not even an explicit nil
-### GetCpuUserTime
+### GetCpuUserSeconds
 
-`func (o *ContainerStats) GetCpuUserTime() uint64`
+`func (o *ContainerStats) GetCpuUserSeconds() float32`
 
-GetCpuUserTime returns the CpuUserTime field if non-nil, zero value otherwise.
+GetCpuUserSeconds returns the CpuUserSeconds field if non-nil, zero value otherwise.
 
-### GetCpuUserTimeOk
+### GetCpuUserSecondsOk
 
-`func (o *ContainerStats) GetCpuUserTimeOk() (*uint64, bool)`
+`func (o *ContainerStats) GetCpuUserSecondsOk() (*float32, bool)`
 
-GetCpuUserTimeOk returns a tuple with the CpuUserTime field if it's non-nil, zero value otherwise
+GetCpuUserSecondsOk returns a tuple with the CpuUserSeconds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCpuUserTime
+### SetCpuUserSeconds
 
-`func (o *ContainerStats) SetCpuUserTime(v uint64)`
+`func (o *ContainerStats) SetCpuUserSeconds(v float32)`
 
-SetCpuUserTime sets CpuUserTime field to given value.
+SetCpuUserSeconds sets CpuUserSeconds field to given value.
 
 
-### GetMemoryAnon
+### SetCpuUserSecondsNil
 
-`func (o *ContainerStats) GetMemoryAnon() uint64`
+`func (o *ContainerStats) SetCpuUserSecondsNil(b bool)`
 
-GetMemoryAnon returns the MemoryAnon field if non-nil, zero value otherwise.
+ SetCpuUserSecondsNil sets the value for CpuUserSeconds to be an explicit nil
 
-### GetMemoryAnonOk
+### UnsetCpuUserSeconds
+`func (o *ContainerStats) UnsetCpuUserSeconds()`
 
-`func (o *ContainerStats) GetMemoryAnonOk() (*uint64, bool)`
+UnsetCpuUserSeconds ensures that no value is present for CpuUserSeconds, not even an explicit nil
+### GetMemoryAnonBytes
 
-GetMemoryAnonOk returns a tuple with the MemoryAnon field if it's non-nil, zero value otherwise
+`func (o *ContainerStats) GetMemoryAnonBytes() uint64`
+
+GetMemoryAnonBytes returns the MemoryAnonBytes field if non-nil, zero value otherwise.
+
+### GetMemoryAnonBytesOk
+
+`func (o *ContainerStats) GetMemoryAnonBytesOk() (*uint64, bool)`
+
+GetMemoryAnonBytesOk returns a tuple with the MemoryAnonBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryAnon
+### SetMemoryAnonBytes
 
-`func (o *ContainerStats) SetMemoryAnon(v uint64)`
+`func (o *ContainerStats) SetMemoryAnonBytes(v uint64)`
 
-SetMemoryAnon sets MemoryAnon field to given value.
+SetMemoryAnonBytes sets MemoryAnonBytes field to given value.
 
 
-### GetMemoryCurrent
+### SetMemoryAnonBytesNil
 
-`func (o *ContainerStats) GetMemoryCurrent() uint64`
+`func (o *ContainerStats) SetMemoryAnonBytesNil(b bool)`
 
-GetMemoryCurrent returns the MemoryCurrent field if non-nil, zero value otherwise.
+ SetMemoryAnonBytesNil sets the value for MemoryAnonBytes to be an explicit nil
 
-### GetMemoryCurrentOk
+### UnsetMemoryAnonBytes
+`func (o *ContainerStats) UnsetMemoryAnonBytes()`
 
-`func (o *ContainerStats) GetMemoryCurrentOk() (*uint64, bool)`
+UnsetMemoryAnonBytes ensures that no value is present for MemoryAnonBytes, not even an explicit nil
+### GetMemoryCurrentBytes
 
-GetMemoryCurrentOk returns a tuple with the MemoryCurrent field if it's non-nil, zero value otherwise
+`func (o *ContainerStats) GetMemoryCurrentBytes() uint64`
+
+GetMemoryCurrentBytes returns the MemoryCurrentBytes field if non-nil, zero value otherwise.
+
+### GetMemoryCurrentBytesOk
+
+`func (o *ContainerStats) GetMemoryCurrentBytesOk() (*uint64, bool)`
+
+GetMemoryCurrentBytesOk returns a tuple with the MemoryCurrentBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryCurrent
+### SetMemoryCurrentBytes
 
-`func (o *ContainerStats) SetMemoryCurrent(v uint64)`
+`func (o *ContainerStats) SetMemoryCurrentBytes(v uint64)`
 
-SetMemoryCurrent sets MemoryCurrent field to given value.
+SetMemoryCurrentBytes sets MemoryCurrentBytes field to given value.
 
 
-### GetMemoryFile
+### SetMemoryCurrentBytesNil
 
-`func (o *ContainerStats) GetMemoryFile() uint64`
+`func (o *ContainerStats) SetMemoryCurrentBytesNil(b bool)`
 
-GetMemoryFile returns the MemoryFile field if non-nil, zero value otherwise.
+ SetMemoryCurrentBytesNil sets the value for MemoryCurrentBytes to be an explicit nil
 
-### GetMemoryFileOk
+### UnsetMemoryCurrentBytes
+`func (o *ContainerStats) UnsetMemoryCurrentBytes()`
 
-`func (o *ContainerStats) GetMemoryFileOk() (*uint64, bool)`
+UnsetMemoryCurrentBytes ensures that no value is present for MemoryCurrentBytes, not even an explicit nil
+### GetMemoryFileBytes
 
-GetMemoryFileOk returns a tuple with the MemoryFile field if it's non-nil, zero value otherwise
+`func (o *ContainerStats) GetMemoryFileBytes() uint64`
+
+GetMemoryFileBytes returns the MemoryFileBytes field if non-nil, zero value otherwise.
+
+### GetMemoryFileBytesOk
+
+`func (o *ContainerStats) GetMemoryFileBytesOk() (*uint64, bool)`
+
+GetMemoryFileBytesOk returns a tuple with the MemoryFileBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryFile
+### SetMemoryFileBytes
 
-`func (o *ContainerStats) SetMemoryFile(v uint64)`
+`func (o *ContainerStats) SetMemoryFileBytes(v uint64)`
 
-SetMemoryFile sets MemoryFile field to given value.
+SetMemoryFileBytes sets MemoryFileBytes field to given value.
 
 
-### GetMemoryInactiveFile
+### SetMemoryFileBytesNil
 
-`func (o *ContainerStats) GetMemoryInactiveFile() uint64`
+`func (o *ContainerStats) SetMemoryFileBytesNil(b bool)`
 
-GetMemoryInactiveFile returns the MemoryInactiveFile field if non-nil, zero value otherwise.
+ SetMemoryFileBytesNil sets the value for MemoryFileBytes to be an explicit nil
 
-### GetMemoryInactiveFileOk
+### UnsetMemoryFileBytes
+`func (o *ContainerStats) UnsetMemoryFileBytes()`
 
-`func (o *ContainerStats) GetMemoryInactiveFileOk() (*uint64, bool)`
+UnsetMemoryFileBytes ensures that no value is present for MemoryFileBytes, not even an explicit nil
+### GetMemoryInactiveFileBytes
 
-GetMemoryInactiveFileOk returns a tuple with the MemoryInactiveFile field if it's non-nil, zero value otherwise
+`func (o *ContainerStats) GetMemoryInactiveFileBytes() uint64`
+
+GetMemoryInactiveFileBytes returns the MemoryInactiveFileBytes field if non-nil, zero value otherwise.
+
+### GetMemoryInactiveFileBytesOk
+
+`func (o *ContainerStats) GetMemoryInactiveFileBytesOk() (*uint64, bool)`
+
+GetMemoryInactiveFileBytesOk returns a tuple with the MemoryInactiveFileBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryInactiveFile
+### SetMemoryInactiveFileBytes
 
-`func (o *ContainerStats) SetMemoryInactiveFile(v uint64)`
+`func (o *ContainerStats) SetMemoryInactiveFileBytes(v uint64)`
 
-SetMemoryInactiveFile sets MemoryInactiveFile field to given value.
+SetMemoryInactiveFileBytes sets MemoryInactiveFileBytes field to given value.
 
 
-### GetMemoryLimit
+### SetMemoryInactiveFileBytesNil
 
-`func (o *ContainerStats) GetMemoryLimit() uint64`
+`func (o *ContainerStats) SetMemoryInactiveFileBytesNil(b bool)`
 
-GetMemoryLimit returns the MemoryLimit field if non-nil, zero value otherwise.
+ SetMemoryInactiveFileBytesNil sets the value for MemoryInactiveFileBytes to be an explicit nil
 
-### GetMemoryLimitOk
+### UnsetMemoryInactiveFileBytes
+`func (o *ContainerStats) UnsetMemoryInactiveFileBytes()`
 
-`func (o *ContainerStats) GetMemoryLimitOk() (*uint64, bool)`
+UnsetMemoryInactiveFileBytes ensures that no value is present for MemoryInactiveFileBytes, not even an explicit nil
+### GetMemoryLimitBytes
 
-GetMemoryLimitOk returns a tuple with the MemoryLimit field if it's non-nil, zero value otherwise
+`func (o *ContainerStats) GetMemoryLimitBytes() uint64`
+
+GetMemoryLimitBytes returns the MemoryLimitBytes field if non-nil, zero value otherwise.
+
+### GetMemoryLimitBytesOk
+
+`func (o *ContainerStats) GetMemoryLimitBytesOk() (*uint64, bool)`
+
+GetMemoryLimitBytesOk returns a tuple with the MemoryLimitBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryLimit
+### SetMemoryLimitBytes
 
-`func (o *ContainerStats) SetMemoryLimit(v uint64)`
+`func (o *ContainerStats) SetMemoryLimitBytes(v uint64)`
 
-SetMemoryLimit sets MemoryLimit field to given value.
+SetMemoryLimitBytes sets MemoryLimitBytes field to given value.
 
 
+### SetMemoryLimitBytesNil
+
+`func (o *ContainerStats) SetMemoryLimitBytesNil(b bool)`
+
+ SetMemoryLimitBytesNil sets the value for MemoryLimitBytes to be an explicit nil
+
+### UnsetMemoryLimitBytes
+`func (o *ContainerStats) UnsetMemoryLimitBytes()`
+
+UnsetMemoryLimitBytes ensures that no value is present for MemoryLimitBytes, not even an explicit nil
 ### GetMemoryLimitHits
 
 `func (o *ContainerStats) GetMemoryLimitHits() uint64`
@@ -500,26 +621,46 @@ and a boolean to check if the value has been set.
 SetMemoryLimitHits sets MemoryLimitHits field to given value.
 
 
-### GetMemoryPeak
+### SetMemoryLimitHitsNil
 
-`func (o *ContainerStats) GetMemoryPeak() uint64`
+`func (o *ContainerStats) SetMemoryLimitHitsNil(b bool)`
 
-GetMemoryPeak returns the MemoryPeak field if non-nil, zero value otherwise.
+ SetMemoryLimitHitsNil sets the value for MemoryLimitHits to be an explicit nil
 
-### GetMemoryPeakOk
+### UnsetMemoryLimitHits
+`func (o *ContainerStats) UnsetMemoryLimitHits()`
 
-`func (o *ContainerStats) GetMemoryPeakOk() (*uint64, bool)`
+UnsetMemoryLimitHits ensures that no value is present for MemoryLimitHits, not even an explicit nil
+### GetMemoryPeakBytes
 
-GetMemoryPeakOk returns a tuple with the MemoryPeak field if it's non-nil, zero value otherwise
+`func (o *ContainerStats) GetMemoryPeakBytes() uint64`
+
+GetMemoryPeakBytes returns the MemoryPeakBytes field if non-nil, zero value otherwise.
+
+### GetMemoryPeakBytesOk
+
+`func (o *ContainerStats) GetMemoryPeakBytesOk() (*uint64, bool)`
+
+GetMemoryPeakBytesOk returns a tuple with the MemoryPeakBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryPeak
+### SetMemoryPeakBytes
 
-`func (o *ContainerStats) SetMemoryPeak(v uint64)`
+`func (o *ContainerStats) SetMemoryPeakBytes(v uint64)`
 
-SetMemoryPeak sets MemoryPeak field to given value.
+SetMemoryPeakBytes sets MemoryPeakBytes field to given value.
 
 
+### SetMemoryPeakBytesNil
+
+`func (o *ContainerStats) SetMemoryPeakBytesNil(b bool)`
+
+ SetMemoryPeakBytesNil sets the value for MemoryPeakBytes to be an explicit nil
+
+### UnsetMemoryPeakBytes
+`func (o *ContainerStats) UnsetMemoryPeakBytes()`
+
+UnsetMemoryPeakBytes ensures that no value is present for MemoryPeakBytes, not even an explicit nil
 ### GetMemoryPercentOfHost
 
 `func (o *ContainerStats) GetMemoryPercentOfHost() float32`
@@ -580,46 +721,66 @@ SetMemoryPercentOfLimit sets MemoryPercentOfLimit field to given value.
 `func (o *ContainerStats) UnsetMemoryPercentOfLimit()`
 
 UnsetMemoryPercentOfLimit ensures that no value is present for MemoryPercentOfLimit, not even an explicit nil
-### GetMemorySwap
+### GetMemorySwapBytes
 
-`func (o *ContainerStats) GetMemorySwap() uint64`
+`func (o *ContainerStats) GetMemorySwapBytes() uint64`
 
-GetMemorySwap returns the MemorySwap field if non-nil, zero value otherwise.
+GetMemorySwapBytes returns the MemorySwapBytes field if non-nil, zero value otherwise.
 
-### GetMemorySwapOk
+### GetMemorySwapBytesOk
 
-`func (o *ContainerStats) GetMemorySwapOk() (*uint64, bool)`
+`func (o *ContainerStats) GetMemorySwapBytesOk() (*uint64, bool)`
 
-GetMemorySwapOk returns a tuple with the MemorySwap field if it's non-nil, zero value otherwise
+GetMemorySwapBytesOk returns a tuple with the MemorySwapBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemorySwap
+### SetMemorySwapBytes
 
-`func (o *ContainerStats) SetMemorySwap(v uint64)`
+`func (o *ContainerStats) SetMemorySwapBytes(v uint64)`
 
-SetMemorySwap sets MemorySwap field to given value.
+SetMemorySwapBytes sets MemorySwapBytes field to given value.
 
 
-### GetMemoryWorkingSet
+### SetMemorySwapBytesNil
 
-`func (o *ContainerStats) GetMemoryWorkingSet() uint64`
+`func (o *ContainerStats) SetMemorySwapBytesNil(b bool)`
 
-GetMemoryWorkingSet returns the MemoryWorkingSet field if non-nil, zero value otherwise.
+ SetMemorySwapBytesNil sets the value for MemorySwapBytes to be an explicit nil
 
-### GetMemoryWorkingSetOk
+### UnsetMemorySwapBytes
+`func (o *ContainerStats) UnsetMemorySwapBytes()`
 
-`func (o *ContainerStats) GetMemoryWorkingSetOk() (*uint64, bool)`
+UnsetMemorySwapBytes ensures that no value is present for MemorySwapBytes, not even an explicit nil
+### GetMemoryWorkingSetBytes
 
-GetMemoryWorkingSetOk returns a tuple with the MemoryWorkingSet field if it's non-nil, zero value otherwise
+`func (o *ContainerStats) GetMemoryWorkingSetBytes() uint64`
+
+GetMemoryWorkingSetBytes returns the MemoryWorkingSetBytes field if non-nil, zero value otherwise.
+
+### GetMemoryWorkingSetBytesOk
+
+`func (o *ContainerStats) GetMemoryWorkingSetBytesOk() (*uint64, bool)`
+
+GetMemoryWorkingSetBytesOk returns a tuple with the MemoryWorkingSetBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryWorkingSet
+### SetMemoryWorkingSetBytes
 
-`func (o *ContainerStats) SetMemoryWorkingSet(v uint64)`
+`func (o *ContainerStats) SetMemoryWorkingSetBytes(v uint64)`
 
-SetMemoryWorkingSet sets MemoryWorkingSet field to given value.
+SetMemoryWorkingSetBytes sets MemoryWorkingSetBytes field to given value.
 
 
+### SetMemoryWorkingSetBytesNil
+
+`func (o *ContainerStats) SetMemoryWorkingSetBytesNil(b bool)`
+
+ SetMemoryWorkingSetBytesNil sets the value for MemoryWorkingSetBytes to be an explicit nil
+
+### UnsetMemoryWorkingSetBytes
+`func (o *ContainerStats) UnsetMemoryWorkingSetBytes()`
+
+UnsetMemoryWorkingSetBytes ensures that no value is present for MemoryWorkingSetBytes, not even an explicit nil
 ### GetName
 
 `func (o *ContainerStats) GetName() string`
@@ -660,6 +821,16 @@ and a boolean to check if the value has been set.
 SetNetworkRxBytes sets NetworkRxBytes field to given value.
 
 
+### SetNetworkRxBytesNil
+
+`func (o *ContainerStats) SetNetworkRxBytesNil(b bool)`
+
+ SetNetworkRxBytesNil sets the value for NetworkRxBytes to be an explicit nil
+
+### UnsetNetworkRxBytes
+`func (o *ContainerStats) UnsetNetworkRxBytes()`
+
+UnsetNetworkRxBytes ensures that no value is present for NetworkRxBytes, not even an explicit nil
 ### GetNetworkRxBytesPerSecond
 
 `func (o *ContainerStats) GetNetworkRxBytesPerSecond() float32`
@@ -710,6 +881,16 @@ and a boolean to check if the value has been set.
 SetNetworkRxPackets sets NetworkRxPackets field to given value.
 
 
+### SetNetworkRxPacketsNil
+
+`func (o *ContainerStats) SetNetworkRxPacketsNil(b bool)`
+
+ SetNetworkRxPacketsNil sets the value for NetworkRxPackets to be an explicit nil
+
+### UnsetNetworkRxPackets
+`func (o *ContainerStats) UnsetNetworkRxPackets()`
+
+UnsetNetworkRxPackets ensures that no value is present for NetworkRxPackets, not even an explicit nil
 ### GetNetworkTxBytes
 
 `func (o *ContainerStats) GetNetworkTxBytes() uint64`
@@ -730,6 +911,16 @@ and a boolean to check if the value has been set.
 SetNetworkTxBytes sets NetworkTxBytes field to given value.
 
 
+### SetNetworkTxBytesNil
+
+`func (o *ContainerStats) SetNetworkTxBytesNil(b bool)`
+
+ SetNetworkTxBytesNil sets the value for NetworkTxBytes to be an explicit nil
+
+### UnsetNetworkTxBytes
+`func (o *ContainerStats) UnsetNetworkTxBytes()`
+
+UnsetNetworkTxBytes ensures that no value is present for NetworkTxBytes, not even an explicit nil
 ### GetNetworkTxBytesPerSecond
 
 `func (o *ContainerStats) GetNetworkTxBytesPerSecond() float32`
@@ -780,6 +971,16 @@ and a boolean to check if the value has been set.
 SetNetworkTxPackets sets NetworkTxPackets field to given value.
 
 
+### SetNetworkTxPacketsNil
+
+`func (o *ContainerStats) SetNetworkTxPacketsNil(b bool)`
+
+ SetNetworkTxPacketsNil sets the value for NetworkTxPackets to be an explicit nil
+
+### UnsetNetworkTxPackets
+`func (o *ContainerStats) UnsetNetworkTxPackets()`
+
+UnsetNetworkTxPackets ensures that no value is present for NetworkTxPackets, not even an explicit nil
 ### GetOomKills
 
 `func (o *ContainerStats) GetOomKills() uint64`
@@ -800,6 +1001,16 @@ and a boolean to check if the value has been set.
 SetOomKills sets OomKills field to given value.
 
 
+### SetOomKillsNil
+
+`func (o *ContainerStats) SetOomKillsNil(b bool)`
+
+ SetOomKillsNil sets the value for OomKills to be an explicit nil
+
+### UnsetOomKills
+`func (o *ContainerStats) UnsetOomKills()`
+
+UnsetOomKills ensures that no value is present for OomKills, not even an explicit nil
 ### GetPageFaults
 
 `func (o *ContainerStats) GetPageFaults() uint64`
@@ -820,6 +1031,16 @@ and a boolean to check if the value has been set.
 SetPageFaults sets PageFaults field to given value.
 
 
+### SetPageFaultsNil
+
+`func (o *ContainerStats) SetPageFaultsNil(b bool)`
+
+ SetPageFaultsNil sets the value for PageFaults to be an explicit nil
+
+### UnsetPageFaults
+`func (o *ContainerStats) UnsetPageFaults()`
+
+UnsetPageFaults ensures that no value is present for PageFaults, not even an explicit nil
 ### GetPageMajorFaults
 
 `func (o *ContainerStats) GetPageMajorFaults() uint64`
@@ -840,6 +1061,16 @@ and a boolean to check if the value has been set.
 SetPageMajorFaults sets PageMajorFaults field to given value.
 
 
+### SetPageMajorFaultsNil
+
+`func (o *ContainerStats) SetPageMajorFaultsNil(b bool)`
+
+ SetPageMajorFaultsNil sets the value for PageMajorFaults to be an explicit nil
+
+### UnsetPageMajorFaults
+`func (o *ContainerStats) UnsetPageMajorFaults()`
+
+UnsetPageMajorFaults ensures that no value is present for PageMajorFaults, not even an explicit nil
 ### GetServiceName
 
 `func (o *ContainerStats) GetServiceName() string`
@@ -860,6 +1091,36 @@ and a boolean to check if the value has been set.
 SetServiceName sets ServiceName field to given value.
 
 
+### GetStartedAt
+
+`func (o *ContainerStats) GetStartedAt() time.Time`
+
+GetStartedAt returns the StartedAt field if non-nil, zero value otherwise.
+
+### GetStartedAtOk
+
+`func (o *ContainerStats) GetStartedAtOk() (*time.Time, bool)`
+
+GetStartedAtOk returns a tuple with the StartedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStartedAt
+
+`func (o *ContainerStats) SetStartedAt(v time.Time)`
+
+SetStartedAt sets StartedAt field to given value.
+
+
+### SetStartedAtNil
+
+`func (o *ContainerStats) SetStartedAtNil(b bool)`
+
+ SetStartedAtNil sets the value for StartedAt to be an explicit nil
+
+### UnsetStartedAt
+`func (o *ContainerStats) UnsetStartedAt()`
+
+UnsetStartedAt ensures that no value is present for StartedAt, not even an explicit nil
 ### GetState
 
 `func (o *ContainerStats) GetState() string`

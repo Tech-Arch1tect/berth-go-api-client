@@ -205,7 +205,7 @@ func (r ApiApiV1ServersServeridStacksStacknameComposePatchRequest) Execute() (*R
 /*
 ApiV1ServersServeridStacksStacknameComposePatch Update compose configuration
 
-Updates the Docker Compose configuration with the specified changes. Supports preview mode to see changes without applying. Requires files.write permission.
+Updates the Docker Compose configuration with the specified changes. Supports preview mode to see changes without applying. The answer holds the whole file, so this requires both files.read and files.write.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param serverid Server ID

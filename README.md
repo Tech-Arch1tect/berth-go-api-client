@@ -133,6 +133,9 @@ Class | Method | HTTP request | Description
 *BackupsAPI* | [**ApiV1ServersServeridStacksStacknameBackupsRebuildPost**](docs/BackupsAPI.md#apiv1serversserveridstacksstacknamebackupsrebuildpost) | **Post** /api/v1/servers/{serverid}/stacks/{stackname}/backups/rebuild | Rebuild a stack&#39;s backup history from its repository
 *ComposeAPI* | [**ApiV1ServersServeridStacksStacknameComposeGet**](docs/ComposeAPI.md#apiv1serversserveridstacksstacknamecomposeget) | **Get** /api/v1/servers/{serverid}/stacks/{stackname}/compose | Get compose configuration
 *ComposeAPI* | [**ApiV1ServersServeridStacksStacknameComposePatch**](docs/ComposeAPI.md#apiv1serversserveridstacksstacknamecomposepatch) | **Patch** /api/v1/servers/{serverid}/stacks/{stackname}/compose | Update compose configuration
+*ComposeGrantsAPI* | [**ApiV1AdminServersServeridComposeGrantsGet**](docs/ComposeGrantsAPI.md#apiv1adminserversserveridcomposegrantsget) | **Get** /api/v1/admin/servers/{serverid}/compose-grants | List compose grants of a server&#39;s stacks
+*ComposeGrantsAPI* | [**ApiV1AdminServersServeridStacksStacknameComposeGrantsGet**](docs/ComposeGrantsAPI.md#apiv1adminserversserveridstacksstacknamecomposegrantsget) | **Get** /api/v1/admin/servers/{serverid}/stacks/{stackname}/compose-grants | Get a stack&#39;s compose grants
+*ComposeGrantsAPI* | [**ApiV1AdminServersServeridStacksStacknameComposeGrantsPut**](docs/ComposeGrantsAPI.md#apiv1adminserversserveridstacksstacknamecomposegrantsput) | **Put** /api/v1/admin/servers/{serverid}/stacks/{stackname}/compose-grants | Replace a stack&#39;s compose grants
 *FilesAPI* | [**ApiV1ServersServeridStacksStacknameFilesChmodPost**](docs/FilesAPI.md#apiv1serversserveridstacksstacknamefileschmodpost) | **Post** /api/v1/servers/{serverid}/stacks/{stackname}/files/chmod | Change file permissions
 *FilesAPI* | [**ApiV1ServersServeridStacksStacknameFilesChownPost**](docs/FilesAPI.md#apiv1serversserveridstacksstacknamefileschownpost) | **Post** /api/v1/servers/{serverid}/stacks/{stackname}/files/chown | Change file ownership
 *FilesAPI* | [**ApiV1ServersServeridStacksStacknameFilesCopyPost**](docs/FilesAPI.md#apiv1serversserveridstacksstacknamefilescopypost) | **Post** /api/v1/servers/{serverid}/stacks/{stackname}/files/copy | Copy file or directory
@@ -302,10 +305,12 @@ Class | Method | HTTP request | Description
  - [GrantablePermission](docs/GrantablePermission.md)
  - [GrantablePermissionsData](docs/GrantablePermissionsData.md)
  - [GrantableServer](docs/GrantableServer.md)
+ - [Grants](docs/Grants.md)
  - [HealthLog](docs/HealthLog.md)
  - [HealthStatus](docs/HealthStatus.md)
  - [HealthcheckConfig](docs/HealthcheckConfig.md)
  - [HistoryState](docs/HistoryState.md)
+ - [HostPathGrant](docs/HostPathGrant.md)
  - [HostStats](docs/HostStats.md)
  - [ImageConfig](docs/ImageConfig.md)
  - [ImageHistoryLayer](docs/ImageHistoryLayer.md)
@@ -365,7 +370,6 @@ Class | Method | HTTP request | Description
  - [PruneResult](docs/PruneResult.md)
  - [RawComposeConfig](docs/RawComposeConfig.md)
  - [RebuildResult](docs/RebuildResult.md)
- - [RegistryCredential](docs/RegistryCredential.md)
  - [RegistryCredentialInfo](docs/RegistryCredentialInfo.md)
  - [RenameRequest](docs/RenameRequest.md)
  - [ReplaceScopesRequest](docs/ReplaceScopesRequest.md)
@@ -444,6 +448,7 @@ Class | Method | HTTP request | Description
  - [ResponseRunningOperationsData](docs/ResponseRunningOperationsData.md)
  - [ResponseSecurityAuditLogInfo](docs/ResponseSecurityAuditLogInfo.md)
  - [ResponseSecurityAuditLogInfo2](docs/ResponseSecurityAuditLogInfo2.md)
+ - [ResponseServerOverview](docs/ResponseServerOverview.md)
  - [ResponseServerStatisticsData](docs/ResponseServerStatisticsData.md)
  - [ResponseSessionMessageData](docs/ResponseSessionMessageData.md)
  - [ResponseStackDetails](docs/ResponseStackDetails.md)
@@ -456,6 +461,7 @@ Class | Method | HTTP request | Description
  - [ResponseStackVolumesData](docs/ResponseStackVolumesData.md)
  - [ResponseStartScanData](docs/ResponseStartScanData.md)
  - [ResponseStatsResponseData](docs/ResponseStatsResponseData.md)
+ - [ResponseStatus](docs/ResponseStatus.md)
  - [ResponseTOTPMessageData](docs/ResponseTOTPMessageData.md)
  - [ResponseTOTPSetupData](docs/ResponseTOTPSetupData.md)
  - [ResponseTOTPStatusData](docs/ResponseTOTPStatusData.md)
@@ -486,6 +492,7 @@ Class | Method | HTTP request | Description
  - [ServerCreateRequest](docs/ServerCreateRequest.md)
  - [ServerInfo](docs/ServerInfo.md)
  - [ServerInfo2](docs/ServerInfo2.md)
+ - [ServerOverview](docs/ServerOverview.md)
  - [ServerStatisticsData](docs/ServerStatisticsData.md)
  - [ServerUpdateRequest](docs/ServerUpdateRequest.md)
  - [ServiceChanges](docs/ServiceChanges.md)
@@ -506,11 +513,13 @@ Class | Method | HTTP request | Description
  - [StackPermissionsData](docs/StackPermissionsData.md)
  - [StackStatistics](docs/StackStatistics.md)
  - [StackStats](docs/StackStats.md)
+ - [StackStatus](docs/StackStatus.md)
  - [StackStatusEvent](docs/StackStatusEvent.md)
  - [StackVolumesData](docs/StackVolumesData.md)
  - [StartScanData](docs/StartScanData.md)
  - [StartScanRequest](docs/StartScanRequest.md)
  - [StatsResponseData](docs/StatsResponseData.md)
+ - [Status](docs/Status.md)
  - [StreamMessage](docs/StreamMessage.md)
  - [SystemInfo](docs/SystemInfo.md)
  - [TOTPDisableRequest](docs/TOTPDisableRequest.md)
@@ -534,6 +543,7 @@ Class | Method | HTTP request | Description
  - [UserIdentity](docs/UserIdentity.md)
  - [UserInfo](docs/UserInfo.md)
  - [VersionData](docs/VersionData.md)
+ - [Violation](docs/Violation.md)
  - [Volume](docs/Volume.md)
  - [VolumeConfig](docs/VolumeConfig.md)
  - [VolumeInfo](docs/VolumeInfo.md)

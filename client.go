@@ -59,6 +59,8 @@ type APIClient struct {
 
 	ComposeAPI *ComposeAPIService
 
+	ComposeGrantsAPI *ComposeGrantsAPIService
+
 	FilesAPI *FilesAPIService
 
 	ImageUpdatesAPI *ImageUpdatesAPIService
@@ -127,6 +129,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.AuthAPI = (*AuthAPIService)(&c.common)
 	c.BackupsAPI = (*BackupsAPIService)(&c.common)
 	c.ComposeAPI = (*ComposeAPIService)(&c.common)
+	c.ComposeGrantsAPI = (*ComposeGrantsAPIService)(&c.common)
 	c.FilesAPI = (*FilesAPIService)(&c.common)
 	c.ImageUpdatesAPI = (*ImageUpdatesAPIService)(&c.common)
 	c.LogsAPI = (*LogsAPIService)(&c.common)

@@ -21,12 +21,12 @@ var _ MappedNullable = &HostStats{}
 
 // HostStats struct for HostStats
 type HostStats struct {
-	CpuCores int32 `json:"cpu_cores"`
-	Load1 float32 `json:"load_1"`
-	Load15 float32 `json:"load_15"`
-	Load5 float32 `json:"load_5"`
-	MemoryAvailable uint64 `json:"memory_available"`
-	MemoryTotal uint64 `json:"memory_total"`
+	CpuCores NullableInt32 `json:"cpu_cores"`
+	Load1 NullableFloat32 `json:"load_1"`
+	Load15 NullableFloat32 `json:"load_15"`
+	Load5 NullableFloat32 `json:"load_5"`
+	MemoryAvailableBytes NullableUint64 `json:"memory_available_bytes"`
+	MemoryTotalBytes NullableUint64 `json:"memory_total_bytes"`
 }
 
 type _HostStats HostStats
@@ -35,14 +35,14 @@ type _HostStats HostStats
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHostStats(cpuCores int32, load1 float32, load15 float32, load5 float32, memoryAvailable uint64, memoryTotal uint64) *HostStats {
+func NewHostStats(cpuCores NullableInt32, load1 NullableFloat32, load15 NullableFloat32, load5 NullableFloat32, memoryAvailableBytes NullableUint64, memoryTotalBytes NullableUint64) *HostStats {
 	this := HostStats{}
 	this.CpuCores = cpuCores
 	this.Load1 = load1
 	this.Load15 = load15
 	this.Load5 = load5
-	this.MemoryAvailable = memoryAvailable
-	this.MemoryTotal = memoryTotal
+	this.MemoryAvailableBytes = memoryAvailableBytes
+	this.MemoryTotalBytes = memoryTotalBytes
 	return &this
 }
 
@@ -55,147 +55,159 @@ func NewHostStatsWithDefaults() *HostStats {
 }
 
 // GetCpuCores returns the CpuCores field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *HostStats) GetCpuCores() int32 {
-	if o == nil {
+	if o == nil || o.CpuCores.Get() == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.CpuCores
+	return *o.CpuCores.Get()
 }
 
 // GetCpuCoresOk returns a tuple with the CpuCores field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *HostStats) GetCpuCoresOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CpuCores, true
+	return o.CpuCores.Get(), o.CpuCores.IsSet()
 }
 
 // SetCpuCores sets field value
 func (o *HostStats) SetCpuCores(v int32) {
-	o.CpuCores = v
+	o.CpuCores.Set(&v)
 }
 
 // GetLoad1 returns the Load1 field value
+// If the value is explicit nil, the zero value for float32 will be returned
 func (o *HostStats) GetLoad1() float32 {
-	if o == nil {
+	if o == nil || o.Load1.Get() == nil {
 		var ret float32
 		return ret
 	}
 
-	return o.Load1
+	return *o.Load1.Get()
 }
 
 // GetLoad1Ok returns a tuple with the Load1 field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *HostStats) GetLoad1Ok() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Load1, true
+	return o.Load1.Get(), o.Load1.IsSet()
 }
 
 // SetLoad1 sets field value
 func (o *HostStats) SetLoad1(v float32) {
-	o.Load1 = v
+	o.Load1.Set(&v)
 }
 
 // GetLoad15 returns the Load15 field value
+// If the value is explicit nil, the zero value for float32 will be returned
 func (o *HostStats) GetLoad15() float32 {
-	if o == nil {
+	if o == nil || o.Load15.Get() == nil {
 		var ret float32
 		return ret
 	}
 
-	return o.Load15
+	return *o.Load15.Get()
 }
 
 // GetLoad15Ok returns a tuple with the Load15 field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *HostStats) GetLoad15Ok() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Load15, true
+	return o.Load15.Get(), o.Load15.IsSet()
 }
 
 // SetLoad15 sets field value
 func (o *HostStats) SetLoad15(v float32) {
-	o.Load15 = v
+	o.Load15.Set(&v)
 }
 
 // GetLoad5 returns the Load5 field value
+// If the value is explicit nil, the zero value for float32 will be returned
 func (o *HostStats) GetLoad5() float32 {
-	if o == nil {
+	if o == nil || o.Load5.Get() == nil {
 		var ret float32
 		return ret
 	}
 
-	return o.Load5
+	return *o.Load5.Get()
 }
 
 // GetLoad5Ok returns a tuple with the Load5 field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *HostStats) GetLoad5Ok() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Load5, true
+	return o.Load5.Get(), o.Load5.IsSet()
 }
 
 // SetLoad5 sets field value
 func (o *HostStats) SetLoad5(v float32) {
-	o.Load5 = v
+	o.Load5.Set(&v)
 }
 
-// GetMemoryAvailable returns the MemoryAvailable field value
-func (o *HostStats) GetMemoryAvailable() uint64 {
-	if o == nil {
+// GetMemoryAvailableBytes returns the MemoryAvailableBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *HostStats) GetMemoryAvailableBytes() uint64 {
+	if o == nil || o.MemoryAvailableBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemoryAvailable
+	return *o.MemoryAvailableBytes.Get()
 }
 
-// GetMemoryAvailableOk returns a tuple with the MemoryAvailable field value
+// GetMemoryAvailableBytesOk returns a tuple with the MemoryAvailableBytes field value
 // and a boolean to check if the value has been set.
-func (o *HostStats) GetMemoryAvailableOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *HostStats) GetMemoryAvailableBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemoryAvailable, true
+	return o.MemoryAvailableBytes.Get(), o.MemoryAvailableBytes.IsSet()
 }
 
-// SetMemoryAvailable sets field value
-func (o *HostStats) SetMemoryAvailable(v uint64) {
-	o.MemoryAvailable = v
+// SetMemoryAvailableBytes sets field value
+func (o *HostStats) SetMemoryAvailableBytes(v uint64) {
+	o.MemoryAvailableBytes.Set(&v)
 }
 
-// GetMemoryTotal returns the MemoryTotal field value
-func (o *HostStats) GetMemoryTotal() uint64 {
-	if o == nil {
+// GetMemoryTotalBytes returns the MemoryTotalBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *HostStats) GetMemoryTotalBytes() uint64 {
+	if o == nil || o.MemoryTotalBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemoryTotal
+	return *o.MemoryTotalBytes.Get()
 }
 
-// GetMemoryTotalOk returns a tuple with the MemoryTotal field value
+// GetMemoryTotalBytesOk returns a tuple with the MemoryTotalBytes field value
 // and a boolean to check if the value has been set.
-func (o *HostStats) GetMemoryTotalOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *HostStats) GetMemoryTotalBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemoryTotal, true
+	return o.MemoryTotalBytes.Get(), o.MemoryTotalBytes.IsSet()
 }
 
-// SetMemoryTotal sets field value
-func (o *HostStats) SetMemoryTotal(v uint64) {
-	o.MemoryTotal = v
+// SetMemoryTotalBytes sets field value
+func (o *HostStats) SetMemoryTotalBytes(v uint64) {
+	o.MemoryTotalBytes.Set(&v)
 }
 
 func (o HostStats) MarshalJSON() ([]byte, error) {
@@ -208,12 +220,12 @@ func (o HostStats) MarshalJSON() ([]byte, error) {
 
 func (o HostStats) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["cpu_cores"] = o.CpuCores
-	toSerialize["load_1"] = o.Load1
-	toSerialize["load_15"] = o.Load15
-	toSerialize["load_5"] = o.Load5
-	toSerialize["memory_available"] = o.MemoryAvailable
-	toSerialize["memory_total"] = o.MemoryTotal
+	toSerialize["cpu_cores"] = o.CpuCores.Get()
+	toSerialize["load_1"] = o.Load1.Get()
+	toSerialize["load_15"] = o.Load15.Get()
+	toSerialize["load_5"] = o.Load5.Get()
+	toSerialize["memory_available_bytes"] = o.MemoryAvailableBytes.Get()
+	toSerialize["memory_total_bytes"] = o.MemoryTotalBytes.Get()
 	return toSerialize, nil
 }
 
@@ -226,8 +238,8 @@ func (o *HostStats) UnmarshalJSON(data []byte) (err error) {
 		"load_1",
 		"load_15",
 		"load_5",
-		"memory_available",
-		"memory_total",
+		"memory_available_bytes",
+		"memory_total_bytes",
 	}
 
 	allProperties := make(map[string]interface{})

@@ -6,7 +6,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Command** | **string** |  | 
 **Options** | **[]string** |  | 
-**RegistryCredentials** | Pointer to [**[]RegistryCredential**](RegistryCredential.md) |  | [optional] 
 **Services** | **[]string** |  | 
 
 ## Methods
@@ -67,31 +66,6 @@ and a boolean to check if the value has been set.
 
 SetOptions sets Options field to given value.
 
-
-### GetRegistryCredentials
-
-`func (o *OperationRequest) GetRegistryCredentials() []RegistryCredential`
-
-GetRegistryCredentials returns the RegistryCredentials field if non-nil, zero value otherwise.
-
-### GetRegistryCredentialsOk
-
-`func (o *OperationRequest) GetRegistryCredentialsOk() (*[]RegistryCredential, bool)`
-
-GetRegistryCredentialsOk returns a tuple with the RegistryCredentials field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRegistryCredentials
-
-`func (o *OperationRequest) SetRegistryCredentials(v []RegistryCredential)`
-
-SetRegistryCredentials sets RegistryCredentials field to given value.
-
-### HasRegistryCredentials
-
-`func (o *OperationRequest) HasRegistryCredentials() bool`
-
-HasRegistryCredentials returns a boolean if a field has been set.
 
 ### GetServices
 

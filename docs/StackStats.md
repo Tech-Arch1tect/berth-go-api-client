@@ -7,14 +7,14 @@ Name | Type | Description | Notes
 **CollectedAt** | **time.Time** |  | 
 **Containers** | [**[]ContainerStats**](ContainerStats.md) |  | 
 **Host** | [**HostStats**](HostStats.md) |  | 
-**SampleWindowSeconds** | **NullableFloat32** |  | 
+**SampleWindowSeconds** | **float32** |  | 
 **StackName** | **string** |  | 
 
 ## Methods
 
 ### NewStackStats
 
-`func NewStackStats(collectedAt time.Time, containers []ContainerStats, host HostStats, sampleWindowSeconds NullableFloat32, stackName string, ) *StackStats`
+`func NewStackStats(collectedAt time.Time, containers []ContainerStats, host HostStats, sampleWindowSeconds float32, stackName string, ) *StackStats`
 
 NewStackStats instantiates a new StackStats object
 This constructor will assign default values to properties that have it defined,
@@ -109,16 +109,6 @@ and a boolean to check if the value has been set.
 SetSampleWindowSeconds sets SampleWindowSeconds field to given value.
 
 
-### SetSampleWindowSecondsNil
-
-`func (o *StackStats) SetSampleWindowSecondsNil(b bool)`
-
- SetSampleWindowSecondsNil sets the value for SampleWindowSeconds to be an explicit nil
-
-### UnsetSampleWindowSeconds
-`func (o *StackStats) UnsetSampleWindowSeconds()`
-
-UnsetSampleWindowSeconds ensures that no value is present for SampleWindowSeconds, not even an explicit nil
 ### GetStackName
 
 `func (o *StackStats) GetStackName() string`

@@ -12,6 +12,7 @@ package berth
 
 import (
 	"encoding/json"
+	"time"
 	"bytes"
 	"fmt"
 )
@@ -21,41 +22,42 @@ var _ MappedNullable = &ContainerStats{}
 
 // ContainerStats struct for ContainerStats
 type ContainerStats struct {
-	BlockReadBytes uint64 `json:"block_read_bytes"`
+	BlockReadBytes NullableUint64 `json:"block_read_bytes"`
 	BlockReadBytesPerSecond NullableFloat32 `json:"block_read_bytes_per_second"`
-	BlockReadOps uint64 `json:"block_read_ops"`
-	BlockWriteBytes uint64 `json:"block_write_bytes"`
+	BlockReadOps NullableUint64 `json:"block_read_ops"`
+	BlockWriteBytes NullableUint64 `json:"block_write_bytes"`
 	BlockWriteBytesPerSecond NullableFloat32 `json:"block_write_bytes_per_second"`
-	BlockWriteOps uint64 `json:"block_write_ops"`
+	BlockWriteOps NullableUint64 `json:"block_write_ops"`
+	CpuLimitCores NullableFloat32 `json:"cpu_limit_cores"`
 	CpuPercentOfHost NullableFloat32 `json:"cpu_percent_of_host"`
-	CpuPercentOfQuota NullableFloat32 `json:"cpu_percent_of_quota"`
-	CpuQuotaCores float32 `json:"cpu_quota_cores"`
-	CpuSystemTime uint64 `json:"cpu_system_time"`
+	CpuPercentOfLimit NullableFloat32 `json:"cpu_percent_of_limit"`
+	CpuSystemSeconds NullableFloat32 `json:"cpu_system_seconds"`
 	CpuThrottledPercent NullableFloat32 `json:"cpu_throttled_percent"`
 	CpuUsageCores NullableFloat32 `json:"cpu_usage_cores"`
-	CpuUserTime uint64 `json:"cpu_user_time"`
-	MemoryAnon uint64 `json:"memory_anon"`
-	MemoryCurrent uint64 `json:"memory_current"`
-	MemoryFile uint64 `json:"memory_file"`
-	MemoryInactiveFile uint64 `json:"memory_inactive_file"`
-	MemoryLimit uint64 `json:"memory_limit"`
-	MemoryLimitHits uint64 `json:"memory_limit_hits"`
-	MemoryPeak uint64 `json:"memory_peak"`
+	CpuUserSeconds NullableFloat32 `json:"cpu_user_seconds"`
+	MemoryAnonBytes NullableUint64 `json:"memory_anon_bytes"`
+	MemoryCurrentBytes NullableUint64 `json:"memory_current_bytes"`
+	MemoryFileBytes NullableUint64 `json:"memory_file_bytes"`
+	MemoryInactiveFileBytes NullableUint64 `json:"memory_inactive_file_bytes"`
+	MemoryLimitBytes NullableUint64 `json:"memory_limit_bytes"`
+	MemoryLimitHits NullableUint64 `json:"memory_limit_hits"`
+	MemoryPeakBytes NullableUint64 `json:"memory_peak_bytes"`
 	MemoryPercentOfHost NullableFloat32 `json:"memory_percent_of_host"`
 	MemoryPercentOfLimit NullableFloat32 `json:"memory_percent_of_limit"`
-	MemorySwap uint64 `json:"memory_swap"`
-	MemoryWorkingSet uint64 `json:"memory_working_set"`
+	MemorySwapBytes NullableUint64 `json:"memory_swap_bytes"`
+	MemoryWorkingSetBytes NullableUint64 `json:"memory_working_set_bytes"`
 	Name string `json:"name"`
-	NetworkRxBytes uint64 `json:"network_rx_bytes"`
+	NetworkRxBytes NullableUint64 `json:"network_rx_bytes"`
 	NetworkRxBytesPerSecond NullableFloat32 `json:"network_rx_bytes_per_second"`
-	NetworkRxPackets uint64 `json:"network_rx_packets"`
-	NetworkTxBytes uint64 `json:"network_tx_bytes"`
+	NetworkRxPackets NullableUint64 `json:"network_rx_packets"`
+	NetworkTxBytes NullableUint64 `json:"network_tx_bytes"`
 	NetworkTxBytesPerSecond NullableFloat32 `json:"network_tx_bytes_per_second"`
-	NetworkTxPackets uint64 `json:"network_tx_packets"`
-	OomKills uint64 `json:"oom_kills"`
-	PageFaults uint64 `json:"page_faults"`
-	PageMajorFaults uint64 `json:"page_major_faults"`
+	NetworkTxPackets NullableUint64 `json:"network_tx_packets"`
+	OomKills NullableUint64 `json:"oom_kills"`
+	PageFaults NullableUint64 `json:"page_faults"`
+	PageMajorFaults NullableUint64 `json:"page_major_faults"`
 	ServiceName string `json:"service_name"`
+	StartedAt NullableTime `json:"started_at"`
 	State string `json:"state"`
 }
 
@@ -65,7 +67,7 @@ type _ContainerStats ContainerStats
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewContainerStats(blockReadBytes uint64, blockReadBytesPerSecond NullableFloat32, blockReadOps uint64, blockWriteBytes uint64, blockWriteBytesPerSecond NullableFloat32, blockWriteOps uint64, cpuPercentOfHost NullableFloat32, cpuPercentOfQuota NullableFloat32, cpuQuotaCores float32, cpuSystemTime uint64, cpuThrottledPercent NullableFloat32, cpuUsageCores NullableFloat32, cpuUserTime uint64, memoryAnon uint64, memoryCurrent uint64, memoryFile uint64, memoryInactiveFile uint64, memoryLimit uint64, memoryLimitHits uint64, memoryPeak uint64, memoryPercentOfHost NullableFloat32, memoryPercentOfLimit NullableFloat32, memorySwap uint64, memoryWorkingSet uint64, name string, networkRxBytes uint64, networkRxBytesPerSecond NullableFloat32, networkRxPackets uint64, networkTxBytes uint64, networkTxBytesPerSecond NullableFloat32, networkTxPackets uint64, oomKills uint64, pageFaults uint64, pageMajorFaults uint64, serviceName string, state string) *ContainerStats {
+func NewContainerStats(blockReadBytes NullableUint64, blockReadBytesPerSecond NullableFloat32, blockReadOps NullableUint64, blockWriteBytes NullableUint64, blockWriteBytesPerSecond NullableFloat32, blockWriteOps NullableUint64, cpuLimitCores NullableFloat32, cpuPercentOfHost NullableFloat32, cpuPercentOfLimit NullableFloat32, cpuSystemSeconds NullableFloat32, cpuThrottledPercent NullableFloat32, cpuUsageCores NullableFloat32, cpuUserSeconds NullableFloat32, memoryAnonBytes NullableUint64, memoryCurrentBytes NullableUint64, memoryFileBytes NullableUint64, memoryInactiveFileBytes NullableUint64, memoryLimitBytes NullableUint64, memoryLimitHits NullableUint64, memoryPeakBytes NullableUint64, memoryPercentOfHost NullableFloat32, memoryPercentOfLimit NullableFloat32, memorySwapBytes NullableUint64, memoryWorkingSetBytes NullableUint64, name string, networkRxBytes NullableUint64, networkRxBytesPerSecond NullableFloat32, networkRxPackets NullableUint64, networkTxBytes NullableUint64, networkTxBytesPerSecond NullableFloat32, networkTxPackets NullableUint64, oomKills NullableUint64, pageFaults NullableUint64, pageMajorFaults NullableUint64, serviceName string, startedAt NullableTime, state string) *ContainerStats {
 	this := ContainerStats{}
 	this.BlockReadBytes = blockReadBytes
 	this.BlockReadBytesPerSecond = blockReadBytesPerSecond
@@ -73,24 +75,24 @@ func NewContainerStats(blockReadBytes uint64, blockReadBytesPerSecond NullableFl
 	this.BlockWriteBytes = blockWriteBytes
 	this.BlockWriteBytesPerSecond = blockWriteBytesPerSecond
 	this.BlockWriteOps = blockWriteOps
+	this.CpuLimitCores = cpuLimitCores
 	this.CpuPercentOfHost = cpuPercentOfHost
-	this.CpuPercentOfQuota = cpuPercentOfQuota
-	this.CpuQuotaCores = cpuQuotaCores
-	this.CpuSystemTime = cpuSystemTime
+	this.CpuPercentOfLimit = cpuPercentOfLimit
+	this.CpuSystemSeconds = cpuSystemSeconds
 	this.CpuThrottledPercent = cpuThrottledPercent
 	this.CpuUsageCores = cpuUsageCores
-	this.CpuUserTime = cpuUserTime
-	this.MemoryAnon = memoryAnon
-	this.MemoryCurrent = memoryCurrent
-	this.MemoryFile = memoryFile
-	this.MemoryInactiveFile = memoryInactiveFile
-	this.MemoryLimit = memoryLimit
+	this.CpuUserSeconds = cpuUserSeconds
+	this.MemoryAnonBytes = memoryAnonBytes
+	this.MemoryCurrentBytes = memoryCurrentBytes
+	this.MemoryFileBytes = memoryFileBytes
+	this.MemoryInactiveFileBytes = memoryInactiveFileBytes
+	this.MemoryLimitBytes = memoryLimitBytes
 	this.MemoryLimitHits = memoryLimitHits
-	this.MemoryPeak = memoryPeak
+	this.MemoryPeakBytes = memoryPeakBytes
 	this.MemoryPercentOfHost = memoryPercentOfHost
 	this.MemoryPercentOfLimit = memoryPercentOfLimit
-	this.MemorySwap = memorySwap
-	this.MemoryWorkingSet = memoryWorkingSet
+	this.MemorySwapBytes = memorySwapBytes
+	this.MemoryWorkingSetBytes = memoryWorkingSetBytes
 	this.Name = name
 	this.NetworkRxBytes = networkRxBytes
 	this.NetworkRxBytesPerSecond = networkRxBytesPerSecond
@@ -102,6 +104,7 @@ func NewContainerStats(blockReadBytes uint64, blockReadBytesPerSecond NullableFl
 	this.PageFaults = pageFaults
 	this.PageMajorFaults = pageMajorFaults
 	this.ServiceName = serviceName
+	this.StartedAt = startedAt
 	this.State = state
 	return &this
 }
@@ -115,27 +118,29 @@ func NewContainerStatsWithDefaults() *ContainerStats {
 }
 
 // GetBlockReadBytes returns the BlockReadBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetBlockReadBytes() uint64 {
-	if o == nil {
+	if o == nil || o.BlockReadBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.BlockReadBytes
+	return *o.BlockReadBytes.Get()
 }
 
 // GetBlockReadBytesOk returns a tuple with the BlockReadBytes field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetBlockReadBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.BlockReadBytes, true
+	return o.BlockReadBytes.Get(), o.BlockReadBytes.IsSet()
 }
 
 // SetBlockReadBytes sets field value
 func (o *ContainerStats) SetBlockReadBytes(v uint64) {
-	o.BlockReadBytes = v
+	o.BlockReadBytes.Set(&v)
 }
 
 // GetBlockReadBytesPerSecond returns the BlockReadBytesPerSecond field value
@@ -165,51 +170,55 @@ func (o *ContainerStats) SetBlockReadBytesPerSecond(v float32) {
 }
 
 // GetBlockReadOps returns the BlockReadOps field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetBlockReadOps() uint64 {
-	if o == nil {
+	if o == nil || o.BlockReadOps.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.BlockReadOps
+	return *o.BlockReadOps.Get()
 }
 
 // GetBlockReadOpsOk returns a tuple with the BlockReadOps field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetBlockReadOpsOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.BlockReadOps, true
+	return o.BlockReadOps.Get(), o.BlockReadOps.IsSet()
 }
 
 // SetBlockReadOps sets field value
 func (o *ContainerStats) SetBlockReadOps(v uint64) {
-	o.BlockReadOps = v
+	o.BlockReadOps.Set(&v)
 }
 
 // GetBlockWriteBytes returns the BlockWriteBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetBlockWriteBytes() uint64 {
-	if o == nil {
+	if o == nil || o.BlockWriteBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.BlockWriteBytes
+	return *o.BlockWriteBytes.Get()
 }
 
 // GetBlockWriteBytesOk returns a tuple with the BlockWriteBytes field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetBlockWriteBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.BlockWriteBytes, true
+	return o.BlockWriteBytes.Get(), o.BlockWriteBytes.IsSet()
 }
 
 // SetBlockWriteBytes sets field value
 func (o *ContainerStats) SetBlockWriteBytes(v uint64) {
-	o.BlockWriteBytes = v
+	o.BlockWriteBytes.Set(&v)
 }
 
 // GetBlockWriteBytesPerSecond returns the BlockWriteBytesPerSecond field value
@@ -239,27 +248,55 @@ func (o *ContainerStats) SetBlockWriteBytesPerSecond(v float32) {
 }
 
 // GetBlockWriteOps returns the BlockWriteOps field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetBlockWriteOps() uint64 {
-	if o == nil {
+	if o == nil || o.BlockWriteOps.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.BlockWriteOps
+	return *o.BlockWriteOps.Get()
 }
 
 // GetBlockWriteOpsOk returns a tuple with the BlockWriteOps field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetBlockWriteOpsOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.BlockWriteOps, true
+	return o.BlockWriteOps.Get(), o.BlockWriteOps.IsSet()
 }
 
 // SetBlockWriteOps sets field value
 func (o *ContainerStats) SetBlockWriteOps(v uint64) {
-	o.BlockWriteOps = v
+	o.BlockWriteOps.Set(&v)
+}
+
+// GetCpuLimitCores returns the CpuLimitCores field value
+// If the value is explicit nil, the zero value for float32 will be returned
+func (o *ContainerStats) GetCpuLimitCores() float32 {
+	if o == nil || o.CpuLimitCores.Get() == nil {
+		var ret float32
+		return ret
+	}
+
+	return *o.CpuLimitCores.Get()
+}
+
+// GetCpuLimitCoresOk returns a tuple with the CpuLimitCores field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetCpuLimitCoresOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CpuLimitCores.Get(), o.CpuLimitCores.IsSet()
+}
+
+// SetCpuLimitCores sets field value
+func (o *ContainerStats) SetCpuLimitCores(v float32) {
+	o.CpuLimitCores.Set(&v)
 }
 
 // GetCpuPercentOfHost returns the CpuPercentOfHost field value
@@ -288,78 +325,56 @@ func (o *ContainerStats) SetCpuPercentOfHost(v float32) {
 	o.CpuPercentOfHost.Set(&v)
 }
 
-// GetCpuPercentOfQuota returns the CpuPercentOfQuota field value
+// GetCpuPercentOfLimit returns the CpuPercentOfLimit field value
 // If the value is explicit nil, the zero value for float32 will be returned
-func (o *ContainerStats) GetCpuPercentOfQuota() float32 {
-	if o == nil || o.CpuPercentOfQuota.Get() == nil {
+func (o *ContainerStats) GetCpuPercentOfLimit() float32 {
+	if o == nil || o.CpuPercentOfLimit.Get() == nil {
 		var ret float32
 		return ret
 	}
 
-	return *o.CpuPercentOfQuota.Get()
+	return *o.CpuPercentOfLimit.Get()
 }
 
-// GetCpuPercentOfQuotaOk returns a tuple with the CpuPercentOfQuota field value
+// GetCpuPercentOfLimitOk returns a tuple with the CpuPercentOfLimit field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ContainerStats) GetCpuPercentOfQuotaOk() (*float32, bool) {
+func (o *ContainerStats) GetCpuPercentOfLimitOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.CpuPercentOfQuota.Get(), o.CpuPercentOfQuota.IsSet()
+	return o.CpuPercentOfLimit.Get(), o.CpuPercentOfLimit.IsSet()
 }
 
-// SetCpuPercentOfQuota sets field value
-func (o *ContainerStats) SetCpuPercentOfQuota(v float32) {
-	o.CpuPercentOfQuota.Set(&v)
+// SetCpuPercentOfLimit sets field value
+func (o *ContainerStats) SetCpuPercentOfLimit(v float32) {
+	o.CpuPercentOfLimit.Set(&v)
 }
 
-// GetCpuQuotaCores returns the CpuQuotaCores field value
-func (o *ContainerStats) GetCpuQuotaCores() float32 {
-	if o == nil {
+// GetCpuSystemSeconds returns the CpuSystemSeconds field value
+// If the value is explicit nil, the zero value for float32 will be returned
+func (o *ContainerStats) GetCpuSystemSeconds() float32 {
+	if o == nil || o.CpuSystemSeconds.Get() == nil {
 		var ret float32
 		return ret
 	}
 
-	return o.CpuQuotaCores
+	return *o.CpuSystemSeconds.Get()
 }
 
-// GetCpuQuotaCoresOk returns a tuple with the CpuQuotaCores field value
+// GetCpuSystemSecondsOk returns a tuple with the CpuSystemSeconds field value
 // and a boolean to check if the value has been set.
-func (o *ContainerStats) GetCpuQuotaCoresOk() (*float32, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetCpuSystemSecondsOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CpuQuotaCores, true
+	return o.CpuSystemSeconds.Get(), o.CpuSystemSeconds.IsSet()
 }
 
-// SetCpuQuotaCores sets field value
-func (o *ContainerStats) SetCpuQuotaCores(v float32) {
-	o.CpuQuotaCores = v
-}
-
-// GetCpuSystemTime returns the CpuSystemTime field value
-func (o *ContainerStats) GetCpuSystemTime() uint64 {
-	if o == nil {
-		var ret uint64
-		return ret
-	}
-
-	return o.CpuSystemTime
-}
-
-// GetCpuSystemTimeOk returns a tuple with the CpuSystemTime field value
-// and a boolean to check if the value has been set.
-func (o *ContainerStats) GetCpuSystemTimeOk() (*uint64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.CpuSystemTime, true
-}
-
-// SetCpuSystemTime sets field value
-func (o *ContainerStats) SetCpuSystemTime(v uint64) {
-	o.CpuSystemTime = v
+// SetCpuSystemSeconds sets field value
+func (o *ContainerStats) SetCpuSystemSeconds(v float32) {
+	o.CpuSystemSeconds.Set(&v)
 }
 
 // GetCpuThrottledPercent returns the CpuThrottledPercent field value
@@ -414,196 +429,212 @@ func (o *ContainerStats) SetCpuUsageCores(v float32) {
 	o.CpuUsageCores.Set(&v)
 }
 
-// GetCpuUserTime returns the CpuUserTime field value
-func (o *ContainerStats) GetCpuUserTime() uint64 {
+// GetCpuUserSeconds returns the CpuUserSeconds field value
+// If the value is explicit nil, the zero value for float32 will be returned
+func (o *ContainerStats) GetCpuUserSeconds() float32 {
+	if o == nil || o.CpuUserSeconds.Get() == nil {
+		var ret float32
+		return ret
+	}
+
+	return *o.CpuUserSeconds.Get()
+}
+
+// GetCpuUserSecondsOk returns a tuple with the CpuUserSeconds field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetCpuUserSecondsOk() (*float32, bool) {
 	if o == nil {
+		return nil, false
+	}
+	return o.CpuUserSeconds.Get(), o.CpuUserSeconds.IsSet()
+}
+
+// SetCpuUserSeconds sets field value
+func (o *ContainerStats) SetCpuUserSeconds(v float32) {
+	o.CpuUserSeconds.Set(&v)
+}
+
+// GetMemoryAnonBytes returns the MemoryAnonBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *ContainerStats) GetMemoryAnonBytes() uint64 {
+	if o == nil || o.MemoryAnonBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.CpuUserTime
+	return *o.MemoryAnonBytes.Get()
 }
 
-// GetCpuUserTimeOk returns a tuple with the CpuUserTime field value
+// GetMemoryAnonBytesOk returns a tuple with the MemoryAnonBytes field value
 // and a boolean to check if the value has been set.
-func (o *ContainerStats) GetCpuUserTimeOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetMemoryAnonBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CpuUserTime, true
+	return o.MemoryAnonBytes.Get(), o.MemoryAnonBytes.IsSet()
 }
 
-// SetCpuUserTime sets field value
-func (o *ContainerStats) SetCpuUserTime(v uint64) {
-	o.CpuUserTime = v
+// SetMemoryAnonBytes sets field value
+func (o *ContainerStats) SetMemoryAnonBytes(v uint64) {
+	o.MemoryAnonBytes.Set(&v)
 }
 
-// GetMemoryAnon returns the MemoryAnon field value
-func (o *ContainerStats) GetMemoryAnon() uint64 {
-	if o == nil {
+// GetMemoryCurrentBytes returns the MemoryCurrentBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *ContainerStats) GetMemoryCurrentBytes() uint64 {
+	if o == nil || o.MemoryCurrentBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemoryAnon
+	return *o.MemoryCurrentBytes.Get()
 }
 
-// GetMemoryAnonOk returns a tuple with the MemoryAnon field value
+// GetMemoryCurrentBytesOk returns a tuple with the MemoryCurrentBytes field value
 // and a boolean to check if the value has been set.
-func (o *ContainerStats) GetMemoryAnonOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetMemoryCurrentBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemoryAnon, true
+	return o.MemoryCurrentBytes.Get(), o.MemoryCurrentBytes.IsSet()
 }
 
-// SetMemoryAnon sets field value
-func (o *ContainerStats) SetMemoryAnon(v uint64) {
-	o.MemoryAnon = v
+// SetMemoryCurrentBytes sets field value
+func (o *ContainerStats) SetMemoryCurrentBytes(v uint64) {
+	o.MemoryCurrentBytes.Set(&v)
 }
 
-// GetMemoryCurrent returns the MemoryCurrent field value
-func (o *ContainerStats) GetMemoryCurrent() uint64 {
-	if o == nil {
+// GetMemoryFileBytes returns the MemoryFileBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *ContainerStats) GetMemoryFileBytes() uint64 {
+	if o == nil || o.MemoryFileBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemoryCurrent
+	return *o.MemoryFileBytes.Get()
 }
 
-// GetMemoryCurrentOk returns a tuple with the MemoryCurrent field value
+// GetMemoryFileBytesOk returns a tuple with the MemoryFileBytes field value
 // and a boolean to check if the value has been set.
-func (o *ContainerStats) GetMemoryCurrentOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetMemoryFileBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemoryCurrent, true
+	return o.MemoryFileBytes.Get(), o.MemoryFileBytes.IsSet()
 }
 
-// SetMemoryCurrent sets field value
-func (o *ContainerStats) SetMemoryCurrent(v uint64) {
-	o.MemoryCurrent = v
+// SetMemoryFileBytes sets field value
+func (o *ContainerStats) SetMemoryFileBytes(v uint64) {
+	o.MemoryFileBytes.Set(&v)
 }
 
-// GetMemoryFile returns the MemoryFile field value
-func (o *ContainerStats) GetMemoryFile() uint64 {
-	if o == nil {
+// GetMemoryInactiveFileBytes returns the MemoryInactiveFileBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *ContainerStats) GetMemoryInactiveFileBytes() uint64 {
+	if o == nil || o.MemoryInactiveFileBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemoryFile
+	return *o.MemoryInactiveFileBytes.Get()
 }
 
-// GetMemoryFileOk returns a tuple with the MemoryFile field value
+// GetMemoryInactiveFileBytesOk returns a tuple with the MemoryInactiveFileBytes field value
 // and a boolean to check if the value has been set.
-func (o *ContainerStats) GetMemoryFileOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetMemoryInactiveFileBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemoryFile, true
+	return o.MemoryInactiveFileBytes.Get(), o.MemoryInactiveFileBytes.IsSet()
 }
 
-// SetMemoryFile sets field value
-func (o *ContainerStats) SetMemoryFile(v uint64) {
-	o.MemoryFile = v
+// SetMemoryInactiveFileBytes sets field value
+func (o *ContainerStats) SetMemoryInactiveFileBytes(v uint64) {
+	o.MemoryInactiveFileBytes.Set(&v)
 }
 
-// GetMemoryInactiveFile returns the MemoryInactiveFile field value
-func (o *ContainerStats) GetMemoryInactiveFile() uint64 {
-	if o == nil {
+// GetMemoryLimitBytes returns the MemoryLimitBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *ContainerStats) GetMemoryLimitBytes() uint64 {
+	if o == nil || o.MemoryLimitBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemoryInactiveFile
+	return *o.MemoryLimitBytes.Get()
 }
 
-// GetMemoryInactiveFileOk returns a tuple with the MemoryInactiveFile field value
+// GetMemoryLimitBytesOk returns a tuple with the MemoryLimitBytes field value
 // and a boolean to check if the value has been set.
-func (o *ContainerStats) GetMemoryInactiveFileOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetMemoryLimitBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemoryInactiveFile, true
+	return o.MemoryLimitBytes.Get(), o.MemoryLimitBytes.IsSet()
 }
 
-// SetMemoryInactiveFile sets field value
-func (o *ContainerStats) SetMemoryInactiveFile(v uint64) {
-	o.MemoryInactiveFile = v
-}
-
-// GetMemoryLimit returns the MemoryLimit field value
-func (o *ContainerStats) GetMemoryLimit() uint64 {
-	if o == nil {
-		var ret uint64
-		return ret
-	}
-
-	return o.MemoryLimit
-}
-
-// GetMemoryLimitOk returns a tuple with the MemoryLimit field value
-// and a boolean to check if the value has been set.
-func (o *ContainerStats) GetMemoryLimitOk() (*uint64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.MemoryLimit, true
-}
-
-// SetMemoryLimit sets field value
-func (o *ContainerStats) SetMemoryLimit(v uint64) {
-	o.MemoryLimit = v
+// SetMemoryLimitBytes sets field value
+func (o *ContainerStats) SetMemoryLimitBytes(v uint64) {
+	o.MemoryLimitBytes.Set(&v)
 }
 
 // GetMemoryLimitHits returns the MemoryLimitHits field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetMemoryLimitHits() uint64 {
-	if o == nil {
+	if o == nil || o.MemoryLimitHits.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemoryLimitHits
+	return *o.MemoryLimitHits.Get()
 }
 
 // GetMemoryLimitHitsOk returns a tuple with the MemoryLimitHits field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetMemoryLimitHitsOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemoryLimitHits, true
+	return o.MemoryLimitHits.Get(), o.MemoryLimitHits.IsSet()
 }
 
 // SetMemoryLimitHits sets field value
 func (o *ContainerStats) SetMemoryLimitHits(v uint64) {
-	o.MemoryLimitHits = v
+	o.MemoryLimitHits.Set(&v)
 }
 
-// GetMemoryPeak returns the MemoryPeak field value
-func (o *ContainerStats) GetMemoryPeak() uint64 {
-	if o == nil {
+// GetMemoryPeakBytes returns the MemoryPeakBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *ContainerStats) GetMemoryPeakBytes() uint64 {
+	if o == nil || o.MemoryPeakBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemoryPeak
+	return *o.MemoryPeakBytes.Get()
 }
 
-// GetMemoryPeakOk returns a tuple with the MemoryPeak field value
+// GetMemoryPeakBytesOk returns a tuple with the MemoryPeakBytes field value
 // and a boolean to check if the value has been set.
-func (o *ContainerStats) GetMemoryPeakOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetMemoryPeakBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemoryPeak, true
+	return o.MemoryPeakBytes.Get(), o.MemoryPeakBytes.IsSet()
 }
 
-// SetMemoryPeak sets field value
-func (o *ContainerStats) SetMemoryPeak(v uint64) {
-	o.MemoryPeak = v
+// SetMemoryPeakBytes sets field value
+func (o *ContainerStats) SetMemoryPeakBytes(v uint64) {
+	o.MemoryPeakBytes.Set(&v)
 }
 
 // GetMemoryPercentOfHost returns the MemoryPercentOfHost field value
@@ -658,52 +689,56 @@ func (o *ContainerStats) SetMemoryPercentOfLimit(v float32) {
 	o.MemoryPercentOfLimit.Set(&v)
 }
 
-// GetMemorySwap returns the MemorySwap field value
-func (o *ContainerStats) GetMemorySwap() uint64 {
-	if o == nil {
+// GetMemorySwapBytes returns the MemorySwapBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *ContainerStats) GetMemorySwapBytes() uint64 {
+	if o == nil || o.MemorySwapBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemorySwap
+	return *o.MemorySwapBytes.Get()
 }
 
-// GetMemorySwapOk returns a tuple with the MemorySwap field value
+// GetMemorySwapBytesOk returns a tuple with the MemorySwapBytes field value
 // and a boolean to check if the value has been set.
-func (o *ContainerStats) GetMemorySwapOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetMemorySwapBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemorySwap, true
+	return o.MemorySwapBytes.Get(), o.MemorySwapBytes.IsSet()
 }
 
-// SetMemorySwap sets field value
-func (o *ContainerStats) SetMemorySwap(v uint64) {
-	o.MemorySwap = v
+// SetMemorySwapBytes sets field value
+func (o *ContainerStats) SetMemorySwapBytes(v uint64) {
+	o.MemorySwapBytes.Set(&v)
 }
 
-// GetMemoryWorkingSet returns the MemoryWorkingSet field value
-func (o *ContainerStats) GetMemoryWorkingSet() uint64 {
-	if o == nil {
+// GetMemoryWorkingSetBytes returns the MemoryWorkingSetBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
+func (o *ContainerStats) GetMemoryWorkingSetBytes() uint64 {
+	if o == nil || o.MemoryWorkingSetBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.MemoryWorkingSet
+	return *o.MemoryWorkingSetBytes.Get()
 }
 
-// GetMemoryWorkingSetOk returns a tuple with the MemoryWorkingSet field value
+// GetMemoryWorkingSetBytesOk returns a tuple with the MemoryWorkingSetBytes field value
 // and a boolean to check if the value has been set.
-func (o *ContainerStats) GetMemoryWorkingSetOk() (*uint64, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetMemoryWorkingSetBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MemoryWorkingSet, true
+	return o.MemoryWorkingSetBytes.Get(), o.MemoryWorkingSetBytes.IsSet()
 }
 
-// SetMemoryWorkingSet sets field value
-func (o *ContainerStats) SetMemoryWorkingSet(v uint64) {
-	o.MemoryWorkingSet = v
+// SetMemoryWorkingSetBytes sets field value
+func (o *ContainerStats) SetMemoryWorkingSetBytes(v uint64) {
+	o.MemoryWorkingSetBytes.Set(&v)
 }
 
 // GetName returns the Name field value
@@ -731,27 +766,29 @@ func (o *ContainerStats) SetName(v string) {
 }
 
 // GetNetworkRxBytes returns the NetworkRxBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetNetworkRxBytes() uint64 {
-	if o == nil {
+	if o == nil || o.NetworkRxBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.NetworkRxBytes
+	return *o.NetworkRxBytes.Get()
 }
 
 // GetNetworkRxBytesOk returns a tuple with the NetworkRxBytes field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetNetworkRxBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.NetworkRxBytes, true
+	return o.NetworkRxBytes.Get(), o.NetworkRxBytes.IsSet()
 }
 
 // SetNetworkRxBytes sets field value
 func (o *ContainerStats) SetNetworkRxBytes(v uint64) {
-	o.NetworkRxBytes = v
+	o.NetworkRxBytes.Set(&v)
 }
 
 // GetNetworkRxBytesPerSecond returns the NetworkRxBytesPerSecond field value
@@ -781,51 +818,55 @@ func (o *ContainerStats) SetNetworkRxBytesPerSecond(v float32) {
 }
 
 // GetNetworkRxPackets returns the NetworkRxPackets field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetNetworkRxPackets() uint64 {
-	if o == nil {
+	if o == nil || o.NetworkRxPackets.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.NetworkRxPackets
+	return *o.NetworkRxPackets.Get()
 }
 
 // GetNetworkRxPacketsOk returns a tuple with the NetworkRxPackets field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetNetworkRxPacketsOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.NetworkRxPackets, true
+	return o.NetworkRxPackets.Get(), o.NetworkRxPackets.IsSet()
 }
 
 // SetNetworkRxPackets sets field value
 func (o *ContainerStats) SetNetworkRxPackets(v uint64) {
-	o.NetworkRxPackets = v
+	o.NetworkRxPackets.Set(&v)
 }
 
 // GetNetworkTxBytes returns the NetworkTxBytes field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetNetworkTxBytes() uint64 {
-	if o == nil {
+	if o == nil || o.NetworkTxBytes.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.NetworkTxBytes
+	return *o.NetworkTxBytes.Get()
 }
 
 // GetNetworkTxBytesOk returns a tuple with the NetworkTxBytes field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetNetworkTxBytesOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.NetworkTxBytes, true
+	return o.NetworkTxBytes.Get(), o.NetworkTxBytes.IsSet()
 }
 
 // SetNetworkTxBytes sets field value
 func (o *ContainerStats) SetNetworkTxBytes(v uint64) {
-	o.NetworkTxBytes = v
+	o.NetworkTxBytes.Set(&v)
 }
 
 // GetNetworkTxBytesPerSecond returns the NetworkTxBytesPerSecond field value
@@ -855,99 +896,107 @@ func (o *ContainerStats) SetNetworkTxBytesPerSecond(v float32) {
 }
 
 // GetNetworkTxPackets returns the NetworkTxPackets field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetNetworkTxPackets() uint64 {
-	if o == nil {
+	if o == nil || o.NetworkTxPackets.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.NetworkTxPackets
+	return *o.NetworkTxPackets.Get()
 }
 
 // GetNetworkTxPacketsOk returns a tuple with the NetworkTxPackets field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetNetworkTxPacketsOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.NetworkTxPackets, true
+	return o.NetworkTxPackets.Get(), o.NetworkTxPackets.IsSet()
 }
 
 // SetNetworkTxPackets sets field value
 func (o *ContainerStats) SetNetworkTxPackets(v uint64) {
-	o.NetworkTxPackets = v
+	o.NetworkTxPackets.Set(&v)
 }
 
 // GetOomKills returns the OomKills field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetOomKills() uint64 {
-	if o == nil {
+	if o == nil || o.OomKills.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.OomKills
+	return *o.OomKills.Get()
 }
 
 // GetOomKillsOk returns a tuple with the OomKills field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetOomKillsOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.OomKills, true
+	return o.OomKills.Get(), o.OomKills.IsSet()
 }
 
 // SetOomKills sets field value
 func (o *ContainerStats) SetOomKills(v uint64) {
-	o.OomKills = v
+	o.OomKills.Set(&v)
 }
 
 // GetPageFaults returns the PageFaults field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetPageFaults() uint64 {
-	if o == nil {
+	if o == nil || o.PageFaults.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.PageFaults
+	return *o.PageFaults.Get()
 }
 
 // GetPageFaultsOk returns a tuple with the PageFaults field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetPageFaultsOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.PageFaults, true
+	return o.PageFaults.Get(), o.PageFaults.IsSet()
 }
 
 // SetPageFaults sets field value
 func (o *ContainerStats) SetPageFaults(v uint64) {
-	o.PageFaults = v
+	o.PageFaults.Set(&v)
 }
 
 // GetPageMajorFaults returns the PageMajorFaults field value
+// If the value is explicit nil, the zero value for uint64 will be returned
 func (o *ContainerStats) GetPageMajorFaults() uint64 {
-	if o == nil {
+	if o == nil || o.PageMajorFaults.Get() == nil {
 		var ret uint64
 		return ret
 	}
 
-	return o.PageMajorFaults
+	return *o.PageMajorFaults.Get()
 }
 
 // GetPageMajorFaultsOk returns a tuple with the PageMajorFaults field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ContainerStats) GetPageMajorFaultsOk() (*uint64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.PageMajorFaults, true
+	return o.PageMajorFaults.Get(), o.PageMajorFaults.IsSet()
 }
 
 // SetPageMajorFaults sets field value
 func (o *ContainerStats) SetPageMajorFaults(v uint64) {
-	o.PageMajorFaults = v
+	o.PageMajorFaults.Set(&v)
 }
 
 // GetServiceName returns the ServiceName field value
@@ -972,6 +1021,32 @@ func (o *ContainerStats) GetServiceNameOk() (*string, bool) {
 // SetServiceName sets field value
 func (o *ContainerStats) SetServiceName(v string) {
 	o.ServiceName = v
+}
+
+// GetStartedAt returns the StartedAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
+func (o *ContainerStats) GetStartedAt() time.Time {
+	if o == nil || o.StartedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return *o.StartedAt.Get()
+}
+
+// GetStartedAtOk returns a tuple with the StartedAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ContainerStats) GetStartedAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StartedAt.Get(), o.StartedAt.IsSet()
+}
+
+// SetStartedAt sets field value
+func (o *ContainerStats) SetStartedAt(v time.Time) {
+	o.StartedAt.Set(&v)
 }
 
 // GetState returns the State field value
@@ -1008,41 +1083,42 @@ func (o ContainerStats) MarshalJSON() ([]byte, error) {
 
 func (o ContainerStats) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["block_read_bytes"] = o.BlockReadBytes
+	toSerialize["block_read_bytes"] = o.BlockReadBytes.Get()
 	toSerialize["block_read_bytes_per_second"] = o.BlockReadBytesPerSecond.Get()
-	toSerialize["block_read_ops"] = o.BlockReadOps
-	toSerialize["block_write_bytes"] = o.BlockWriteBytes
+	toSerialize["block_read_ops"] = o.BlockReadOps.Get()
+	toSerialize["block_write_bytes"] = o.BlockWriteBytes.Get()
 	toSerialize["block_write_bytes_per_second"] = o.BlockWriteBytesPerSecond.Get()
-	toSerialize["block_write_ops"] = o.BlockWriteOps
+	toSerialize["block_write_ops"] = o.BlockWriteOps.Get()
+	toSerialize["cpu_limit_cores"] = o.CpuLimitCores.Get()
 	toSerialize["cpu_percent_of_host"] = o.CpuPercentOfHost.Get()
-	toSerialize["cpu_percent_of_quota"] = o.CpuPercentOfQuota.Get()
-	toSerialize["cpu_quota_cores"] = o.CpuQuotaCores
-	toSerialize["cpu_system_time"] = o.CpuSystemTime
+	toSerialize["cpu_percent_of_limit"] = o.CpuPercentOfLimit.Get()
+	toSerialize["cpu_system_seconds"] = o.CpuSystemSeconds.Get()
 	toSerialize["cpu_throttled_percent"] = o.CpuThrottledPercent.Get()
 	toSerialize["cpu_usage_cores"] = o.CpuUsageCores.Get()
-	toSerialize["cpu_user_time"] = o.CpuUserTime
-	toSerialize["memory_anon"] = o.MemoryAnon
-	toSerialize["memory_current"] = o.MemoryCurrent
-	toSerialize["memory_file"] = o.MemoryFile
-	toSerialize["memory_inactive_file"] = o.MemoryInactiveFile
-	toSerialize["memory_limit"] = o.MemoryLimit
-	toSerialize["memory_limit_hits"] = o.MemoryLimitHits
-	toSerialize["memory_peak"] = o.MemoryPeak
+	toSerialize["cpu_user_seconds"] = o.CpuUserSeconds.Get()
+	toSerialize["memory_anon_bytes"] = o.MemoryAnonBytes.Get()
+	toSerialize["memory_current_bytes"] = o.MemoryCurrentBytes.Get()
+	toSerialize["memory_file_bytes"] = o.MemoryFileBytes.Get()
+	toSerialize["memory_inactive_file_bytes"] = o.MemoryInactiveFileBytes.Get()
+	toSerialize["memory_limit_bytes"] = o.MemoryLimitBytes.Get()
+	toSerialize["memory_limit_hits"] = o.MemoryLimitHits.Get()
+	toSerialize["memory_peak_bytes"] = o.MemoryPeakBytes.Get()
 	toSerialize["memory_percent_of_host"] = o.MemoryPercentOfHost.Get()
 	toSerialize["memory_percent_of_limit"] = o.MemoryPercentOfLimit.Get()
-	toSerialize["memory_swap"] = o.MemorySwap
-	toSerialize["memory_working_set"] = o.MemoryWorkingSet
+	toSerialize["memory_swap_bytes"] = o.MemorySwapBytes.Get()
+	toSerialize["memory_working_set_bytes"] = o.MemoryWorkingSetBytes.Get()
 	toSerialize["name"] = o.Name
-	toSerialize["network_rx_bytes"] = o.NetworkRxBytes
+	toSerialize["network_rx_bytes"] = o.NetworkRxBytes.Get()
 	toSerialize["network_rx_bytes_per_second"] = o.NetworkRxBytesPerSecond.Get()
-	toSerialize["network_rx_packets"] = o.NetworkRxPackets
-	toSerialize["network_tx_bytes"] = o.NetworkTxBytes
+	toSerialize["network_rx_packets"] = o.NetworkRxPackets.Get()
+	toSerialize["network_tx_bytes"] = o.NetworkTxBytes.Get()
 	toSerialize["network_tx_bytes_per_second"] = o.NetworkTxBytesPerSecond.Get()
-	toSerialize["network_tx_packets"] = o.NetworkTxPackets
-	toSerialize["oom_kills"] = o.OomKills
-	toSerialize["page_faults"] = o.PageFaults
-	toSerialize["page_major_faults"] = o.PageMajorFaults
+	toSerialize["network_tx_packets"] = o.NetworkTxPackets.Get()
+	toSerialize["oom_kills"] = o.OomKills.Get()
+	toSerialize["page_faults"] = o.PageFaults.Get()
+	toSerialize["page_major_faults"] = o.PageMajorFaults.Get()
 	toSerialize["service_name"] = o.ServiceName
+	toSerialize["started_at"] = o.StartedAt.Get()
 	toSerialize["state"] = o.State
 	return toSerialize, nil
 }
@@ -1058,24 +1134,24 @@ func (o *ContainerStats) UnmarshalJSON(data []byte) (err error) {
 		"block_write_bytes",
 		"block_write_bytes_per_second",
 		"block_write_ops",
+		"cpu_limit_cores",
 		"cpu_percent_of_host",
-		"cpu_percent_of_quota",
-		"cpu_quota_cores",
-		"cpu_system_time",
+		"cpu_percent_of_limit",
+		"cpu_system_seconds",
 		"cpu_throttled_percent",
 		"cpu_usage_cores",
-		"cpu_user_time",
-		"memory_anon",
-		"memory_current",
-		"memory_file",
-		"memory_inactive_file",
-		"memory_limit",
+		"cpu_user_seconds",
+		"memory_anon_bytes",
+		"memory_current_bytes",
+		"memory_file_bytes",
+		"memory_inactive_file_bytes",
+		"memory_limit_bytes",
 		"memory_limit_hits",
-		"memory_peak",
+		"memory_peak_bytes",
 		"memory_percent_of_host",
 		"memory_percent_of_limit",
-		"memory_swap",
-		"memory_working_set",
+		"memory_swap_bytes",
+		"memory_working_set_bytes",
 		"name",
 		"network_rx_bytes",
 		"network_rx_bytes_per_second",
@@ -1087,6 +1163,7 @@ func (o *ContainerStats) UnmarshalJSON(data []byte) (err error) {
 		"page_faults",
 		"page_major_faults",
 		"service_name",
+		"started_at",
 		"state",
 	}
 

@@ -1976,6 +1976,229 @@ paths:
       summary: Test server connection
       tags:
       - admin
+  /api/v1/admin/servers/{serverid}/compose-grants:
+    get:
+      description: "Lists, for each stack the caller can read, its compose grants,\
+        \ the policy violations of its current compose content and any load error,\
+        \ plus the grant types the agent accepts. Requires admin.servers.read; an\
+        \ API key also limits the stacks to its own stacks.read patterns."
+      parameters:
+      - description: Server ID
+        explode: false
+        in: path
+        name: serverid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_ServerOverview"
+          description: Compose grants of the server's stacks
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Server not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Server is not active
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - apiKey: []
+      - session: []
+      summary: List compose grants of a server's stacks
+      tags:
+      - compose-grants
+  /api/v1/admin/servers/{serverid}/stacks/{stackname}/compose-grants:
+    get:
+      description: "Returns the stack's compose grants, the policy violations of its\
+        \ current compose content, any load error and the grant types the agent accepts.\
+        \ Requires admin.servers.read and stacks.read on the stack."
+      parameters:
+      - description: Server ID
+        explode: false
+        in: path
+        name: serverid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Stack name
+        explode: false
+        in: path
+        name: stackname
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Status"
+          description: Compose grants of the stack
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid stack name
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Server or stack not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Server is not active
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: The stack's grants or compose content cannot be read
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - apiKey: []
+      - session: []
+      summary: Get a stack's compose grants
+      tags:
+      - compose-grants
+    put:
+      description: Replaces the whole grant document of the stack and returns its
+        new status. Unknown fields are refused. The agent refuses grant types outside
+        its configured ceiling and host paths that overlap another stack's grants.
+        Every attempt is audited. Requires admin.servers.write and stacks.read on
+        the stack.
+      parameters:
+      - description: Server ID
+        explode: false
+        in: path
+        name: serverid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Stack name
+        explode: false
+        in: path
+        name: stackname
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Grants"
+        description: The complete grant document
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Status"
+          description: Grants stored
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Invalid grant document, or a grant the agent refuses"
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Server or stack not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Server is not active
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: The stack's compose content cannot be read
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - apiKey: []
+      - session: []
+      summary: Replace a stack's compose grants
+      tags:
+      - compose-grants
   /api/v1/admin/users:
     get:
       description: List all users. Requires admin permissions.
@@ -4753,9 +4976,9 @@ paths:
       tags:
       - compose
     patch:
-      description: Updates the Docker Compose configuration with the specified changes.
-        Supports preview mode to see changes without applying. Requires files.write
-        permission.
+      description: "Updates the Docker Compose configuration with the specified changes.\
+        \ Supports preview mode to see changes without applying. The answer holds\
+        \ the whole file, so this requires both files.read and files.write."
       parameters:
       - description: Server ID
         explode: false
@@ -8963,24 +9186,24 @@ components:
         block_write_bytes: 0
         block_write_bytes_per_second: 5.637376656633329
         block_write_ops: 0
-        cpu_percent_of_host: 7.061401241503109
-        cpu_percent_of_quota: 9.301444243932576
-        cpu_quota_cores: 3.616076749251911
-        cpu_system_time: 0
+        cpu_limit_cores: 7.061401241503109
+        cpu_percent_of_host: 9.301444243932576
+        cpu_percent_of_limit: 3.616076749251911
+        cpu_system_seconds: 2.027123023002322
         cpu_throttled_percent: 4.145608029883936
         cpu_usage_cores: 7.386281948385884
-        cpu_user_time: 0
-        memory_anon: 0
-        memory_current: 0
-        memory_file: 0
-        memory_inactive_file: 0
-        memory_limit: 0
+        cpu_user_seconds: 1.2315135367772556
+        memory_anon_bytes: 0
+        memory_current_bytes: 0
+        memory_file_bytes: 0
+        memory_inactive_file_bytes: 0
+        memory_limit_bytes: 0
         memory_limit_hits: 0
-        memory_peak: 0
+        memory_peak_bytes: 0
         memory_percent_of_host: 9.965781217890562
         memory_percent_of_limit: 9.369310271410669
-        memory_swap: 0
-        memory_working_set: 0
+        memory_swap_bytes: 0
+        memory_working_set_bytes: 0
         name: name
         network_rx_bytes: 0
         network_rx_bytes_per_second: 6.438423552598547
@@ -8992,11 +9215,13 @@ components:
         page_faults: 0
         page_major_faults: 0
         service_name: service_name
+        started_at: 2000-01-23T04:56:07.000+00:00
         state: state
       properties:
         block_read_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         block_read_bytes_per_second:
           nullable: true
@@ -9004,10 +9229,12 @@ components:
         block_read_ops:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         block_write_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         block_write_bytes_per_second:
           nullable: true
@@ -9015,56 +9242,63 @@ components:
         block_write_ops:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
+        cpu_limit_cores:
+          nullable: true
+          type: number
         cpu_percent_of_host:
           nullable: true
           type: number
-        cpu_percent_of_quota:
+        cpu_percent_of_limit:
           nullable: true
           type: number
-        cpu_quota_cores:
+        cpu_system_seconds:
+          nullable: true
           type: number
-        cpu_system_time:
-          format: uint64
-          minimum: 0
-          type: integer
         cpu_throttled_percent:
           nullable: true
           type: number
         cpu_usage_cores:
           nullable: true
           type: number
-        cpu_user_time:
+        cpu_user_seconds:
+          nullable: true
+          type: number
+        memory_anon_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
-        memory_anon:
+        memory_current_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
-        memory_current:
+        memory_file_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
-        memory_file:
+        memory_inactive_file_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
-        memory_inactive_file:
+        memory_limit_bytes:
           format: uint64
           minimum: 0
-          type: integer
-        memory_limit:
-          format: uint64
-          minimum: 0
+          nullable: true
           type: integer
         memory_limit_hits:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
-        memory_peak:
+        memory_peak_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         memory_percent_of_host:
           nullable: true
@@ -9072,19 +9306,22 @@ components:
         memory_percent_of_limit:
           nullable: true
           type: number
-        memory_swap:
+        memory_swap_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
-        memory_working_set:
+        memory_working_set_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         name:
           type: string
         network_rx_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         network_rx_bytes_per_second:
           nullable: true
@@ -9092,10 +9329,12 @@ components:
         network_rx_packets:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         network_tx_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         network_tx_bytes_per_second:
           nullable: true
@@ -9103,20 +9342,28 @@ components:
         network_tx_packets:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         oom_kills:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         page_faults:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         page_major_faults:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
         service_name:
+          type: string
+        started_at:
+          format: date-time
+          nullable: true
           type: string
         state:
           type: string
@@ -9127,24 +9374,24 @@ components:
       - block_write_bytes
       - block_write_bytes_per_second
       - block_write_ops
+      - cpu_limit_cores
       - cpu_percent_of_host
-      - cpu_percent_of_quota
-      - cpu_quota_cores
-      - cpu_system_time
+      - cpu_percent_of_limit
+      - cpu_system_seconds
       - cpu_throttled_percent
       - cpu_usage_cores
-      - cpu_user_time
-      - memory_anon
-      - memory_current
-      - memory_file
-      - memory_inactive_file
-      - memory_limit
+      - cpu_user_seconds
+      - memory_anon_bytes
+      - memory_current_bytes
+      - memory_file_bytes
+      - memory_inactive_file_bytes
+      - memory_limit_bytes
       - memory_limit_hits
-      - memory_peak
+      - memory_peak_bytes
       - memory_percent_of_host
       - memory_percent_of_limit
-      - memory_swap
-      - memory_working_set
+      - memory_swap_bytes
+      - memory_working_set_bytes
       - name
       - network_rx_bytes
       - network_rx_bytes_per_second
@@ -9156,6 +9403,7 @@ components:
       - page_faults
       - page_major_faults
       - service_name
+      - started_at
       - state
       type: object
     ContainerStatusEvent:
@@ -10725,6 +10973,93 @@ components:
       - server_id
       - server_name
       type: object
+    Grants:
+      example:
+        build:
+        - build
+        - build
+        capabilities:
+        - capabilities
+        - capabilities
+        container_names:
+        - container_names
+        - container_names
+        devices:
+        - devices
+        - devices
+        docker_socket: true
+        external_links:
+        - external_links
+        - external_links
+        host_namespaces:
+        - host_namespaces
+        - host_namespaces
+        host_paths:
+        - path: path
+          read_only: true
+        - path: path
+          read_only: true
+        networks:
+        - networks
+        - networks
+        privileged: true
+        volumes:
+        - volumes
+        - volumes
+      properties:
+        build:
+          items:
+            type: string
+          type: array
+        capabilities:
+          items:
+            type: string
+          type: array
+        container_names:
+          items:
+            type: string
+          type: array
+        devices:
+          items:
+            type: string
+          type: array
+        docker_socket:
+          type: boolean
+        external_links:
+          items:
+            type: string
+          type: array
+        host_namespaces:
+          items:
+            type: string
+          type: array
+        host_paths:
+          items:
+            $ref: "#/components/schemas/HostPathGrant"
+          type: array
+        networks:
+          items:
+            type: string
+          type: array
+        privileged:
+          type: boolean
+        volumes:
+          items:
+            type: string
+          type: array
+      required:
+      - build
+      - capabilities
+      - container_names
+      - devices
+      - docker_socket
+      - external_links
+      - host_namespaces
+      - host_paths
+      - networks
+      - privileged
+      - volumes
+      type: object
     HealthLog:
       properties:
         end:
@@ -10796,38 +11131,57 @@ components:
       - stack_count
       - unreadable_record_count
       type: object
+    HostPathGrant:
+      example:
+        path: path
+        read_only: true
+      properties:
+        path:
+          type: string
+        read_only:
+          type: boolean
+      required:
+      - path
+      - read_only
+      type: object
     HostStats:
       example:
         cpu_cores: 6
         load_1: 3.353193347011243
         load_15: 3.0937452626664474
         load_5: 7.143538047012306
-        memory_available: 0
-        memory_total: 0
+        memory_available_bytes: 0
+        memory_total_bytes: 0
       properties:
         cpu_cores:
+          nullable: true
           type: integer
         load_1:
+          nullable: true
           type: number
         load_15:
+          nullable: true
           type: number
         load_5:
+          nullable: true
           type: number
-        memory_available:
+        memory_available_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
-        memory_total:
+        memory_total_bytes:
           format: uint64
           minimum: 0
+          nullable: true
           type: integer
       required:
       - cpu_cores
       - load_1
       - load_15
       - load_5
-      - memory_available
-      - memory_total
+      - memory_available_bytes
+      - memory_total_bytes
       type: object
     ImageConfig:
       example:
@@ -12801,13 +13155,6 @@ components:
         options:
         - options
         - options
-        registry_credentials:
-        - password: password
-          registry: registry
-          username: username
-        - password: password
-          registry: registry
-          username: username
         services:
         - services
         - services
@@ -12817,10 +13164,6 @@ components:
         options:
           items:
             type: string
-          type: array
-        registry_credentials:
-          items:
-            $ref: "#/components/schemas/RegistryCredential"
           type: array
         services:
           items:
@@ -13095,23 +13438,6 @@ components:
       - output
       - runs_added
       - runs_in_repository
-      type: object
-    RegistryCredential:
-      example:
-        password: password
-        registry: registry
-        username: username
-      properties:
-        password:
-          type: string
-        registry:
-          type: string
-        username:
-          type: string
-      required:
-      - password
-      - registry
-      - username
       type: object
     RegistryCredentialInfo:
       example:
@@ -16722,6 +17048,129 @@ components:
       - data
       - success
       type: object
+    Response_ServerOverview:
+      example:
+        data:
+          ceiling:
+          - ceiling
+          - ceiling
+          stacks:
+          - ceiling:
+            - ceiling
+            - ceiling
+            grants:
+              build:
+              - build
+              - build
+              capabilities:
+              - capabilities
+              - capabilities
+              container_names:
+              - container_names
+              - container_names
+              devices:
+              - devices
+              - devices
+              docker_socket: true
+              external_links:
+              - external_links
+              - external_links
+              host_namespaces:
+              - host_namespaces
+              - host_namespaces
+              host_paths:
+              - path: path
+                read_only: true
+              - path: path
+                read_only: true
+              networks:
+              - networks
+              - networks
+              privileged: true
+              volumes:
+              - volumes
+              - volumes
+            load_error: load_error
+            name: name
+            violations:
+            - grant: grant
+              key: key
+              reason: reason
+              service: service
+              value: value
+            - grant: grant
+              key: key
+              reason: reason
+              service: service
+              value: value
+          - ceiling:
+            - ceiling
+            - ceiling
+            grants:
+              build:
+              - build
+              - build
+              capabilities:
+              - capabilities
+              - capabilities
+              container_names:
+              - container_names
+              - container_names
+              devices:
+              - devices
+              - devices
+              docker_socket: true
+              external_links:
+              - external_links
+              - external_links
+              host_namespaces:
+              - host_namespaces
+              - host_namespaces
+              host_paths:
+              - path: path
+                read_only: true
+              - path: path
+                read_only: true
+              networks:
+              - networks
+              - networks
+              privileged: true
+              volumes:
+              - volumes
+              - volumes
+            load_error: load_error
+            name: name
+            violations:
+            - grant: grant
+              key: key
+              reason: reason
+              service: service
+              value: value
+            - grant: grant
+              key: key
+              reason: reason
+              service: service
+              value: value
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/ServerOverview"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
     Response_ServerStatisticsData:
       example:
         data:
@@ -17353,24 +17802,24 @@ components:
             block_write_bytes: 0
             block_write_bytes_per_second: 5.637376656633329
             block_write_ops: 0
-            cpu_percent_of_host: 7.061401241503109
-            cpu_percent_of_quota: 9.301444243932576
-            cpu_quota_cores: 3.616076749251911
-            cpu_system_time: 0
+            cpu_limit_cores: 7.061401241503109
+            cpu_percent_of_host: 9.301444243932576
+            cpu_percent_of_limit: 3.616076749251911
+            cpu_system_seconds: 2.027123023002322
             cpu_throttled_percent: 4.145608029883936
             cpu_usage_cores: 7.386281948385884
-            cpu_user_time: 0
-            memory_anon: 0
-            memory_current: 0
-            memory_file: 0
-            memory_inactive_file: 0
-            memory_limit: 0
+            cpu_user_seconds: 1.2315135367772556
+            memory_anon_bytes: 0
+            memory_current_bytes: 0
+            memory_file_bytes: 0
+            memory_inactive_file_bytes: 0
+            memory_limit_bytes: 0
             memory_limit_hits: 0
-            memory_peak: 0
+            memory_peak_bytes: 0
             memory_percent_of_host: 9.965781217890562
             memory_percent_of_limit: 9.369310271410669
-            memory_swap: 0
-            memory_working_set: 0
+            memory_swap_bytes: 0
+            memory_working_set_bytes: 0
             name: name
             network_rx_bytes: 0
             network_rx_bytes_per_second: 6.438423552598547
@@ -17382,6 +17831,7 @@ components:
             page_faults: 0
             page_major_faults: 0
             service_name: service_name
+            started_at: 2000-01-23T04:56:07.000+00:00
             state: state
           - block_read_bytes: 0
             block_read_bytes_per_second: 6.027456183070403
@@ -17389,24 +17839,24 @@ components:
             block_write_bytes: 0
             block_write_bytes_per_second: 5.637376656633329
             block_write_ops: 0
-            cpu_percent_of_host: 7.061401241503109
-            cpu_percent_of_quota: 9.301444243932576
-            cpu_quota_cores: 3.616076749251911
-            cpu_system_time: 0
+            cpu_limit_cores: 7.061401241503109
+            cpu_percent_of_host: 9.301444243932576
+            cpu_percent_of_limit: 3.616076749251911
+            cpu_system_seconds: 2.027123023002322
             cpu_throttled_percent: 4.145608029883936
             cpu_usage_cores: 7.386281948385884
-            cpu_user_time: 0
-            memory_anon: 0
-            memory_current: 0
-            memory_file: 0
-            memory_inactive_file: 0
-            memory_limit: 0
+            cpu_user_seconds: 1.2315135367772556
+            memory_anon_bytes: 0
+            memory_current_bytes: 0
+            memory_file_bytes: 0
+            memory_inactive_file_bytes: 0
+            memory_limit_bytes: 0
             memory_limit_hits: 0
-            memory_peak: 0
+            memory_peak_bytes: 0
             memory_percent_of_host: 9.965781217890562
             memory_percent_of_limit: 9.369310271410669
-            memory_swap: 0
-            memory_working_set: 0
+            memory_swap_bytes: 0
+            memory_working_set_bytes: 0
             name: name
             network_rx_bytes: 0
             network_rx_bytes_per_second: 6.438423552598547
@@ -17418,14 +17868,15 @@ components:
             page_faults: 0
             page_major_faults: 0
             service_name: service_name
+            started_at: 2000-01-23T04:56:07.000+00:00
             state: state
           host:
             cpu_cores: 6
             load_1: 3.353193347011243
             load_15: 3.0937452626664474
             load_5: 7.143538047012306
-            memory_available: 0
-            memory_total: 0
+            memory_available_bytes: 0
+            memory_total_bytes: 0
           sample_window_seconds: 6.519180951018382
           stack_name: stack_name
         error: ""
@@ -17740,6 +18191,76 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/StatsResponseData"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_Status:
+      example:
+        data:
+          ceiling:
+          - ceiling
+          - ceiling
+          grants:
+            build:
+            - build
+            - build
+            capabilities:
+            - capabilities
+            - capabilities
+            container_names:
+            - container_names
+            - container_names
+            devices:
+            - devices
+            - devices
+            docker_socket: true
+            external_links:
+            - external_links
+            - external_links
+            host_namespaces:
+            - host_namespaces
+            - host_namespaces
+            host_paths:
+            - path: path
+              read_only: true
+            - path: path
+              read_only: true
+            networks:
+            - networks
+            - networks
+            privileged: true
+            volumes:
+            - volumes
+            - volumes
+          load_error: load_error
+          violations:
+          - grant: grant
+            key: key
+            reason: reason
+            service: service
+            value: value
+          - grant: grant
+            key: key
+            reason: reason
+            service: service
+            value: value
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/Status"
         error:
           allOf:
           - $ref: "#/components/schemas/Error"
@@ -19017,6 +19538,121 @@ components:
       - name
       - port
       type: object
+    ServerOverview:
+      example:
+        ceiling:
+        - ceiling
+        - ceiling
+        stacks:
+        - ceiling:
+          - ceiling
+          - ceiling
+          grants:
+            build:
+            - build
+            - build
+            capabilities:
+            - capabilities
+            - capabilities
+            container_names:
+            - container_names
+            - container_names
+            devices:
+            - devices
+            - devices
+            docker_socket: true
+            external_links:
+            - external_links
+            - external_links
+            host_namespaces:
+            - host_namespaces
+            - host_namespaces
+            host_paths:
+            - path: path
+              read_only: true
+            - path: path
+              read_only: true
+            networks:
+            - networks
+            - networks
+            privileged: true
+            volumes:
+            - volumes
+            - volumes
+          load_error: load_error
+          name: name
+          violations:
+          - grant: grant
+            key: key
+            reason: reason
+            service: service
+            value: value
+          - grant: grant
+            key: key
+            reason: reason
+            service: service
+            value: value
+        - ceiling:
+          - ceiling
+          - ceiling
+          grants:
+            build:
+            - build
+            - build
+            capabilities:
+            - capabilities
+            - capabilities
+            container_names:
+            - container_names
+            - container_names
+            devices:
+            - devices
+            - devices
+            docker_socket: true
+            external_links:
+            - external_links
+            - external_links
+            host_namespaces:
+            - host_namespaces
+            - host_namespaces
+            host_paths:
+            - path: path
+              read_only: true
+            - path: path
+              read_only: true
+            networks:
+            - networks
+            - networks
+            privileged: true
+            volumes:
+            - volumes
+            - volumes
+          load_error: load_error
+          name: name
+          violations:
+          - grant: grant
+            key: key
+            reason: reason
+            service: service
+            value: value
+          - grant: grant
+            key: key
+            reason: reason
+            service: service
+            value: value
+      properties:
+        ceiling:
+          items:
+            type: string
+          type: array
+        stacks:
+          items:
+            $ref: "#/components/schemas/StackStatus"
+          type: array
+      required:
+      - ceiling
+      - stacks
+      type: object
     ServerStatisticsData:
       example:
         statistics:
@@ -19973,24 +20609,24 @@ components:
           block_write_bytes: 0
           block_write_bytes_per_second: 5.637376656633329
           block_write_ops: 0
-          cpu_percent_of_host: 7.061401241503109
-          cpu_percent_of_quota: 9.301444243932576
-          cpu_quota_cores: 3.616076749251911
-          cpu_system_time: 0
+          cpu_limit_cores: 7.061401241503109
+          cpu_percent_of_host: 9.301444243932576
+          cpu_percent_of_limit: 3.616076749251911
+          cpu_system_seconds: 2.027123023002322
           cpu_throttled_percent: 4.145608029883936
           cpu_usage_cores: 7.386281948385884
-          cpu_user_time: 0
-          memory_anon: 0
-          memory_current: 0
-          memory_file: 0
-          memory_inactive_file: 0
-          memory_limit: 0
+          cpu_user_seconds: 1.2315135367772556
+          memory_anon_bytes: 0
+          memory_current_bytes: 0
+          memory_file_bytes: 0
+          memory_inactive_file_bytes: 0
+          memory_limit_bytes: 0
           memory_limit_hits: 0
-          memory_peak: 0
+          memory_peak_bytes: 0
           memory_percent_of_host: 9.965781217890562
           memory_percent_of_limit: 9.369310271410669
-          memory_swap: 0
-          memory_working_set: 0
+          memory_swap_bytes: 0
+          memory_working_set_bytes: 0
           name: name
           network_rx_bytes: 0
           network_rx_bytes_per_second: 6.438423552598547
@@ -20002,6 +20638,7 @@ components:
           page_faults: 0
           page_major_faults: 0
           service_name: service_name
+          started_at: 2000-01-23T04:56:07.000+00:00
           state: state
         - block_read_bytes: 0
           block_read_bytes_per_second: 6.027456183070403
@@ -20009,24 +20646,24 @@ components:
           block_write_bytes: 0
           block_write_bytes_per_second: 5.637376656633329
           block_write_ops: 0
-          cpu_percent_of_host: 7.061401241503109
-          cpu_percent_of_quota: 9.301444243932576
-          cpu_quota_cores: 3.616076749251911
-          cpu_system_time: 0
+          cpu_limit_cores: 7.061401241503109
+          cpu_percent_of_host: 9.301444243932576
+          cpu_percent_of_limit: 3.616076749251911
+          cpu_system_seconds: 2.027123023002322
           cpu_throttled_percent: 4.145608029883936
           cpu_usage_cores: 7.386281948385884
-          cpu_user_time: 0
-          memory_anon: 0
-          memory_current: 0
-          memory_file: 0
-          memory_inactive_file: 0
-          memory_limit: 0
+          cpu_user_seconds: 1.2315135367772556
+          memory_anon_bytes: 0
+          memory_current_bytes: 0
+          memory_file_bytes: 0
+          memory_inactive_file_bytes: 0
+          memory_limit_bytes: 0
           memory_limit_hits: 0
-          memory_peak: 0
+          memory_peak_bytes: 0
           memory_percent_of_host: 9.965781217890562
           memory_percent_of_limit: 9.369310271410669
-          memory_swap: 0
-          memory_working_set: 0
+          memory_swap_bytes: 0
+          memory_working_set_bytes: 0
           name: name
           network_rx_bytes: 0
           network_rx_bytes_per_second: 6.438423552598547
@@ -20038,14 +20675,15 @@ components:
           page_faults: 0
           page_major_faults: 0
           service_name: service_name
+          started_at: 2000-01-23T04:56:07.000+00:00
           state: state
         host:
           cpu_cores: 6
           load_1: 3.353193347011243
           load_15: 3.0937452626664474
           load_5: 7.143538047012306
-          memory_available: 0
-          memory_total: 0
+          memory_available_bytes: 0
+          memory_total_bytes: 0
         sample_window_seconds: 6.519180951018382
         stack_name: stack_name
       properties:
@@ -20059,7 +20697,6 @@ components:
         host:
           $ref: "#/components/schemas/HostStats"
         sample_window_seconds:
-          nullable: true
           type: number
         stack_name:
           type: string
@@ -20069,6 +20706,77 @@ components:
       - host
       - sample_window_seconds
       - stack_name
+      type: object
+    StackStatus:
+      example:
+        ceiling:
+        - ceiling
+        - ceiling
+        grants:
+          build:
+          - build
+          - build
+          capabilities:
+          - capabilities
+          - capabilities
+          container_names:
+          - container_names
+          - container_names
+          devices:
+          - devices
+          - devices
+          docker_socket: true
+          external_links:
+          - external_links
+          - external_links
+          host_namespaces:
+          - host_namespaces
+          - host_namespaces
+          host_paths:
+          - path: path
+            read_only: true
+          - path: path
+            read_only: true
+          networks:
+          - networks
+          - networks
+          privileged: true
+          volumes:
+          - volumes
+          - volumes
+        load_error: load_error
+        name: name
+        violations:
+        - grant: grant
+          key: key
+          reason: reason
+          service: service
+          value: value
+        - grant: grant
+          key: key
+          reason: reason
+          service: service
+          value: value
+      properties:
+        ceiling:
+          items:
+            type: string
+          type: array
+        grants:
+          $ref: "#/components/schemas/Grants"
+        load_error:
+          type: string
+        name:
+          type: string
+        violations:
+          items:
+            $ref: "#/components/schemas/Violation"
+          type: array
+      required:
+      - ceiling
+      - grants
+      - name
+      - violations
       type: object
     StackStatusEvent:
       properties:
@@ -20399,6 +21107,73 @@ components:
       - failed_events
       - recent_event_types
       - total_events
+      type: object
+    Status:
+      example:
+        ceiling:
+        - ceiling
+        - ceiling
+        grants:
+          build:
+          - build
+          - build
+          capabilities:
+          - capabilities
+          - capabilities
+          container_names:
+          - container_names
+          - container_names
+          devices:
+          - devices
+          - devices
+          docker_socket: true
+          external_links:
+          - external_links
+          - external_links
+          host_namespaces:
+          - host_namespaces
+          - host_namespaces
+          host_paths:
+          - path: path
+            read_only: true
+          - path: path
+            read_only: true
+          networks:
+          - networks
+          - networks
+          privileged: true
+          volumes:
+          - volumes
+          - volumes
+        load_error: load_error
+        violations:
+        - grant: grant
+          key: key
+          reason: reason
+          service: service
+          value: value
+        - grant: grant
+          key: key
+          reason: reason
+          service: service
+          value: value
+      properties:
+        ceiling:
+          items:
+            type: string
+          type: array
+        grants:
+          $ref: "#/components/schemas/Grants"
+        load_error:
+          type: string
+        violations:
+          items:
+            $ref: "#/components/schemas/Violation"
+          type: array
+      required:
+      - ceiling
+      - grants
+      - violations
       type: object
     StreamMessage:
       example:
@@ -20913,6 +21688,28 @@ components:
           type: string
       required:
       - version
+      type: object
+    Violation:
+      example:
+        grant: grant
+        key: key
+        reason: reason
+        service: service
+        value: value
+      properties:
+        grant:
+          type: string
+        key:
+          type: string
+        reason:
+          type: string
+        service:
+          type: string
+        value:
+          type: string
+      required:
+      - key
+      - value
       type: object
     Volume:
       example:
