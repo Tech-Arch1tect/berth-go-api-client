@@ -156,6 +156,16 @@ Class | Method | HTTP request | Description
 *MaintenanceAPI* | [**ApiV1ServersServeridMaintenancePermissionsGet**](docs/MaintenanceAPI.md#apiv1serversserveridmaintenancepermissionsget) | **Get** /api/v1/servers/{serverid}/maintenance/permissions | Check maintenance permissions
 *MaintenanceAPI* | [**ApiV1ServersServeridMaintenancePrunePost**](docs/MaintenanceAPI.md#apiv1serversserveridmaintenanceprunepost) | **Post** /api/v1/servers/{serverid}/maintenance/prune | Prune Docker resources
 *MaintenanceAPI* | [**ApiV1ServersServeridMaintenanceResourceDelete**](docs/MaintenanceAPI.md#apiv1serversserveridmaintenanceresourcedelete) | **Delete** /api/v1/servers/{serverid}/maintenance/resource | Delete Docker resource
+*MonitoringAPI* | [**ApiV1AdminMonitoringTokensGet**](docs/MonitoringAPI.md#apiv1adminmonitoringtokensget) | **Get** /api/v1/admin/monitoring-tokens | List monitoring tokens
+*MonitoringAPI* | [**ApiV1AdminMonitoringTokensIdDelete**](docs/MonitoringAPI.md#apiv1adminmonitoringtokensiddelete) | **Delete** /api/v1/admin/monitoring-tokens/{id} | Revoke a monitoring token
+*MonitoringAPI* | [**ApiV1AdminMonitoringTokensPost**](docs/MonitoringAPI.md#apiv1adminmonitoringtokenspost) | **Post** /api/v1/admin/monitoring-tokens | Create a monitoring token
+*MonitoringAPI* | [**ApiV1MonitoringGet**](docs/MonitoringAPI.md#apiv1monitoringget) | **Get** /api/v1/monitoring | Read the monitoring report
+*NotificationsAPI* | [**ApiV1AdminNotificationDestinationsGet**](docs/NotificationsAPI.md#apiv1adminnotificationdestinationsget) | **Get** /api/v1/admin/notification-destinations | List notification destinations
+*NotificationsAPI* | [**ApiV1AdminNotificationDestinationsIdDelete**](docs/NotificationsAPI.md#apiv1adminnotificationdestinationsiddelete) | **Delete** /api/v1/admin/notification-destinations/{id} | Delete a notification destination
+*NotificationsAPI* | [**ApiV1AdminNotificationDestinationsIdPut**](docs/NotificationsAPI.md#apiv1adminnotificationdestinationsidput) | **Put** /api/v1/admin/notification-destinations/{id} | Change a notification destination
+*NotificationsAPI* | [**ApiV1AdminNotificationDestinationsIdTestPost**](docs/NotificationsAPI.md#apiv1adminnotificationdestinationsidtestpost) | **Post** /api/v1/admin/notification-destinations/{id}/test | Send a test notification
+*NotificationsAPI* | [**ApiV1AdminNotificationDestinationsPost**](docs/NotificationsAPI.md#apiv1adminnotificationdestinationspost) | **Post** /api/v1/admin/notification-destinations | Create a notification destination
+*NotificationsAPI* | [**ApiV1NotificationDestinationsGet**](docs/NotificationsAPI.md#apiv1notificationdestinationsget) | **Get** /api/v1/notification-destinations | List notification destinations to choose for a job
 *OperationLogsAPI* | [**ApiV1OperationLogsByOperationIdOperationIdGet**](docs/OperationLogsAPI.md#apiv1operationlogsbyoperationidoperationidget) | **Get** /api/v1/operation-logs/by-operation-id/{operationId} | Get operation log details by operation ID
 *OperationLogsAPI* | [**ApiV1OperationLogsGet**](docs/OperationLogsAPI.md#apiv1operationlogsget) | **Get** /api/v1/operation-logs | List user&#39;s operation logs
 *OperationLogsAPI* | [**ApiV1OperationLogsIdGet**](docs/OperationLogsAPI.md#apiv1operationlogsidget) | **Get** /api/v1/operation-logs/{id} | Get operation log details
@@ -173,6 +183,18 @@ Class | Method | HTTP request | Description
 *S3BucketsAPI* | [**ApiV1AdminS3BucketsIdGet**](docs/S3BucketsAPI.md#apiv1admins3bucketsidget) | **Get** /api/v1/admin/s3-buckets/{id} | Get an S3 bucket configuration
 *S3BucketsAPI* | [**ApiV1AdminS3BucketsIdPut**](docs/S3BucketsAPI.md#apiv1admins3bucketsidput) | **Put** /api/v1/admin/s3-buckets/{id} | Update an S3 bucket configuration
 *S3BucketsAPI* | [**ApiV1AdminS3BucketsPost**](docs/S3BucketsAPI.md#apiv1admins3bucketspost) | **Post** /api/v1/admin/s3-buckets | Create an S3 bucket configuration
+*SchedulesAPI* | [**ApiV1SchedulesGet**](docs/SchedulesAPI.md#apiv1schedulesget) | **Get** /api/v1/schedules | List scheduled jobs
+*SchedulesAPI* | [**ApiV1SchedulesIdDelete**](docs/SchedulesAPI.md#apiv1schedulesiddelete) | **Delete** /api/v1/schedules/{id} | Delete a scheduled job
+*SchedulesAPI* | [**ApiV1SchedulesIdGet**](docs/SchedulesAPI.md#apiv1schedulesidget) | **Get** /api/v1/schedules/{id} | Get a scheduled job
+*SchedulesAPI* | [**ApiV1SchedulesIdPausePost**](docs/SchedulesAPI.md#apiv1schedulesidpausepost) | **Post** /api/v1/schedules/{id}/pause | Pause a scheduled job
+*SchedulesAPI* | [**ApiV1SchedulesIdPut**](docs/SchedulesAPI.md#apiv1schedulesidput) | **Put** /api/v1/schedules/{id} | Change a scheduled job
+*SchedulesAPI* | [**ApiV1SchedulesIdResumePost**](docs/SchedulesAPI.md#apiv1schedulesidresumepost) | **Post** /api/v1/schedules/{id}/resume | Resume a scheduled job
+*SchedulesAPI* | [**ApiV1SchedulesIdRunsGet**](docs/SchedulesAPI.md#apiv1schedulesidrunsget) | **Get** /api/v1/schedules/{id}/runs | List a scheduled job&#39;s runs
+*SchedulesAPI* | [**ApiV1SchedulesIdRunsPost**](docs/SchedulesAPI.md#apiv1schedulesidrunspost) | **Post** /api/v1/schedules/{id}/runs | Run a scheduled job now
+*SchedulesAPI* | [**ApiV1SchedulesIdRunsRunidGet**](docs/SchedulesAPI.md#apiv1schedulesidrunsrunidget) | **Get** /api/v1/schedules/{id}/runs/{runid} | Get a scheduled job run
+*SchedulesAPI* | [**ApiV1SchedulesIdRunsRunidStepsStepidOutputGet**](docs/SchedulesAPI.md#apiv1schedulesidrunsrunidstepsstepidoutputget) | **Get** /api/v1/schedules/{id}/runs/{runid}/steps/{stepid}/output | Get the output of a scheduled job run step
+*SchedulesAPI* | [**ApiV1SchedulesNextRunsGet**](docs/SchedulesAPI.md#apiv1schedulesnextrunsget) | **Get** /api/v1/schedules/next-runs | Preview the next runs of a schedule
+*SchedulesAPI* | [**ApiV1SchedulesPost**](docs/SchedulesAPI.md#apiv1schedulespost) | **Post** /api/v1/schedules | Create a scheduled job
 *SecretsAPI* | [**ApiV1ServersServeridStacksStacknameSecretsGet**](docs/SecretsAPI.md#apiv1serversserveridstacksstacknamesecretsget) | **Get** /api/v1/servers/{serverid}/stacks/{stackname}/secrets | List stack secrets
 *SecretsAPI* | [**ApiV1ServersServeridStacksStacknameSecretsNameDelete**](docs/SecretsAPI.md#apiv1serversserveridstacksstacknamesecretsnamedelete) | **Delete** /api/v1/servers/{serverid}/stacks/{stackname}/secrets/{name} | Delete a stack secret
 *SecretsAPI* | [**ApiV1ServersServeridStacksStacknameSecretsNameGeneratePost**](docs/SecretsAPI.md#apiv1serversserveridstacksstacknamesecretsnamegeneratepost) | **Post** /api/v1/servers/{serverid}/stacks/{stackname}/secrets/{name}/generate | Generate a stack secret
@@ -271,7 +293,9 @@ Class | Method | HTTP request | Description
  - [CreateStackData](docs/CreateStackData.md)
  - [CreateStackPermissionRequest](docs/CreateStackPermissionRequest.md)
  - [CreateStackRequest](docs/CreateStackRequest.md)
+ - [CreateTokenRequest](docs/CreateTokenRequest.md)
  - [CreateUserRequest](docs/CreateUserRequest.md)
+ - [CreatedToken](docs/CreatedToken.md)
  - [DeleteAllResult](docs/DeleteAllResult.md)
  - [DeleteAllStackResult](docs/DeleteAllStackResult.md)
  - [DeleteCredentialMessageData](docs/DeleteCredentialMessageData.md)
@@ -279,10 +303,16 @@ Class | Method | HTTP request | Description
  - [DeleteRequest2](docs/DeleteRequest2.md)
  - [DeleteResponse](docs/DeleteResponse.md)
  - [DeleteResponse2](docs/DeleteResponse2.md)
+ - [DeleteResponse3](docs/DeleteResponse3.md)
+ - [DeleteResponse4](docs/DeleteResponse4.md)
  - [DeleteResult](docs/DeleteResult.md)
  - [DeletedAt](docs/DeletedAt.md)
+ - [Delivery](docs/Delivery.md)
  - [DependsOnConfig](docs/DependsOnConfig.md)
  - [DeployConfig](docs/DeployConfig.md)
+ - [DestinationInfo](docs/DestinationInfo.md)
+ - [DestinationOption](docs/DestinationOption.md)
+ - [DestinationRequest](docs/DestinationRequest.md)
  - [DirectoryListing](docs/DirectoryListing.md)
  - [DirectoryStats](docs/DirectoryStats.md)
  - [EnvironmentVariable](docs/EnvironmentVariable.md)
@@ -326,6 +356,16 @@ Class | Method | HTTP request | Description
  - [ImportSummary](docs/ImportSummary.md)
  - [IpamConfig](docs/IpamConfig.md)
  - [IpamPool](docs/IpamPool.md)
+ - [JobInfo](docs/JobInfo.md)
+ - [JobRequest](docs/JobRequest.md)
+ - [JobRunDetail](docs/JobRunDetail.md)
+ - [JobRunStatus](docs/JobRunStatus.md)
+ - [JobRunStepInfo](docs/JobRunStepInfo.md)
+ - [JobRunSummary](docs/JobRunSummary.md)
+ - [JobRunTargetInfo](docs/JobRunTargetInfo.md)
+ - [JobServerInfo](docs/JobServerInfo.md)
+ - [JobStatus](docs/JobStatus.md)
+ - [JobStepInfo](docs/JobStepInfo.md)
  - [ListCredentialsData](docs/ListCredentialsData.md)
  - [ListPermissionsData](docs/ListPermissionsData.md)
  - [ListResponse](docs/ListResponse.md)
@@ -351,6 +391,7 @@ Class | Method | HTTP request | Description
  - [NetworkInfo](docs/NetworkInfo.md)
  - [NetworkSummary](docs/NetworkSummary.md)
  - [NewServiceConfig](docs/NewServiceConfig.md)
+ - [NextRunsData](docs/NextRunsData.md)
  - [OperationLog](docs/OperationLog.md)
  - [OperationLogDetailData](docs/OperationLogDetailData.md)
  - [OperationLogInfo](docs/OperationLogInfo.md)
@@ -374,6 +415,7 @@ Class | Method | HTTP request | Description
  - [RenameRequest](docs/RenameRequest.md)
  - [ReplaceScopesRequest](docs/ReplaceScopesRequest.md)
  - [ReplaceStackPermissionsRequest](docs/ReplaceStackPermissionsRequest.md)
+ - [Report](docs/Report.md)
  - [ResourceLimits](docs/ResourceLimits.md)
  - [ResourceLimits2](docs/ResourceLimits2.md)
  - [ResourcesConfig](docs/ResourcesConfig.md)
@@ -397,11 +439,18 @@ Class | Method | HTTP request | Description
  - [ResponseCompareScanData](docs/ResponseCompareScanData.md)
  - [ResponseCreateAPIKeyData](docs/ResponseCreateAPIKeyData.md)
  - [ResponseCreateStackData](docs/ResponseCreateStackData.md)
+ - [ResponseCreatedToken](docs/ResponseCreatedToken.md)
  - [ResponseDeleteAllResult](docs/ResponseDeleteAllResult.md)
  - [ResponseDeleteCredentialMessageData](docs/ResponseDeleteCredentialMessageData.md)
  - [ResponseDeleteResponse](docs/ResponseDeleteResponse.md)
  - [ResponseDeleteResponse2](docs/ResponseDeleteResponse2.md)
+ - [ResponseDeleteResponse3](docs/ResponseDeleteResponse3.md)
+ - [ResponseDeleteResponse4](docs/ResponseDeleteResponse4.md)
  - [ResponseDeleteResult](docs/ResponseDeleteResult.md)
+ - [ResponseDelivery](docs/ResponseDelivery.md)
+ - [ResponseDestinationInfo](docs/ResponseDestinationInfo.md)
+ - [ResponseDestinationInfo2](docs/ResponseDestinationInfo2.md)
+ - [ResponseDestinationOption](docs/ResponseDestinationOption.md)
  - [ResponseDirectoryListing](docs/ResponseDirectoryListing.md)
  - [ResponseDirectoryStats](docs/ResponseDirectoryStats.md)
  - [ResponseEmpty](docs/ResponseEmpty.md)
@@ -420,6 +469,11 @@ Class | Method | HTTP request | Description
  - [ResponseHistoryState](docs/ResponseHistoryState.md)
  - [ResponseImageUpdatesData](docs/ResponseImageUpdatesData.md)
  - [ResponseImportData](docs/ResponseImportData.md)
+ - [ResponseJobInfo](docs/ResponseJobInfo.md)
+ - [ResponseJobInfo2](docs/ResponseJobInfo2.md)
+ - [ResponseJobRunDetail](docs/ResponseJobRunDetail.md)
+ - [ResponseJobRunSummary](docs/ResponseJobRunSummary.md)
+ - [ResponseJobRunSummary2](docs/ResponseJobRunSummary2.md)
  - [ResponseListCredentialsData](docs/ResponseListCredentialsData.md)
  - [ResponseListPermissionsData](docs/ResponseListPermissionsData.md)
  - [ResponseListResponse](docs/ResponseListResponse.md)
@@ -434,6 +488,7 @@ Class | Method | HTTP request | Description
  - [ResponseMessageData](docs/ResponseMessageData.md)
  - [ResponseMessageData2](docs/ResponseMessageData2.md)
  - [ResponseMessageData3](docs/ResponseMessageData3.md)
+ - [ResponseNextRunsData](docs/ResponseNextRunsData.md)
  - [ResponseOperationLogDetailData](docs/ResponseOperationLogDetailData.md)
  - [ResponseOperationLogInfo](docs/ResponseOperationLogInfo.md)
  - [ResponseOperationLogStatsData](docs/ResponseOperationLogStatsData.md)
@@ -443,6 +498,8 @@ Class | Method | HTTP request | Description
  - [ResponsePruneResult](docs/ResponsePruneResult.md)
  - [ResponseRawComposeConfig](docs/ResponseRawComposeConfig.md)
  - [ResponseRebuildResult](docs/ResponseRebuildResult.md)
+ - [ResponseReport](docs/ResponseReport.md)
+ - [ResponseRevokeResponse](docs/ResponseRevokeResponse.md)
  - [ResponseRoleWithPermissions](docs/ResponseRoleWithPermissions.md)
  - [ResponseRun](docs/ResponseRun.md)
  - [ResponseRunningOperationsData](docs/ResponseRunningOperationsData.md)
@@ -465,18 +522,21 @@ Class | Method | HTTP request | Description
  - [ResponseTOTPMessageData](docs/ResponseTOTPMessageData.md)
  - [ResponseTOTPSetupData](docs/ResponseTOTPSetupData.md)
  - [ResponseTOTPStatusData](docs/ResponseTOTPStatusData.md)
+ - [ResponseTokenList](docs/ResponseTokenList.md)
  - [ResponseUpdateComposeResponse](docs/ResponseUpdateComposeResponse.md)
  - [ResponseUserIdentity](docs/ResponseUserIdentity.md)
  - [ResponseUserInfo](docs/ResponseUserInfo.md)
  - [ResponseVersionData](docs/ResponseVersionData.md)
  - [RestartPolicy](docs/RestartPolicy.md)
  - [RestartPolicyConfig](docs/RestartPolicyConfig.md)
+ - [RevokeResponse](docs/RevokeResponse.md)
  - [RevokeRoleRequest](docs/RevokeRoleRequest.md)
  - [RevokeSessionRequest](docs/RevokeSessionRequest.md)
  - [RoleInfo](docs/RoleInfo.md)
  - [RoleWithPermissions](docs/RoleWithPermissions.md)
  - [RootFS](docs/RootFS.md)
  - [Run](docs/Run.md)
+ - [RunNotificationInfo](docs/RunNotificationInfo.md)
  - [RunSummary](docs/RunSummary.md)
  - [RunningOperationsData](docs/RunningOperationsData.md)
  - [ScanComparison](docs/ScanComparison.md)
@@ -493,7 +553,9 @@ Class | Method | HTTP request | Description
  - [ServerInfo](docs/ServerInfo.md)
  - [ServerInfo2](docs/ServerInfo2.md)
  - [ServerOverview](docs/ServerOverview.md)
+ - [ServerSection](docs/ServerSection.md)
  - [ServerStatisticsData](docs/ServerStatisticsData.md)
+ - [ServerStatus](docs/ServerStatus.md)
  - [ServerUpdateRequest](docs/ServerUpdateRequest.md)
  - [ServiceChanges](docs/ServiceChanges.md)
  - [ServiceEnvironment](docs/ServiceEnvironment.md)
@@ -511,15 +573,19 @@ Class | Method | HTTP request | Description
  - [StackNetworksData](docs/StackNetworksData.md)
  - [StackPermissionRule](docs/StackPermissionRule.md)
  - [StackPermissionsData](docs/StackPermissionsData.md)
+ - [StackSeverityCounts](docs/StackSeverityCounts.md)
  - [StackStatistics](docs/StackStatistics.md)
  - [StackStats](docs/StackStats.md)
  - [StackStatus](docs/StackStatus.md)
+ - [StackStatus2](docs/StackStatus2.md)
  - [StackStatusEvent](docs/StackStatusEvent.md)
+ - [StackUpdateCount](docs/StackUpdateCount.md)
  - [StackVolumesData](docs/StackVolumesData.md)
  - [StartScanData](docs/StartScanData.md)
  - [StartScanRequest](docs/StartScanRequest.md)
  - [StatsResponseData](docs/StatsResponseData.md)
  - [Status](docs/Status.md)
+ - [StepRequest](docs/StepRequest.md)
  - [StreamMessage](docs/StreamMessage.md)
  - [SystemInfo](docs/SystemInfo.md)
  - [TOTPDisableRequest](docs/TOTPDisableRequest.md)
@@ -534,6 +600,8 @@ Class | Method | HTTP request | Description
  - [TerminalResizeMessage](docs/TerminalResizeMessage.md)
  - [TerminalStartMessage](docs/TerminalStartMessage.md)
  - [TerminalSuccessMessage](docs/TerminalSuccessMessage.md)
+ - [TokenInfo](docs/TokenInfo.md)
+ - [TokenList](docs/TokenList.md)
  - [UpdateComposeRequest](docs/UpdateComposeRequest.md)
  - [UpdateComposeResponse](docs/UpdateComposeResponse.md)
  - [UpdateCredentialRequest](docs/UpdateCredentialRequest.md)
@@ -542,6 +610,7 @@ Class | Method | HTTP request | Description
  - [UpdateRollbackConfig](docs/UpdateRollbackConfig.md)
  - [UserIdentity](docs/UserIdentity.md)
  - [UserInfo](docs/UserInfo.md)
+ - [UserRef](docs/UserRef.md)
  - [VersionData](docs/VersionData.md)
  - [Violation](docs/Violation.md)
  - [Volume](docs/Volume.md)

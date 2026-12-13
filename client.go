@@ -69,6 +69,10 @@ type APIClient struct {
 
 	MaintenanceAPI *MaintenanceAPIService
 
+	MonitoringAPI *MonitoringAPIService
+
+	NotificationsAPI *NotificationsAPIService
+
 	OperationLogsAPI *OperationLogsAPIService
 
 	OperationsAPI *OperationsAPIService
@@ -78,6 +82,8 @@ type APIClient struct {
 	RegistriesAPI *RegistriesAPIService
 
 	S3BucketsAPI *S3BucketsAPIService
+
+	SchedulesAPI *SchedulesAPIService
 
 	SecretsAPI *SecretsAPIService
 
@@ -134,11 +140,14 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ImageUpdatesAPI = (*ImageUpdatesAPIService)(&c.common)
 	c.LogsAPI = (*LogsAPIService)(&c.common)
 	c.MaintenanceAPI = (*MaintenanceAPIService)(&c.common)
+	c.MonitoringAPI = (*MonitoringAPIService)(&c.common)
+	c.NotificationsAPI = (*NotificationsAPIService)(&c.common)
 	c.OperationLogsAPI = (*OperationLogsAPIService)(&c.common)
 	c.OperationsAPI = (*OperationsAPIService)(&c.common)
 	c.ProfileAPI = (*ProfileAPIService)(&c.common)
 	c.RegistriesAPI = (*RegistriesAPIService)(&c.common)
 	c.S3BucketsAPI = (*S3BucketsAPIService)(&c.common)
+	c.SchedulesAPI = (*SchedulesAPIService)(&c.common)
 	c.SecretsAPI = (*SecretsAPIService)(&c.common)
 	c.ServersAPI = (*ServersAPIService)(&c.common)
 	c.SessionsAPI = (*SessionsAPIService)(&c.common)

@@ -236,6 +236,388 @@ paths:
       summary: Import data
       tags:
       - admin
+  /api/v1/admin/monitoring-tokens:
+    get:
+      description: Returns the monitoring tokens and whether the server configuration
+        enables the monitoring endpoint. Token values are never returned. API keys
+        cannot use this route.
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_TokenList"
+          description: Monitoring tokens
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions or API key
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: List monitoring tokens
+      tags:
+      - monitoring
+    post:
+      description: Creates a named token for the monitoring endpoint. The value is
+        returned once and only its hash is stored. Refused with 409 while the server
+        configuration disables the endpoint. API keys cannot use this route.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTokenRequest"
+        description: Token name
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_CreatedToken"
+          description: "Token created, with its value"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid name
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions or API key
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: The monitoring endpoint is disabled by the server configuration
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Create a monitoring token
+      tags:
+      - monitoring
+  /api/v1/admin/monitoring-tokens/{id}:
+    delete:
+      description: Deletes the token; requests that send it are refused from then
+        on. API keys cannot use this route.
+      parameters:
+      - description: Token ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_RevokeResponse"
+          description: Token revoked
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions or API key
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Token not found
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Revoke a monitoring token
+      tags:
+      - monitoring
+  /api/v1/admin/notification-destinations:
+    get:
+      description: Returns every notification destination with its email addresses.
+        Webhook URLs are never returned. API keys cannot use this route.
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_DestinationInfo"
+          description: Notification destinations
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions or API key
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: List notification destinations
+      tags:
+      - notifications
+    post:
+      description: "Creates a named destination that scheduled jobs can notify: email\
+        \ with up to 10 addresses, sent through the server's mail settings, or a webhook\
+        \ URL that receives a JSON POST. The webhook URL is stored encrypted and never\
+        \ returned. API keys cannot use this route."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DestinationRequest"
+        description: Destination settings
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_DestinationInfo2"
+          description: Destination created
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid settings
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions or API key
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: A destination with this name already exists
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Create a notification destination
+      tags:
+      - notifications
+  /api/v1/admin/notification-destinations/{id}:
+    delete:
+      description: Deletes the destination and removes it from every scheduled job
+        that notified it. API keys cannot use this route.
+      parameters:
+      - description: Destination ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_DeleteResponse4"
+          description: Destination deleted
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions or API key
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Destination not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Delete a notification destination
+      tags:
+      - notifications
+    put:
+      description: "Changes the name, the email addresses or the webhook URL. An empty\
+        \ webhook_url keeps the current URL. The kind cannot be changed. API keys\
+        \ cannot use this route."
+      parameters:
+      - description: Destination ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DestinationRequest"
+        description: Destination settings
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_DestinationInfo2"
+          description: Destination changed
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid settings
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions or API key
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Destination not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: A destination with this name already exists
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Change a notification destination
+      tags:
+      - notifications
+  /api/v1/admin/notification-destinations/{id}/test:
+    post:
+      description: "Sends a test notification to the destination and returns whether\
+        \ it was delivered and, if not, why. A failed delivery still answers 200.\
+        \ API keys cannot use this route."
+      parameters:
+      - description: Destination ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Delivery"
+          description: Delivery result
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Insufficient permissions or API key
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Destination not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Send a test notification
+      tags:
+      - notifications
   /api/v1/admin/operation-logs:
     get:
       description: Returns paginated list of all operation logs. Requires admin permissions.
@@ -3277,6 +3659,82 @@ paths:
       summary: List available image updates
       tags:
       - image-updates
+  /api/v1/monitoring:
+    get:
+      description: "Returns server reachability with stack health, scheduled job states,\
+        \ image update counts and the critical and high vulnerability counts of each\
+        \ stack's latest completed scan. Names and states only: hosts, ports, paths,\
+        \ images, environment values, users, operation output and run reasons are\
+        \ never included. Server and stack health is collected from the agents at\
+        \ most once every 60 seconds; collected_at gives its age. Requires MONITORING_ENDPOINT_ENABLED\
+        \ and a monitoring token sent as Authorization: Bearer. Without both, the\
+        \ route answers exactly as a route that does not exist would."
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Report"
+          description: Monitoring report
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Refused, as for a route that does not exist"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Refused, as for a route that does not exist"
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      summary: Read the monitoring report
+      tags:
+      - monitoring
+  /api/v1/notification-destinations:
+    get:
+      description: "Returns the ID, name and kind of each notification destination,\
+        \ for choosing which ones a scheduled job notifies. Email addresses and webhook\
+        \ URLs are not included. API keys cannot use this route."
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_DestinationOption"
+          description: Notification destinations
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: API keys cannot use this route
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: List notification destinations to choose for a job
+      tags:
+      - notifications
   /api/v1/operation-logs:
     get:
       description: Returns paginated list of operation logs for the authenticated
@@ -3576,6 +4034,737 @@ paths:
       summary: Get running operations
       tags:
       - operation-logs
+  /api/v1/schedules:
+    get:
+      description: "Lists the scheduled jobs the caller can see: their own jobs, every\
+        \ job for an administrator, and jobs where the caller holds schedules.manage\
+        \ on the stack on every server of the job. API keys cannot use this route."
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_JobInfo"
+          description: Visible scheduled jobs
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: API keys cannot use this route
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: List scheduled jobs
+      tags:
+      - schedules
+    post:
+      description: "Creates a job, owned by the caller, that runs its steps on one\
+        \ stack on each listed server in order and stops at the first server that\
+        \ fails. Steps are pull, up, backup, command (run in a service container with\
+        \ docker compose exec, arguments passed unchanged) and wait_healthy; each\
+        \ step can be limited to some of the job's servers, and a step with run_after_failure\
+        \ also runs after an earlier step on the same server failed. Without steps\
+        \ the job pulls, runs up and waits for the stack to be healthy. The caller\
+        \ needs schedules.manage and stacks.read on the stack on every listed server,\
+        \ plus stacks.manage where a pull, up or command step runs and backups.manage\
+        \ where a backup step runs. Each run checks these permissions again. API keys\
+        \ cannot use this route."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobRequest"
+        description: Job settings; server_ids gives the rollout order
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_JobInfo2"
+          description: Job created
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid settings
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Missing permissions on a listed server, or called with an\
+            \ API key"
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Create a scheduled job
+      tags:
+      - schedules
+  /api/v1/schedules/next-runs:
+    get:
+      description: "Returns the next five run times of a five-field cron expression\
+        \ in a timezone, or the reason it is refused. API keys cannot use this route."
+      parameters:
+      - description: Five-field cron expression
+        explode: true
+        in: query
+        name: cron_expression
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: IANA timezone name
+        explode: true
+        in: query
+        name: timezone
+        required: true
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_NextRunsData"
+          description: Next run times
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid cron expression or timezone
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: API keys cannot use this route
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Preview the next runs of a schedule
+      tags:
+      - schedules
+  /api/v1/schedules/{id}:
+    delete:
+      description: "Deletes the job. Only the owner or an administrator can delete\
+        \ a job, and not while one of its runs is in progress. API keys cannot use\
+        \ this route."
+      parameters:
+      - description: Job ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_DeleteResponse3"
+          description: Job deleted
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid job ID
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Not the owner or an administrator, or called with an API key"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Job not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: A run of the job is in progress
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Delete a scheduled job
+      tags:
+      - schedules
+    get:
+      description: "Returns a visible job. Its runs are listed by GET /api/v1/schedules/{id}/runs.\
+        \ A job the caller cannot see is reported as not found. API keys cannot use\
+        \ this route."
+      parameters:
+      - description: Job ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_JobInfo2"
+          description: Job
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid job ID
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: API keys cannot use this route
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Job not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Get a scheduled job
+      tags:
+      - schedules
+    put:
+      description: "Replaces the job's settings and steps; at least one step is required.\
+        \ Only the owner or an administrator can change a job, and the caller needs\
+        \ the same permissions as for creating it. The owner does not change. A paused\
+        \ job stays paused. API keys cannot use this route."
+      parameters:
+      - description: Job ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JobRequest"
+        description: Job settings; server_ids gives the rollout order
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_JobInfo2"
+          description: Job changed
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid settings
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Not the owner or an administrator, missing permissions on\
+            \ a listed server, or called with an API key"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Job not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Change a scheduled job
+      tags:
+      - schedules
+  /api/v1/schedules/{id}/pause:
+    post:
+      description: Stops future runs and records who paused the job. A run in progress
+        stops before its next server. Anyone who can see the job can pause it. API
+        keys cannot use this route.
+      parameters:
+      - description: Job ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_JobInfo2"
+          description: Job paused
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid job ID
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: API keys cannot use this route
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Job not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Pause a scheduled job
+      tags:
+      - schedules
+  /api/v1/schedules/{id}/resume:
+    post:
+      description: "Schedules the next run from now; runs missed while paused are\
+        \ not caught up. Only an administrator, or a caller with the permissions needed\
+        \ to create the job, can resume it; the job's can_operate field says whether\
+        \ the caller can. API keys cannot use this route."
+      parameters:
+      - description: Job ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_JobInfo2"
+          description: Job resumed
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid job ID
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Missing permissions on a server of the job, or called with\
+            \ an API key"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Job not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Resume a scheduled job
+      tags:
+      - schedules
+  /api/v1/schedules/{id}/runs:
+    get:
+      description: "Returns the runs of a visible job one page at a time, newest first.\
+        \ API keys cannot use this route."
+      parameters:
+      - description: Job ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Page number
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Number of runs per page
+        explode: true
+        in: query
+        name: per_page
+        required: false
+        schema:
+          default: 20
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_JobRunSummary2"
+          description: Paginated list of runs
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid job ID or page
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: API keys cannot use this route
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Job not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: List a scheduled job's runs
+      tags:
+      - schedules
+    post:
+      description: "Starts a run straight away, also for a paused job, and returns\
+        \ it while it continues in the background. The run uses the caller's permissions,\
+        \ checked again before each server, and its operations are recorded under\
+        \ the caller. It ignores the window end and does not change the next scheduled\
+        \ run. Only an administrator, or a caller with the permissions needed to create\
+        \ the job, can start one; the job's can_operate field says whether the caller\
+        \ can. API keys cannot use this route."
+      parameters:
+      - description: Job ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_JobRunSummary"
+          description: Run started
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid job ID
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Missing permissions on a server of the job, or called with\
+            \ an API key"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Job not found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: A run of the job is in progress
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Run a scheduled job now
+      tags:
+      - schedules
+  /api/v1/schedules/{id}/runs/{runid}:
+    get:
+      description: "Returns one run of a visible job with the result for each server\
+        \ and each step, including the exit code and operation log ID of steps that\
+        \ ran an operation. API keys cannot use this route."
+      parameters:
+      - description: Job ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Run ID
+        explode: false
+        in: path
+        name: runid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_JobRunDetail"
+          description: Run and per-server results
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Invalid job or run ID
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: API keys cannot use this route
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Job or run not found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Get a scheduled job run
+      tags:
+      - schedules
+  /api/v1/schedules/{id}/runs/{runid}/steps/{stepid}/output:
+    get:
+      description: "Returns the operation log and messages of one step of a run, for\
+        \ anyone who can see the job, whoever the operation was recorded under. The\
+        \ output of a command step also needs stacks.read on the stack on that step's\
+        \ server. Steps that ran no operation, and output removed by operation log\
+        \ retention, answer 404. API keys cannot use this route."
+      parameters:
+      - description: Job ID
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Run ID
+        explode: false
+        in: path
+        name: runid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      - description: Step ID from the run's targets
+        explode: false
+        in: path
+        name: stepid
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_OperationLogDetailData"
+          description: Operation log details with messages
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Invalid job, run or step ID"
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Not authenticated
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Command output without stacks.read on that server, or called\
+            \ with an API key"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: "Job, run or step not found, the step has no output, or its\
+            \ output is no longer kept"
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Response_Empty"
+          description: Internal server error
+      security:
+      - bearerAuth: []
+      - session: []
+      summary: Get the output of a scheduled job run step
+      tags:
+      - schedules
   /api/v1/servers:
     get:
       description: Returns all servers the authenticated user has permission to access
@@ -6243,8 +7432,9 @@ paths:
       - stacks
   /api/v1/servers/{serverid}/stacks/{stackname}/operations:
     post:
-      description: Starts a Docker Compose operation against the specified stack and
-        returns its operation ID.
+      description: "Starts a Docker Compose operation against the specified stack\
+        \ and returns its operation ID. The exec command is refused with 400: commands\
+        \ in containers run through the terminal or a scheduled job."
       parameters:
       - description: Server ID
         explode: false
@@ -9684,6 +10874,15 @@ components:
       required:
       - name
       type: object
+    CreateTokenRequest:
+      example:
+        name: name
+      properties:
+        name:
+          type: string
+      required:
+      - name
+      type: object
     CreateUserRequest:
       example:
         email: email
@@ -9704,6 +10903,25 @@ components:
       - password
       - password_confirm
       - username
+      type: object
+    CreatedToken:
+      example:
+        token:
+          created_at: 2000-01-23T04:56:07.000+00:00
+          created_by: created_by
+          id: 0
+          last_used_at: 2000-01-23T04:56:07.000+00:00
+          name: name
+          token_prefix: token_prefix
+        value: value
+      properties:
+        token:
+          $ref: "#/components/schemas/TokenInfo"
+        value:
+          type: string
+      required:
+      - token
+      - value
       type: object
     DeleteAllResult:
       example:
@@ -9854,6 +11072,24 @@ components:
       required:
       - message
       type: object
+    DeleteResponse3:
+      example:
+        message: message
+      properties:
+        message:
+          type: string
+      required:
+      - message
+      type: object
+    DeleteResponse4:
+      example:
+        message: message
+      properties:
+        message:
+          type: string
+      required:
+      - message
+      type: object
     DeleteResult:
       example:
         error: error
@@ -9887,6 +11123,28 @@ components:
       required:
       - Time
       - Valid
+      type: object
+    Delivery:
+      example:
+        destination_id: 0
+        destination_name: destination_name
+        reason: reason
+        state: state
+      properties:
+        destination_id:
+          minimum: 0
+          type: integer
+        destination_name:
+          type: string
+        reason:
+          type: string
+        state:
+          type: string
+      required:
+      - destination_id
+      - destination_name
+      - reason
+      - state
       type: object
     DependsOnConfig:
       example:
@@ -9929,6 +11187,85 @@ components:
           allOf:
           - $ref: "#/components/schemas/UpdateRollbackConfig"
           nullable: true
+      type: object
+    DestinationInfo:
+      example:
+        created_at: 2000-01-23T04:56:07.000+00:00
+        email_addresses:
+        - email_addresses
+        - email_addresses
+        id: 0
+        kind: kind
+        name: name
+        updated_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        created_at:
+          format: date-time
+          type: string
+        email_addresses:
+          items:
+            type: string
+          type: array
+        id:
+          minimum: 0
+          type: integer
+        kind:
+          type: string
+        name:
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+      required:
+      - created_at
+      - email_addresses
+      - id
+      - kind
+      - name
+      - updated_at
+      type: object
+    DestinationOption:
+      example:
+        id: 0
+        kind: kind
+        name: name
+      properties:
+        id:
+          minimum: 0
+          type: integer
+        kind:
+          type: string
+        name:
+          type: string
+      required:
+      - id
+      - kind
+      - name
+      type: object
+    DestinationRequest:
+      example:
+        email_addresses:
+        - email_addresses
+        - email_addresses
+        kind: kind
+        name: name
+        webhook_url: webhook_url
+      properties:
+        email_addresses:
+          items:
+            type: string
+          type: array
+        kind:
+          type: string
+        name:
+          type: string
+        webhook_url:
+          type: string
+      required:
+      - email_addresses
+      - kind
+      - name
+      - webhook_url
       type: object
     DirectoryListing:
       example:
@@ -11882,6 +13219,618 @@ components:
         subnet:
           type: string
       type: object
+    JobInfo:
+      example:
+        can_edit: true
+        can_operate: true
+        created_at: 2000-01-23T04:56:07.000+00:00
+        cron_expression: cron_expression
+        destinations:
+        - id: 0
+          kind: kind
+          name: name
+        - id: 0
+          kind: kind
+          name: name
+        id: 0
+        last_run: ""
+        name: name
+        next_runs:
+        - 2000-01-23T04:56:07.000+00:00
+        - 2000-01-23T04:56:07.000+00:00
+        notify_on: notify_on
+        owner:
+          id: 0
+          username: username
+        paused_at: 2000-01-23T04:56:07.000+00:00
+        paused_by: ""
+        paused_reason: paused_reason
+        servers:
+        - deleted: true
+          server_id: 0
+          server_name: server_name
+        - deleted: true
+          server_id: 0
+          server_name: server_name
+        stack_name: stack_name
+        steps:
+        - arguments:
+          - arguments
+          - arguments
+          run_after_failure: true
+          server_ids:
+          - 0
+          - 0
+          service: service
+          settle_seconds: 5
+          timeout_seconds: 2
+          type: type
+        - arguments:
+          - arguments
+          - arguments
+          run_after_failure: true
+          server_ids:
+          - 0
+          - 0
+          service: service
+          settle_seconds: 5
+          timeout_seconds: 2
+          type: type
+        timezone: timezone
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        window_end: window_end
+      properties:
+        can_edit:
+          type: boolean
+        can_operate:
+          type: boolean
+        created_at:
+          format: date-time
+          type: string
+        cron_expression:
+          type: string
+        destinations:
+          items:
+            $ref: "#/components/schemas/DestinationOption"
+          type: array
+        id:
+          minimum: 0
+          type: integer
+        last_run:
+          allOf:
+          - $ref: "#/components/schemas/JobRunSummary"
+          nullable: true
+        name:
+          type: string
+        next_runs:
+          items:
+            format: date-time
+            type: string
+          type: array
+        notify_on:
+          type: string
+        owner:
+          $ref: "#/components/schemas/UserRef"
+        paused_at:
+          format: date-time
+          nullable: true
+          type: string
+        paused_by:
+          allOf:
+          - $ref: "#/components/schemas/UserRef"
+          nullable: true
+        paused_reason:
+          type: string
+        servers:
+          items:
+            $ref: "#/components/schemas/JobServerInfo"
+          type: array
+        stack_name:
+          type: string
+        steps:
+          items:
+            $ref: "#/components/schemas/JobStepInfo"
+          type: array
+        timezone:
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+        window_end:
+          type: string
+      required:
+      - can_edit
+      - can_operate
+      - created_at
+      - cron_expression
+      - destinations
+      - id
+      - last_run
+      - name
+      - next_runs
+      - notify_on
+      - owner
+      - paused_at
+      - paused_by
+      - paused_reason
+      - servers
+      - stack_name
+      - steps
+      - timezone
+      - updated_at
+      - window_end
+      type: object
+    JobRequest:
+      example:
+        cron_expression: cron_expression
+        destination_ids:
+        - 0
+        - 0
+        name: name
+        notify_on: notify_on
+        server_ids:
+        - 0
+        - 0
+        stack_name: stack_name
+        steps:
+        - arguments:
+          - arguments
+          - arguments
+          run_after_failure: true
+          server_ids:
+          - 0
+          - 0
+          service: service
+          settle_seconds: 5
+          timeout_seconds: 5
+          type: type
+        - arguments:
+          - arguments
+          - arguments
+          run_after_failure: true
+          server_ids:
+          - 0
+          - 0
+          service: service
+          settle_seconds: 5
+          timeout_seconds: 5
+          type: type
+        timezone: timezone
+        window_end: window_end
+      properties:
+        cron_expression:
+          type: string
+        destination_ids:
+          items:
+            minimum: 0
+            type: integer
+          type: array
+        name:
+          type: string
+        notify_on:
+          type: string
+        server_ids:
+          items:
+            minimum: 0
+            type: integer
+          type: array
+        stack_name:
+          type: string
+        steps:
+          items:
+            $ref: "#/components/schemas/StepRequest"
+          type: array
+        timezone:
+          type: string
+        window_end:
+          type: string
+      required:
+      - cron_expression
+      - destination_ids
+      - name
+      - notify_on
+      - server_ids
+      - stack_name
+      - steps
+      - timezone
+      - window_end
+      type: object
+    JobRunDetail:
+      example:
+        finished_at: 2000-01-23T04:56:07.000+00:00
+        id: 0
+        notifications:
+        - destination_name: destination_name
+          reason: reason
+          sent_at: 2000-01-23T04:56:07.000+00:00
+          state: state
+        - destination_name: destination_name
+          reason: reason
+          sent_at: 2000-01-23T04:56:07.000+00:00
+          state: state
+        outcome: outcome
+        reason: reason
+        scheduled_for: 2000-01-23T04:56:07.000+00:00
+        started_at: 2000-01-23T04:56:07.000+00:00
+        targets:
+        - position: 6
+          reason: reason
+          server_id: 0
+          server_name: server_name
+          state: state
+          steps:
+          - arguments:
+            - arguments
+            - arguments
+            exit_code: 5
+            finished_at: 2000-01-23T04:56:07.000+00:00
+            id: 0
+            operation_log_id: 0
+            reason: reason
+            run_after_failure: true
+            service: service
+            started_at: 2000-01-23T04:56:07.000+00:00
+            state: state
+            type: type
+          - arguments:
+            - arguments
+            - arguments
+            exit_code: 5
+            finished_at: 2000-01-23T04:56:07.000+00:00
+            id: 0
+            operation_log_id: 0
+            reason: reason
+            run_after_failure: true
+            service: service
+            started_at: 2000-01-23T04:56:07.000+00:00
+            state: state
+            type: type
+        - position: 6
+          reason: reason
+          server_id: 0
+          server_name: server_name
+          state: state
+          steps:
+          - arguments:
+            - arguments
+            - arguments
+            exit_code: 5
+            finished_at: 2000-01-23T04:56:07.000+00:00
+            id: 0
+            operation_log_id: 0
+            reason: reason
+            run_after_failure: true
+            service: service
+            started_at: 2000-01-23T04:56:07.000+00:00
+            state: state
+            type: type
+          - arguments:
+            - arguments
+            - arguments
+            exit_code: 5
+            finished_at: 2000-01-23T04:56:07.000+00:00
+            id: 0
+            operation_log_id: 0
+            reason: reason
+            run_after_failure: true
+            service: service
+            started_at: 2000-01-23T04:56:07.000+00:00
+            state: state
+            type: type
+        triggered_by: ""
+      properties:
+        finished_at:
+          format: date-time
+          nullable: true
+          type: string
+        id:
+          minimum: 0
+          type: integer
+        notifications:
+          items:
+            $ref: "#/components/schemas/RunNotificationInfo"
+          type: array
+        outcome:
+          type: string
+        reason:
+          type: string
+        scheduled_for:
+          format: date-time
+          type: string
+        started_at:
+          format: date-time
+          type: string
+        targets:
+          items:
+            $ref: "#/components/schemas/JobRunTargetInfo"
+          type: array
+        triggered_by:
+          allOf:
+          - $ref: "#/components/schemas/UserRef"
+          nullable: true
+      required:
+      - finished_at
+      - id
+      - notifications
+      - outcome
+      - reason
+      - scheduled_for
+      - started_at
+      - targets
+      - triggered_by
+      type: object
+    JobRunStatus:
+      properties:
+        finished_at:
+          format: date-time
+          nullable: true
+          type: string
+        outcome:
+          type: string
+        scheduled_for:
+          format: date-time
+          type: string
+      required:
+      - finished_at
+      - outcome
+      - scheduled_for
+      type: object
+    JobRunStepInfo:
+      example:
+        arguments:
+        - arguments
+        - arguments
+        exit_code: 5
+        finished_at: 2000-01-23T04:56:07.000+00:00
+        id: 0
+        operation_log_id: 0
+        reason: reason
+        run_after_failure: true
+        service: service
+        started_at: 2000-01-23T04:56:07.000+00:00
+        state: state
+        type: type
+      properties:
+        arguments:
+          items:
+            type: string
+          type: array
+        exit_code:
+          nullable: true
+          type: integer
+        finished_at:
+          format: date-time
+          nullable: true
+          type: string
+        id:
+          minimum: 0
+          type: integer
+        operation_log_id:
+          minimum: 0
+          nullable: true
+          type: integer
+        reason:
+          type: string
+        run_after_failure:
+          type: boolean
+        service:
+          type: string
+        started_at:
+          format: date-time
+          nullable: true
+          type: string
+        state:
+          type: string
+        type:
+          type: string
+      required:
+      - arguments
+      - exit_code
+      - finished_at
+      - id
+      - operation_log_id
+      - reason
+      - run_after_failure
+      - service
+      - started_at
+      - state
+      - type
+      type: object
+    JobRunSummary:
+      example:
+        finished_at: 2000-01-23T04:56:07.000+00:00
+        id: 0
+        outcome: outcome
+        reason: reason
+        scheduled_for: 2000-01-23T04:56:07.000+00:00
+        started_at: 2000-01-23T04:56:07.000+00:00
+        triggered_by: ""
+      properties:
+        finished_at:
+          format: date-time
+          nullable: true
+          type: string
+        id:
+          minimum: 0
+          type: integer
+        outcome:
+          type: string
+        reason:
+          type: string
+        scheduled_for:
+          format: date-time
+          type: string
+        started_at:
+          format: date-time
+          type: string
+        triggered_by:
+          allOf:
+          - $ref: "#/components/schemas/UserRef"
+          nullable: true
+      required:
+      - finished_at
+      - id
+      - outcome
+      - reason
+      - scheduled_for
+      - started_at
+      - triggered_by
+      type: object
+    JobRunTargetInfo:
+      example:
+        position: 6
+        reason: reason
+        server_id: 0
+        server_name: server_name
+        state: state
+        steps:
+        - arguments:
+          - arguments
+          - arguments
+          exit_code: 5
+          finished_at: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          operation_log_id: 0
+          reason: reason
+          run_after_failure: true
+          service: service
+          started_at: 2000-01-23T04:56:07.000+00:00
+          state: state
+          type: type
+        - arguments:
+          - arguments
+          - arguments
+          exit_code: 5
+          finished_at: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          operation_log_id: 0
+          reason: reason
+          run_after_failure: true
+          service: service
+          started_at: 2000-01-23T04:56:07.000+00:00
+          state: state
+          type: type
+      properties:
+        position:
+          type: integer
+        reason:
+          type: string
+        server_id:
+          minimum: 0
+          type: integer
+        server_name:
+          type: string
+        state:
+          type: string
+        steps:
+          items:
+            $ref: "#/components/schemas/JobRunStepInfo"
+          type: array
+      required:
+      - position
+      - reason
+      - server_id
+      - server_name
+      - state
+      - steps
+      type: object
+    JobServerInfo:
+      example:
+        deleted: true
+        server_id: 0
+        server_name: server_name
+      properties:
+        deleted:
+          type: boolean
+        server_id:
+          minimum: 0
+          type: integer
+        server_name:
+          type: string
+      required:
+      - deleted
+      - server_id
+      - server_name
+      type: object
+    JobStatus:
+      example:
+        last_run: ""
+        name: name
+        next_run_at: 2000-01-23T04:56:07.000+00:00
+        paused: true
+        servers:
+        - servers
+        - servers
+        stack: stack
+      properties:
+        last_run:
+          allOf:
+          - $ref: "#/components/schemas/JobRunStatus"
+          nullable: true
+        name:
+          type: string
+        next_run_at:
+          format: date-time
+          nullable: true
+          type: string
+        paused:
+          type: boolean
+        servers:
+          items:
+            type: string
+          type: array
+        stack:
+          type: string
+      required:
+      - last_run
+      - name
+      - next_run_at
+      - paused
+      - servers
+      - stack
+      type: object
+    JobStepInfo:
+      example:
+        arguments:
+        - arguments
+        - arguments
+        run_after_failure: true
+        server_ids:
+        - 0
+        - 0
+        service: service
+        settle_seconds: 5
+        timeout_seconds: 2
+        type: type
+      properties:
+        arguments:
+          items:
+            type: string
+          type: array
+        run_after_failure:
+          type: boolean
+        server_ids:
+          items:
+            minimum: 0
+            type: integer
+          type: array
+        service:
+          type: string
+        settle_seconds:
+          type: integer
+        timeout_seconds:
+          type: integer
+        type:
+          type: string
+      required:
+      - arguments
+      - run_after_failure
+      - server_ids
+      - service
+      - settle_seconds
+      - timeout_seconds
+      - type
+      type: object
     ListCredentialsData:
       example:
         credentials:
@@ -12738,6 +14687,20 @@ components:
       required:
       - image
       type: object
+    NextRunsData:
+      example:
+        next_runs:
+        - 2000-01-23T04:56:07.000+00:00
+        - 2000-01-23T04:56:07.000+00:00
+      properties:
+        next_runs:
+          items:
+            format: date-time
+            type: string
+          type: array
+      required:
+      - next_runs
+      type: object
     OperationLog:
       example:
         command: command
@@ -13525,6 +15488,86 @@ components:
           type: array
       required:
       - rules
+      type: object
+    Report:
+      example:
+        generated_at: 2000-01-23T04:56:07.000+00:00
+        image_updates:
+        - containers: 0
+          server: server
+          stack: stack
+        - containers: 0
+          server: server
+          stack: stack
+        scheduled_jobs:
+        - last_run: ""
+          name: name
+          next_run_at: 2000-01-23T04:56:07.000+00:00
+          paused: true
+          servers:
+          - servers
+          - servers
+          stack: stack
+        - last_run: ""
+          name: name
+          next_run_at: 2000-01-23T04:56:07.000+00:00
+          paused: true
+          servers:
+          - servers
+          - servers
+          stack: stack
+        servers:
+          collected_at: 2000-01-23T04:56:07.000+00:00
+          servers:
+          - name: name
+            stacks:
+            - healthy: true
+              name: name
+            - healthy: true
+              name: name
+            state: state
+          - name: name
+            stacks:
+            - healthy: true
+              name: name
+            - healthy: true
+              name: name
+            state: state
+        vulnerabilities:
+        - critical: 6
+          high: 1
+          scanned_at: 2000-01-23T04:56:07.000+00:00
+          server: server
+          stack: stack
+        - critical: 6
+          high: 1
+          scanned_at: 2000-01-23T04:56:07.000+00:00
+          server: server
+          stack: stack
+      properties:
+        generated_at:
+          format: date-time
+          type: string
+        image_updates:
+          items:
+            $ref: "#/components/schemas/StackUpdateCount"
+          type: array
+        scheduled_jobs:
+          items:
+            $ref: "#/components/schemas/JobStatus"
+          type: array
+        servers:
+          $ref: "#/components/schemas/ServerSection"
+        vulnerabilities:
+          items:
+            $ref: "#/components/schemas/StackSeverityCounts"
+          type: array
+      required:
+      - generated_at
+      - image_updates
+      - scheduled_jobs
+      - servers
+      - vulnerabilities
       type: object
     ResourceLimits:
       properties:
@@ -14320,6 +16363,37 @@ components:
       - data
       - success
       type: object
+    Response_CreatedToken:
+      example:
+        data:
+          token:
+            created_at: 2000-01-23T04:56:07.000+00:00
+            created_by: created_by
+            id: 0
+            last_used_at: 2000-01-23T04:56:07.000+00:00
+            name: name
+            token_prefix: token_prefix
+          value: value
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/CreatedToken"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
     Response_DeleteAllResult:
       example:
         data:
@@ -14450,6 +16524,54 @@ components:
       - data
       - success
       type: object
+    Response_DeleteResponse3:
+      example:
+        data:
+          message: message
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/DeleteResponse3"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_DeleteResponse4:
+      example:
+        data:
+          message: message
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/DeleteResponse4"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
     Response_DeleteResult:
       example:
         data:
@@ -14463,6 +16585,136 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/DeleteResult"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_Delivery:
+      example:
+        data:
+          destination_id: 0
+          destination_name: destination_name
+          reason: reason
+          state: state
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/Delivery"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_DestinationInfo:
+      example:
+        data:
+        - created_at: 2000-01-23T04:56:07.000+00:00
+          email_addresses:
+          - email_addresses
+          - email_addresses
+          id: 0
+          kind: kind
+          name: name
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        - created_at: 2000-01-23T04:56:07.000+00:00
+          email_addresses:
+          - email_addresses
+          - email_addresses
+          id: 0
+          kind: kind
+          name: name
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/DestinationInfo"
+          type: array
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_DestinationInfo2:
+      example:
+        data:
+          created_at: 2000-01-23T04:56:07.000+00:00
+          email_addresses:
+          - email_addresses
+          - email_addresses
+          id: 0
+          kind: kind
+          name: name
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/DestinationInfo"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_DestinationOption:
+      example:
+        data:
+        - id: 0
+          kind: kind
+          name: name
+        - id: 0
+          kind: kind
+          name: name
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/DestinationOption"
+          type: array
         error:
           allOf:
           - $ref: "#/components/schemas/Error"
@@ -15606,6 +17858,401 @@ components:
       - data
       - success
       type: object
+    Response_JobInfo:
+      example:
+        data:
+        - can_edit: true
+          can_operate: true
+          created_at: 2000-01-23T04:56:07.000+00:00
+          cron_expression: cron_expression
+          destinations:
+          - id: 0
+            kind: kind
+            name: name
+          - id: 0
+            kind: kind
+            name: name
+          id: 0
+          last_run: ""
+          name: name
+          next_runs:
+          - 2000-01-23T04:56:07.000+00:00
+          - 2000-01-23T04:56:07.000+00:00
+          notify_on: notify_on
+          owner:
+            id: 0
+            username: username
+          paused_at: 2000-01-23T04:56:07.000+00:00
+          paused_by: ""
+          paused_reason: paused_reason
+          servers:
+          - deleted: true
+            server_id: 0
+            server_name: server_name
+          - deleted: true
+            server_id: 0
+            server_name: server_name
+          stack_name: stack_name
+          steps:
+          - arguments:
+            - arguments
+            - arguments
+            run_after_failure: true
+            server_ids:
+            - 0
+            - 0
+            service: service
+            settle_seconds: 5
+            timeout_seconds: 2
+            type: type
+          - arguments:
+            - arguments
+            - arguments
+            run_after_failure: true
+            server_ids:
+            - 0
+            - 0
+            service: service
+            settle_seconds: 5
+            timeout_seconds: 2
+            type: type
+          timezone: timezone
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          window_end: window_end
+        - can_edit: true
+          can_operate: true
+          created_at: 2000-01-23T04:56:07.000+00:00
+          cron_expression: cron_expression
+          destinations:
+          - id: 0
+            kind: kind
+            name: name
+          - id: 0
+            kind: kind
+            name: name
+          id: 0
+          last_run: ""
+          name: name
+          next_runs:
+          - 2000-01-23T04:56:07.000+00:00
+          - 2000-01-23T04:56:07.000+00:00
+          notify_on: notify_on
+          owner:
+            id: 0
+            username: username
+          paused_at: 2000-01-23T04:56:07.000+00:00
+          paused_by: ""
+          paused_reason: paused_reason
+          servers:
+          - deleted: true
+            server_id: 0
+            server_name: server_name
+          - deleted: true
+            server_id: 0
+            server_name: server_name
+          stack_name: stack_name
+          steps:
+          - arguments:
+            - arguments
+            - arguments
+            run_after_failure: true
+            server_ids:
+            - 0
+            - 0
+            service: service
+            settle_seconds: 5
+            timeout_seconds: 2
+            type: type
+          - arguments:
+            - arguments
+            - arguments
+            run_after_failure: true
+            server_ids:
+            - 0
+            - 0
+            service: service
+            settle_seconds: 5
+            timeout_seconds: 2
+            type: type
+          timezone: timezone
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          window_end: window_end
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/JobInfo"
+          type: array
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_JobInfo2:
+      example:
+        data:
+          can_edit: true
+          can_operate: true
+          created_at: 2000-01-23T04:56:07.000+00:00
+          cron_expression: cron_expression
+          destinations:
+          - id: 0
+            kind: kind
+            name: name
+          - id: 0
+            kind: kind
+            name: name
+          id: 0
+          last_run: ""
+          name: name
+          next_runs:
+          - 2000-01-23T04:56:07.000+00:00
+          - 2000-01-23T04:56:07.000+00:00
+          notify_on: notify_on
+          owner:
+            id: 0
+            username: username
+          paused_at: 2000-01-23T04:56:07.000+00:00
+          paused_by: ""
+          paused_reason: paused_reason
+          servers:
+          - deleted: true
+            server_id: 0
+            server_name: server_name
+          - deleted: true
+            server_id: 0
+            server_name: server_name
+          stack_name: stack_name
+          steps:
+          - arguments:
+            - arguments
+            - arguments
+            run_after_failure: true
+            server_ids:
+            - 0
+            - 0
+            service: service
+            settle_seconds: 5
+            timeout_seconds: 2
+            type: type
+          - arguments:
+            - arguments
+            - arguments
+            run_after_failure: true
+            server_ids:
+            - 0
+            - 0
+            service: service
+            settle_seconds: 5
+            timeout_seconds: 2
+            type: type
+          timezone: timezone
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          window_end: window_end
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/JobInfo"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_JobRunDetail:
+      example:
+        data:
+          finished_at: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          notifications:
+          - destination_name: destination_name
+            reason: reason
+            sent_at: 2000-01-23T04:56:07.000+00:00
+            state: state
+          - destination_name: destination_name
+            reason: reason
+            sent_at: 2000-01-23T04:56:07.000+00:00
+            state: state
+          outcome: outcome
+          reason: reason
+          scheduled_for: 2000-01-23T04:56:07.000+00:00
+          started_at: 2000-01-23T04:56:07.000+00:00
+          targets:
+          - position: 6
+            reason: reason
+            server_id: 0
+            server_name: server_name
+            state: state
+            steps:
+            - arguments:
+              - arguments
+              - arguments
+              exit_code: 5
+              finished_at: 2000-01-23T04:56:07.000+00:00
+              id: 0
+              operation_log_id: 0
+              reason: reason
+              run_after_failure: true
+              service: service
+              started_at: 2000-01-23T04:56:07.000+00:00
+              state: state
+              type: type
+            - arguments:
+              - arguments
+              - arguments
+              exit_code: 5
+              finished_at: 2000-01-23T04:56:07.000+00:00
+              id: 0
+              operation_log_id: 0
+              reason: reason
+              run_after_failure: true
+              service: service
+              started_at: 2000-01-23T04:56:07.000+00:00
+              state: state
+              type: type
+          - position: 6
+            reason: reason
+            server_id: 0
+            server_name: server_name
+            state: state
+            steps:
+            - arguments:
+              - arguments
+              - arguments
+              exit_code: 5
+              finished_at: 2000-01-23T04:56:07.000+00:00
+              id: 0
+              operation_log_id: 0
+              reason: reason
+              run_after_failure: true
+              service: service
+              started_at: 2000-01-23T04:56:07.000+00:00
+              state: state
+              type: type
+            - arguments:
+              - arguments
+              - arguments
+              exit_code: 5
+              finished_at: 2000-01-23T04:56:07.000+00:00
+              id: 0
+              operation_log_id: 0
+              reason: reason
+              run_after_failure: true
+              service: service
+              started_at: 2000-01-23T04:56:07.000+00:00
+              state: state
+              type: type
+          triggered_by: ""
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/JobRunDetail"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_JobRunSummary:
+      example:
+        data:
+          finished_at: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          outcome: outcome
+          reason: reason
+          scheduled_for: 2000-01-23T04:56:07.000+00:00
+          started_at: 2000-01-23T04:56:07.000+00:00
+          triggered_by: ""
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/JobRunSummary"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_JobRunSummary2:
+      example:
+        data:
+        - finished_at: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          outcome: outcome
+          reason: reason
+          scheduled_for: 2000-01-23T04:56:07.000+00:00
+          started_at: 2000-01-23T04:56:07.000+00:00
+          triggered_by: ""
+        - finished_at: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          outcome: outcome
+          reason: reason
+          scheduled_for: 2000-01-23T04:56:07.000+00:00
+          started_at: 2000-01-23T04:56:07.000+00:00
+          triggered_by: ""
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/JobRunSummary"
+          type: array
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
     Response_ListCredentialsData:
       example:
         data:
@@ -16316,6 +18963,32 @@ components:
       - data
       - success
       type: object
+    Response_NextRunsData:
+      example:
+        data:
+          next_runs:
+          - 2000-01-23T04:56:07.000+00:00
+          - 2000-01-23T04:56:07.000+00:00
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/NextRunsData"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
     Response_OperationLogDetailData:
       example:
         data:
@@ -16727,6 +19400,106 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/RebuildResult"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_Report:
+      example:
+        data:
+          generated_at: 2000-01-23T04:56:07.000+00:00
+          image_updates:
+          - containers: 0
+            server: server
+            stack: stack
+          - containers: 0
+            server: server
+            stack: stack
+          scheduled_jobs:
+          - last_run: ""
+            name: name
+            next_run_at: 2000-01-23T04:56:07.000+00:00
+            paused: true
+            servers:
+            - servers
+            - servers
+            stack: stack
+          - last_run: ""
+            name: name
+            next_run_at: 2000-01-23T04:56:07.000+00:00
+            paused: true
+            servers:
+            - servers
+            - servers
+            stack: stack
+          servers:
+            collected_at: 2000-01-23T04:56:07.000+00:00
+            servers:
+            - name: name
+              stacks:
+              - healthy: true
+                name: name
+              - healthy: true
+                name: name
+              state: state
+            - name: name
+              stacks:
+              - healthy: true
+                name: name
+              - healthy: true
+                name: name
+              state: state
+          vulnerabilities:
+          - critical: 6
+            high: 1
+            scanned_at: 2000-01-23T04:56:07.000+00:00
+            server: server
+            stack: stack
+          - critical: 6
+            high: 1
+            scanned_at: 2000-01-23T04:56:07.000+00:00
+            server: server
+            stack: stack
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/Report"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
+    Response_RevokeResponse:
+      example:
+        data:
+          message: message
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/RevokeResponse"
         error:
           allOf:
           - $ref: "#/components/schemas/Error"
@@ -18348,6 +21121,43 @@ components:
       - data
       - success
       type: object
+    Response_TokenList:
+      example:
+        data:
+          enabled: true
+          tokens:
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            created_by: created_by
+            id: 0
+            last_used_at: 2000-01-23T04:56:07.000+00:00
+            name: name
+            token_prefix: token_prefix
+          - created_at: 2000-01-23T04:56:07.000+00:00
+            created_by: created_by
+            id: 0
+            last_used_at: 2000-01-23T04:56:07.000+00:00
+            name: name
+            token_prefix: token_prefix
+        error: ""
+        meta: ""
+        success: true
+      properties:
+        data:
+          $ref: "#/components/schemas/TokenList"
+        error:
+          allOf:
+          - $ref: "#/components/schemas/Error"
+          nullable: true
+        meta:
+          allOf:
+          - $ref: "#/components/schemas/Meta"
+          nullable: true
+        success:
+          type: boolean
+      required:
+      - data
+      - success
+      type: object
     Response_UpdateComposeResponse:
       example:
         data:
@@ -18479,6 +21289,15 @@ components:
           type: string
       type: object
     RevokeAllOtherSessionsRequest:
+      type: object
+    RevokeResponse:
+      example:
+        message: message
+      properties:
+        message:
+          type: string
+      required:
+      - message
       type: object
     RevokeRoleRequest:
       example:
@@ -18686,6 +21505,28 @@ components:
       - stack_name
       - started_at
       - status
+      type: object
+    RunNotificationInfo:
+      example:
+        destination_name: destination_name
+        reason: reason
+        sent_at: 2000-01-23T04:56:07.000+00:00
+        state: state
+      properties:
+        destination_name:
+          type: string
+        reason:
+          type: string
+        sent_at:
+          format: date-time
+          type: string
+        state:
+          type: string
+      required:
+      - destination_name
+      - reason
+      - sent_at
+      - state
       type: object
     RunSummary:
       example:
@@ -19653,6 +22494,36 @@ components:
       - ceiling
       - stacks
       type: object
+    ServerSection:
+      example:
+        collected_at: 2000-01-23T04:56:07.000+00:00
+        servers:
+        - name: name
+          stacks:
+          - healthy: true
+            name: name
+          - healthy: true
+            name: name
+          state: state
+        - name: name
+          stacks:
+          - healthy: true
+            name: name
+          - healthy: true
+            name: name
+          state: state
+      properties:
+        collected_at:
+          format: date-time
+          type: string
+        servers:
+          items:
+            $ref: "#/components/schemas/ServerStatus"
+          type: array
+      required:
+      - collected_at
+      - servers
+      type: object
     ServerStatisticsData:
       example:
         statistics:
@@ -19664,6 +22535,29 @@ components:
           $ref: "#/components/schemas/StackStatistics"
       required:
       - statistics
+      type: object
+    ServerStatus:
+      example:
+        name: name
+        stacks:
+        - healthy: true
+          name: name
+        - healthy: true
+          name: name
+        state: state
+      properties:
+        name:
+          type: string
+        stacks:
+          items:
+            $ref: "#/components/schemas/StackStatus2"
+          type: array
+        state:
+          type: string
+      required:
+      - name
+      - stacks
+      - state
       type: object
     ServerUpdateRequest:
       example:
@@ -20582,6 +23476,32 @@ components:
       required:
       - permissions
       type: object
+    StackSeverityCounts:
+      example:
+        critical: 6
+        high: 1
+        scanned_at: 2000-01-23T04:56:07.000+00:00
+        server: server
+        stack: stack
+      properties:
+        critical:
+          type: integer
+        high:
+          type: integer
+        scanned_at:
+          format: date-time
+          type: string
+        server:
+          type: string
+        stack:
+          type: string
+      required:
+      - critical
+      - high
+      - scanned_at
+      - server
+      - stack
+      type: object
     StackStatistics:
       example:
         healthy_stacks: 0
@@ -20778,6 +23698,19 @@ components:
       - name
       - violations
       type: object
+    StackStatus2:
+      example:
+        healthy: true
+        name: name
+      properties:
+        healthy:
+          type: boolean
+        name:
+          type: string
+      required:
+      - healthy
+      - name
+      type: object
     StackStatusEvent:
       properties:
         running:
@@ -20805,6 +23738,23 @@ components:
       - stopped
       - timestamp
       - type
+      type: object
+    StackUpdateCount:
+      example:
+        containers: 0
+        server: server
+        stack: stack
+      properties:
+        containers:
+          type: integer
+        server:
+          type: string
+        stack:
+          type: string
+      required:
+      - containers
+      - server
+      - stack
       type: object
     StackVolumesData:
       example:
@@ -21175,6 +24125,43 @@ components:
       - grants
       - violations
       type: object
+    StepRequest:
+      example:
+        arguments:
+        - arguments
+        - arguments
+        run_after_failure: true
+        server_ids:
+        - 0
+        - 0
+        service: service
+        settle_seconds: 5
+        timeout_seconds: 5
+        type: type
+      properties:
+        arguments:
+          items:
+            type: string
+          type: array
+        run_after_failure:
+          type: boolean
+        server_ids:
+          items:
+            minimum: 0
+            type: integer
+          type: array
+        service:
+          type: string
+        settle_seconds:
+          type: integer
+        timeout_seconds:
+          type: integer
+        type:
+          type: string
+      required:
+      - run_after_failure
+      - type
+      type: object
     StreamMessage:
       example:
         data: data
@@ -21430,6 +24417,66 @@ components:
       - session_id
       - type
       type: object
+    TokenInfo:
+      example:
+        created_at: 2000-01-23T04:56:07.000+00:00
+        created_by: created_by
+        id: 0
+        last_used_at: 2000-01-23T04:56:07.000+00:00
+        name: name
+        token_prefix: token_prefix
+      properties:
+        created_at:
+          format: date-time
+          type: string
+        created_by:
+          type: string
+        id:
+          minimum: 0
+          type: integer
+        last_used_at:
+          format: date-time
+          nullable: true
+          type: string
+        name:
+          type: string
+        token_prefix:
+          type: string
+      required:
+      - created_at
+      - created_by
+      - id
+      - last_used_at
+      - name
+      - token_prefix
+      type: object
+    TokenList:
+      example:
+        enabled: true
+        tokens:
+        - created_at: 2000-01-23T04:56:07.000+00:00
+          created_by: created_by
+          id: 0
+          last_used_at: 2000-01-23T04:56:07.000+00:00
+          name: name
+          token_prefix: token_prefix
+        - created_at: 2000-01-23T04:56:07.000+00:00
+          created_by: created_by
+          id: 0
+          last_used_at: 2000-01-23T04:56:07.000+00:00
+          name: name
+          token_prefix: token_prefix
+      properties:
+        enabled:
+          type: boolean
+        tokens:
+          items:
+            $ref: "#/components/schemas/TokenInfo"
+          type: array
+      required:
+      - enabled
+      - tokens
+      type: object
     UpdateComposeRequest:
       example:
         changes:
@@ -21678,6 +24725,20 @@ components:
       - id
       - totp_enabled
       - updated_at
+      - username
+      type: object
+    UserRef:
+      example:
+        id: 0
+        username: username
+      properties:
+        id:
+          minimum: 0
+          type: integer
+        username:
+          type: string
+      required:
+      - id
       - username
       type: object
     VersionData:

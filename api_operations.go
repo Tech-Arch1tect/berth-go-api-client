@@ -44,7 +44,7 @@ func (r ApiApiV1ServersServeridStacksStacknameOperationsPostRequest) Execute() (
 /*
 ApiV1ServersServeridStacksStacknameOperationsPost Start a stack operation
 
-Starts a Docker Compose operation against the specified stack and returns its operation ID.
+Starts a Docker Compose operation against the specified stack and returns its operation ID. The exec command is refused with 400: commands in containers run through the terminal or a scheduled job.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param serverid Server ID
