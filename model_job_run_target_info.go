@@ -25,6 +25,7 @@ type JobRunTargetInfo struct {
 	Reason string `json:"reason"`
 	ServerId int32 `json:"server_id"`
 	ServerName string `json:"server_name"`
+	StackName string `json:"stack_name"`
 	State string `json:"state"`
 	Steps []JobRunStepInfo `json:"steps"`
 }
@@ -35,12 +36,13 @@ type _JobRunTargetInfo JobRunTargetInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJobRunTargetInfo(position int32, reason string, serverId int32, serverName string, state string, steps []JobRunStepInfo) *JobRunTargetInfo {
+func NewJobRunTargetInfo(position int32, reason string, serverId int32, serverName string, stackName string, state string, steps []JobRunStepInfo) *JobRunTargetInfo {
 	this := JobRunTargetInfo{}
 	this.Position = position
 	this.Reason = reason
 	this.ServerId = serverId
 	this.ServerName = serverName
+	this.StackName = stackName
 	this.State = state
 	this.Steps = steps
 	return &this
@@ -150,6 +152,30 @@ func (o *JobRunTargetInfo) SetServerName(v string) {
 	o.ServerName = v
 }
 
+// GetStackName returns the StackName field value
+func (o *JobRunTargetInfo) GetStackName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StackName
+}
+
+// GetStackNameOk returns a tuple with the StackName field value
+// and a boolean to check if the value has been set.
+func (o *JobRunTargetInfo) GetStackNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.StackName, true
+}
+
+// SetStackName sets field value
+func (o *JobRunTargetInfo) SetStackName(v string) {
+	o.StackName = v
+}
+
 // GetState returns the State field value
 func (o *JobRunTargetInfo) GetState() string {
 	if o == nil {
@@ -212,6 +238,7 @@ func (o JobRunTargetInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["reason"] = o.Reason
 	toSerialize["server_id"] = o.ServerId
 	toSerialize["server_name"] = o.ServerName
+	toSerialize["stack_name"] = o.StackName
 	toSerialize["state"] = o.State
 	toSerialize["steps"] = o.Steps
 	return toSerialize, nil
@@ -226,6 +253,7 @@ func (o *JobRunTargetInfo) UnmarshalJSON(data []byte) (err error) {
 		"reason",
 		"server_id",
 		"server_name",
+		"stack_name",
 		"state",
 		"steps",
 	}

@@ -25,9 +25,7 @@ type JobRequest struct {
 	DestinationIds []int32 `json:"destination_ids"`
 	Name string `json:"name"`
 	NotifyOn string `json:"notify_on"`
-	ServerIds []int32 `json:"server_ids"`
-	StackName string `json:"stack_name"`
-	Steps []StepRequest `json:"steps"`
+	Targets []TargetRequest `json:"targets"`
 	Timezone string `json:"timezone"`
 	WindowEnd string `json:"window_end"`
 }
@@ -38,15 +36,13 @@ type _JobRequest JobRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJobRequest(cronExpression string, destinationIds []int32, name string, notifyOn string, serverIds []int32, stackName string, steps []StepRequest, timezone string, windowEnd string) *JobRequest {
+func NewJobRequest(cronExpression string, destinationIds []int32, name string, notifyOn string, targets []TargetRequest, timezone string, windowEnd string) *JobRequest {
 	this := JobRequest{}
 	this.CronExpression = cronExpression
 	this.DestinationIds = destinationIds
 	this.Name = name
 	this.NotifyOn = notifyOn
-	this.ServerIds = serverIds
-	this.StackName = stackName
-	this.Steps = steps
+	this.Targets = targets
 	this.Timezone = timezone
 	this.WindowEnd = windowEnd
 	return &this
@@ -156,76 +152,28 @@ func (o *JobRequest) SetNotifyOn(v string) {
 	o.NotifyOn = v
 }
 
-// GetServerIds returns the ServerIds field value
-func (o *JobRequest) GetServerIds() []int32 {
+// GetTargets returns the Targets field value
+func (o *JobRequest) GetTargets() []TargetRequest {
 	if o == nil {
-		var ret []int32
+		var ret []TargetRequest
 		return ret
 	}
 
-	return o.ServerIds
+	return o.Targets
 }
 
-// GetServerIdsOk returns a tuple with the ServerIds field value
+// GetTargetsOk returns a tuple with the Targets field value
 // and a boolean to check if the value has been set.
-func (o *JobRequest) GetServerIdsOk() ([]int32, bool) {
+func (o *JobRequest) GetTargetsOk() ([]TargetRequest, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.ServerIds, true
+	return o.Targets, true
 }
 
-// SetServerIds sets field value
-func (o *JobRequest) SetServerIds(v []int32) {
-	o.ServerIds = v
-}
-
-// GetStackName returns the StackName field value
-func (o *JobRequest) GetStackName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.StackName
-}
-
-// GetStackNameOk returns a tuple with the StackName field value
-// and a boolean to check if the value has been set.
-func (o *JobRequest) GetStackNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.StackName, true
-}
-
-// SetStackName sets field value
-func (o *JobRequest) SetStackName(v string) {
-	o.StackName = v
-}
-
-// GetSteps returns the Steps field value
-func (o *JobRequest) GetSteps() []StepRequest {
-	if o == nil {
-		var ret []StepRequest
-		return ret
-	}
-
-	return o.Steps
-}
-
-// GetStepsOk returns a tuple with the Steps field value
-// and a boolean to check if the value has been set.
-func (o *JobRequest) GetStepsOk() ([]StepRequest, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Steps, true
-}
-
-// SetSteps sets field value
-func (o *JobRequest) SetSteps(v []StepRequest) {
-	o.Steps = v
+// SetTargets sets field value
+func (o *JobRequest) SetTargets(v []TargetRequest) {
+	o.Targets = v
 }
 
 // GetTimezone returns the Timezone field value
@@ -290,9 +238,7 @@ func (o JobRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["destination_ids"] = o.DestinationIds
 	toSerialize["name"] = o.Name
 	toSerialize["notify_on"] = o.NotifyOn
-	toSerialize["server_ids"] = o.ServerIds
-	toSerialize["stack_name"] = o.StackName
-	toSerialize["steps"] = o.Steps
+	toSerialize["targets"] = o.Targets
 	toSerialize["timezone"] = o.Timezone
 	toSerialize["window_end"] = o.WindowEnd
 	return toSerialize, nil
@@ -307,9 +253,7 @@ func (o *JobRequest) UnmarshalJSON(data []byte) (err error) {
 		"destination_ids",
 		"name",
 		"notify_on",
-		"server_ids",
-		"stack_name",
-		"steps",
+		"targets",
 		"timezone",
 		"window_end",
 	}

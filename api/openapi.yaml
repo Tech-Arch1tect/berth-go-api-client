@@ -4038,7 +4038,7 @@ paths:
     get:
       description: "Lists the scheduled jobs the caller can see: their own jobs, every\
         \ job for an administrator, and jobs where the caller holds schedules.manage\
-        \ on the stack on every server of the job. API keys cannot use this route."
+        \ on the stack of every target of the job. API keys cannot use this route."
       responses:
         "200":
           content:
@@ -4071,23 +4071,27 @@ paths:
       tags:
       - schedules
     post:
-      description: "Creates a job, owned by the caller, that runs its steps on one\
-        \ stack on each listed server in order and stops at the first server that\
-        \ fails. Steps are pull, up, backup, command (run in a service container with\
-        \ docker compose exec, arguments passed unchanged) and wait_healthy; each\
-        \ step can be limited to some of the job's servers, and a step with run_after_failure\
-        \ also runs after an earlier step on the same server failed. Without steps\
-        \ the job pulls, runs up and waits for the stack to be healthy. The caller\
-        \ needs schedules.manage and stacks.read on the stack on every listed server,\
-        \ plus stacks.manage where a pull, up or command step runs and backups.manage\
-        \ where a backup step runs. Each run checks these permissions again. API keys\
-        \ cannot use this route."
+      description: "Creates a job, owned by the caller, with an ordered list of targets.\
+        \ Each target is a stack on a server with its own steps, and targets run one\
+        \ at a time in order. When a target fails the run stops, unless that target\
+        \ has continue_on_failure, in which case the remaining targets still run and\
+        \ the run is reported as failed. Steps are pull, up, compose (docker compose\
+        \ up, down, start, stop, restart or pull with optional services and options;\
+        \ down cannot remove volumes), backup, command (run in one service container\
+        \ with docker compose exec, arguments passed unchanged) and wait_healthy (optionally\
+        \ limited to some services); a step with run_after_failure also runs after\
+        \ an earlier step of the same target failed. The same server and stack can\
+        \ appear in more than one target. The caller needs schedules.manage and stacks.read\
+        \ on the stack of every target, plus stacks.manage for targets with a pull,\
+        \ up, compose or command step and backups.manage for targets with a backup\
+        \ step. Each run checks these permissions again. API keys cannot use this\
+        \ route."
       requestBody:
         content:
           application/json:
             schema:
               $ref: "#/components/schemas/JobRequest"
-        description: Job settings; server_ids gives the rollout order
+        description: Job settings; targets run in the order given
         required: true
       responses:
         "201":
@@ -4113,7 +4117,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
-          description: "Missing permissions on a listed server, or called with an\
+          description: "Missing permissions on a target's stack, or called with an\
             \ API key"
         "500":
           content:
@@ -4299,10 +4303,10 @@ paths:
       tags:
       - schedules
     put:
-      description: "Replaces the job's settings and steps; at least one step is required.\
-        \ Only the owner or an administrator can change a job, and the caller needs\
-        \ the same permissions as for creating it. The owner does not change. A paused\
-        \ job stays paused. API keys cannot use this route."
+      description: "Replaces the job's settings and targets; every target needs at\
+        \ least one step. Only the owner or an administrator can change a job, and\
+        \ the caller needs the same permissions as for creating it. The owner does\
+        \ not change. A paused job stays paused. API keys cannot use this route."
       parameters:
       - description: Job ID
         explode: false
@@ -4317,7 +4321,7 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/JobRequest"
-        description: Job settings; server_ids gives the rollout order
+        description: Job settings; targets run in the order given
         required: true
       responses:
         "200":
@@ -4344,7 +4348,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
           description: "Not the owner or an administrator, missing permissions on\
-            \ a listed server, or called with an API key"
+            \ a target's stack, or called with an API key"
         "404":
           content:
             application/json:
@@ -4366,7 +4370,7 @@ paths:
   /api/v1/schedules/{id}/pause:
     post:
       description: Stops future runs and records who paused the job. A run in progress
-        stops before its next server. Anyone who can see the job can pause it. API
+        stops before its next target. Anyone who can see the job can pause it. API
         keys cannot use this route.
       parameters:
       - description: Job ID
@@ -4459,7 +4463,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
-          description: "Missing permissions on a server of the job, or called with\
+          description: "Missing permissions on a target of the job, or called with\
             \ an API key"
         "404":
           content:
@@ -4559,7 +4563,7 @@ paths:
     post:
       description: "Starts a run straight away, also for a paused job, and returns\
         \ it while it continues in the background. The run uses the caller's permissions,\
-        \ checked again before each server, and its operations are recorded under\
+        \ checked again before each target, and its operations are recorded under\
         \ the caller. It ignores the window end and does not change the next scheduled\
         \ run. Only an administrator, or a caller with the permissions needed to create\
         \ the job, can start one; the job's can_operate field says whether the caller\
@@ -4597,7 +4601,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Response_Empty"
-          description: "Missing permissions on a server of the job, or called with\
+          description: "Missing permissions on a target of the job, or called with\
             \ an API key"
         "404":
           content:
@@ -4625,7 +4629,7 @@ paths:
       - schedules
   /api/v1/schedules/{id}/runs/{runid}:
     get:
-      description: "Returns one run of a visible job with the result for each server\
+      description: "Returns one run of a visible job with the result for each target\
         \ and each step, including the exit code and operation log ID of steps that\
         \ ran an operation. API keys cannot use this route."
       parameters:
@@ -13245,37 +13249,63 @@ components:
         paused_at: 2000-01-23T04:56:07.000+00:00
         paused_by: ""
         paused_reason: paused_reason
-        servers:
-        - deleted: true
+        targets:
+        - continue_on_failure: true
+          server_deleted: true
           server_id: 0
           server_name: server_name
-        - deleted: true
+          stack_name: stack_name
+          steps:
+          - arguments:
+            - arguments
+            - arguments
+            operation: operation
+            run_after_failure: true
+            services:
+            - services
+            - services
+            settle_seconds: 5
+            timeout_seconds: 5
+            type: type
+          - arguments:
+            - arguments
+            - arguments
+            operation: operation
+            run_after_failure: true
+            services:
+            - services
+            - services
+            settle_seconds: 5
+            timeout_seconds: 5
+            type: type
+        - continue_on_failure: true
+          server_deleted: true
           server_id: 0
           server_name: server_name
-        stack_name: stack_name
-        steps:
-        - arguments:
-          - arguments
-          - arguments
-          run_after_failure: true
-          server_ids:
-          - 0
-          - 0
-          service: service
-          settle_seconds: 5
-          timeout_seconds: 2
-          type: type
-        - arguments:
-          - arguments
-          - arguments
-          run_after_failure: true
-          server_ids:
-          - 0
-          - 0
-          service: service
-          settle_seconds: 5
-          timeout_seconds: 2
-          type: type
+          stack_name: stack_name
+          steps:
+          - arguments:
+            - arguments
+            - arguments
+            operation: operation
+            run_after_failure: true
+            services:
+            - services
+            - services
+            settle_seconds: 5
+            timeout_seconds: 5
+            type: type
+          - arguments:
+            - arguments
+            - arguments
+            operation: operation
+            run_after_failure: true
+            services:
+            - services
+            - services
+            settle_seconds: 5
+            timeout_seconds: 5
+            type: type
         timezone: timezone
         updated_at: 2000-01-23T04:56:07.000+00:00
         window_end: window_end
@@ -13321,15 +13351,9 @@ components:
           nullable: true
         paused_reason:
           type: string
-        servers:
+        targets:
           items:
-            $ref: "#/components/schemas/JobServerInfo"
-          type: array
-        stack_name:
-          type: string
-        steps:
-          items:
-            $ref: "#/components/schemas/JobStepInfo"
+            $ref: "#/components/schemas/JobTargetInfo"
           type: array
         timezone:
           type: string
@@ -13353,9 +13377,7 @@ components:
       - paused_at
       - paused_by
       - paused_reason
-      - servers
-      - stack_name
-      - steps
+      - targets
       - timezone
       - updated_at
       - window_end
@@ -13368,33 +13390,59 @@ components:
         - 0
         name: name
         notify_on: notify_on
-        server_ids:
-        - 0
-        - 0
-        stack_name: stack_name
-        steps:
-        - arguments:
-          - arguments
-          - arguments
-          run_after_failure: true
-          server_ids:
-          - 0
-          - 0
-          service: service
-          settle_seconds: 5
-          timeout_seconds: 5
-          type: type
-        - arguments:
-          - arguments
-          - arguments
-          run_after_failure: true
-          server_ids:
-          - 0
-          - 0
-          service: service
-          settle_seconds: 5
-          timeout_seconds: 5
-          type: type
+        targets:
+        - continue_on_failure: true
+          server_id: 0
+          stack_name: stack_name
+          steps:
+          - arguments:
+            - arguments
+            - arguments
+            operation: operation
+            run_after_failure: true
+            services:
+            - services
+            - services
+            settle_seconds: 1
+            timeout_seconds: 5
+            type: type
+          - arguments:
+            - arguments
+            - arguments
+            operation: operation
+            run_after_failure: true
+            services:
+            - services
+            - services
+            settle_seconds: 1
+            timeout_seconds: 5
+            type: type
+        - continue_on_failure: true
+          server_id: 0
+          stack_name: stack_name
+          steps:
+          - arguments:
+            - arguments
+            - arguments
+            operation: operation
+            run_after_failure: true
+            services:
+            - services
+            - services
+            settle_seconds: 1
+            timeout_seconds: 5
+            type: type
+          - arguments:
+            - arguments
+            - arguments
+            operation: operation
+            run_after_failure: true
+            services:
+            - services
+            - services
+            settle_seconds: 1
+            timeout_seconds: 5
+            type: type
         timezone: timezone
         window_end: window_end
       properties:
@@ -13409,16 +13457,9 @@ components:
           type: string
         notify_on:
           type: string
-        server_ids:
+        targets:
           items:
-            minimum: 0
-            type: integer
-          type: array
-        stack_name:
-          type: string
-        steps:
-          items:
-            $ref: "#/components/schemas/StepRequest"
+            $ref: "#/components/schemas/TargetRequest"
           type: array
         timezone:
           type: string
@@ -13429,9 +13470,7 @@ components:
       - destination_ids
       - name
       - notify_on
-      - server_ids
-      - stack_name
-      - steps
+      - targets
       - timezone
       - window_end
       type: object
@@ -13457,6 +13496,7 @@ components:
           reason: reason
           server_id: 0
           server_name: server_name
+          stack_name: stack_name
           state: state
           steps:
           - arguments:
@@ -13465,10 +13505,13 @@ components:
             exit_code: 5
             finished_at: 2000-01-23T04:56:07.000+00:00
             id: 0
+            operation: operation
             operation_log_id: 0
             reason: reason
             run_after_failure: true
-            service: service
+            services:
+            - services
+            - services
             started_at: 2000-01-23T04:56:07.000+00:00
             state: state
             type: type
@@ -13478,10 +13521,13 @@ components:
             exit_code: 5
             finished_at: 2000-01-23T04:56:07.000+00:00
             id: 0
+            operation: operation
             operation_log_id: 0
             reason: reason
             run_after_failure: true
-            service: service
+            services:
+            - services
+            - services
             started_at: 2000-01-23T04:56:07.000+00:00
             state: state
             type: type
@@ -13489,6 +13535,7 @@ components:
           reason: reason
           server_id: 0
           server_name: server_name
+          stack_name: stack_name
           state: state
           steps:
           - arguments:
@@ -13497,10 +13544,13 @@ components:
             exit_code: 5
             finished_at: 2000-01-23T04:56:07.000+00:00
             id: 0
+            operation: operation
             operation_log_id: 0
             reason: reason
             run_after_failure: true
-            service: service
+            services:
+            - services
+            - services
             started_at: 2000-01-23T04:56:07.000+00:00
             state: state
             type: type
@@ -13510,10 +13560,13 @@ components:
             exit_code: 5
             finished_at: 2000-01-23T04:56:07.000+00:00
             id: 0
+            operation: operation
             operation_log_id: 0
             reason: reason
             run_after_failure: true
-            service: service
+            services:
+            - services
+            - services
             started_at: 2000-01-23T04:56:07.000+00:00
             state: state
             type: type
@@ -13583,10 +13636,13 @@ components:
         exit_code: 5
         finished_at: 2000-01-23T04:56:07.000+00:00
         id: 0
+        operation: operation
         operation_log_id: 0
         reason: reason
         run_after_failure: true
-        service: service
+        services:
+        - services
+        - services
         started_at: 2000-01-23T04:56:07.000+00:00
         state: state
         type: type
@@ -13605,6 +13661,8 @@ components:
         id:
           minimum: 0
           type: integer
+        operation:
+          type: string
         operation_log_id:
           minimum: 0
           nullable: true
@@ -13613,8 +13671,10 @@ components:
           type: string
         run_after_failure:
           type: boolean
-        service:
-          type: string
+        services:
+          items:
+            type: string
+          type: array
         started_at:
           format: date-time
           nullable: true
@@ -13628,10 +13688,11 @@ components:
       - exit_code
       - finished_at
       - id
+      - operation
       - operation_log_id
       - reason
       - run_after_failure
-      - service
+      - services
       - started_at
       - state
       - type
@@ -13682,6 +13743,7 @@ components:
         reason: reason
         server_id: 0
         server_name: server_name
+        stack_name: stack_name
         state: state
         steps:
         - arguments:
@@ -13690,10 +13752,13 @@ components:
           exit_code: 5
           finished_at: 2000-01-23T04:56:07.000+00:00
           id: 0
+          operation: operation
           operation_log_id: 0
           reason: reason
           run_after_failure: true
-          service: service
+          services:
+          - services
+          - services
           started_at: 2000-01-23T04:56:07.000+00:00
           state: state
           type: type
@@ -13703,10 +13768,13 @@ components:
           exit_code: 5
           finished_at: 2000-01-23T04:56:07.000+00:00
           id: 0
+          operation: operation
           operation_log_id: 0
           reason: reason
           run_after_failure: true
-          service: service
+          services:
+          - services
+          - services
           started_at: 2000-01-23T04:56:07.000+00:00
           state: state
           type: type
@@ -13720,6 +13788,8 @@ components:
           type: integer
         server_name:
           type: string
+        stack_name:
+          type: string
         state:
           type: string
         steps:
@@ -13731,26 +13801,9 @@ components:
       - reason
       - server_id
       - server_name
+      - stack_name
       - state
       - steps
-      type: object
-    JobServerInfo:
-      example:
-        deleted: true
-        server_id: 0
-        server_name: server_name
-      properties:
-        deleted:
-          type: boolean
-        server_id:
-          minimum: 0
-          type: integer
-        server_name:
-          type: string
-      required:
-      - deleted
-      - server_id
-      - server_name
       type: object
     JobStatus:
       example:
@@ -13758,10 +13811,11 @@ components:
         name: name
         next_run_at: 2000-01-23T04:56:07.000+00:00
         paused: true
-        servers:
-        - servers
-        - servers
-        stack: stack
+        targets:
+        - server: server
+          stack: stack
+        - server: server
+          stack: stack
       properties:
         last_run:
           allOf:
@@ -13775,47 +13829,43 @@ components:
           type: string
         paused:
           type: boolean
-        servers:
+        targets:
           items:
-            type: string
+            $ref: "#/components/schemas/JobTargetStatus"
           type: array
-        stack:
-          type: string
       required:
       - last_run
       - name
       - next_run_at
       - paused
-      - servers
-      - stack
+      - targets
       type: object
     JobStepInfo:
       example:
         arguments:
         - arguments
         - arguments
+        operation: operation
         run_after_failure: true
-        server_ids:
-        - 0
-        - 0
-        service: service
+        services:
+        - services
+        - services
         settle_seconds: 5
-        timeout_seconds: 2
+        timeout_seconds: 5
         type: type
       properties:
         arguments:
           items:
             type: string
           type: array
+        operation:
+          type: string
         run_after_failure:
           type: boolean
-        server_ids:
+        services:
           items:
-            minimum: 0
-            type: integer
+            type: string
           type: array
-        service:
-          type: string
         settle_seconds:
           type: integer
         timeout_seconds:
@@ -13824,12 +13874,79 @@ components:
           type: string
       required:
       - arguments
+      - operation
       - run_after_failure
-      - server_ids
-      - service
+      - services
       - settle_seconds
       - timeout_seconds
       - type
+      type: object
+    JobTargetInfo:
+      example:
+        continue_on_failure: true
+        server_deleted: true
+        server_id: 0
+        server_name: server_name
+        stack_name: stack_name
+        steps:
+        - arguments:
+          - arguments
+          - arguments
+          operation: operation
+          run_after_failure: true
+          services:
+          - services
+          - services
+          settle_seconds: 5
+          timeout_seconds: 5
+          type: type
+        - arguments:
+          - arguments
+          - arguments
+          operation: operation
+          run_after_failure: true
+          services:
+          - services
+          - services
+          settle_seconds: 5
+          timeout_seconds: 5
+          type: type
+      properties:
+        continue_on_failure:
+          type: boolean
+        server_deleted:
+          type: boolean
+        server_id:
+          minimum: 0
+          type: integer
+        server_name:
+          type: string
+        stack_name:
+          type: string
+        steps:
+          items:
+            $ref: "#/components/schemas/JobStepInfo"
+          type: array
+      required:
+      - continue_on_failure
+      - server_deleted
+      - server_id
+      - server_name
+      - stack_name
+      - steps
+      type: object
+    JobTargetStatus:
+      example:
+        server: server
+        stack: stack
+      properties:
+        server:
+          type: string
+        stack:
+          type: string
+      required:
+      - server
+      - stack
       type: object
     ListCredentialsData:
       example:
@@ -15504,18 +15621,20 @@ components:
           name: name
           next_run_at: 2000-01-23T04:56:07.000+00:00
           paused: true
-          servers:
-          - servers
-          - servers
-          stack: stack
+          targets:
+          - server: server
+            stack: stack
+          - server: server
+            stack: stack
         - last_run: ""
           name: name
           next_run_at: 2000-01-23T04:56:07.000+00:00
           paused: true
-          servers:
-          - servers
-          - servers
-          stack: stack
+          targets:
+          - server: server
+            stack: stack
+          - server: server
+            stack: stack
         servers:
           collected_at: 2000-01-23T04:56:07.000+00:00
           servers:
@@ -17885,37 +18004,63 @@ components:
           paused_at: 2000-01-23T04:56:07.000+00:00
           paused_by: ""
           paused_reason: paused_reason
-          servers:
-          - deleted: true
+          targets:
+          - continue_on_failure: true
+            server_deleted: true
             server_id: 0
             server_name: server_name
-          - deleted: true
+            stack_name: stack_name
+            steps:
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
+          - continue_on_failure: true
+            server_deleted: true
             server_id: 0
             server_name: server_name
-          stack_name: stack_name
-          steps:
-          - arguments:
-            - arguments
-            - arguments
-            run_after_failure: true
-            server_ids:
-            - 0
-            - 0
-            service: service
-            settle_seconds: 5
-            timeout_seconds: 2
-            type: type
-          - arguments:
-            - arguments
-            - arguments
-            run_after_failure: true
-            server_ids:
-            - 0
-            - 0
-            service: service
-            settle_seconds: 5
-            timeout_seconds: 2
-            type: type
+            stack_name: stack_name
+            steps:
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
           timezone: timezone
           updated_at: 2000-01-23T04:56:07.000+00:00
           window_end: window_end
@@ -17943,37 +18088,63 @@ components:
           paused_at: 2000-01-23T04:56:07.000+00:00
           paused_by: ""
           paused_reason: paused_reason
-          servers:
-          - deleted: true
+          targets:
+          - continue_on_failure: true
+            server_deleted: true
             server_id: 0
             server_name: server_name
-          - deleted: true
+            stack_name: stack_name
+            steps:
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
+          - continue_on_failure: true
+            server_deleted: true
             server_id: 0
             server_name: server_name
-          stack_name: stack_name
-          steps:
-          - arguments:
-            - arguments
-            - arguments
-            run_after_failure: true
-            server_ids:
-            - 0
-            - 0
-            service: service
-            settle_seconds: 5
-            timeout_seconds: 2
-            type: type
-          - arguments:
-            - arguments
-            - arguments
-            run_after_failure: true
-            server_ids:
-            - 0
-            - 0
-            service: service
-            settle_seconds: 5
-            timeout_seconds: 2
-            type: type
+            stack_name: stack_name
+            steps:
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
           timezone: timezone
           updated_at: 2000-01-23T04:56:07.000+00:00
           window_end: window_end
@@ -18026,37 +18197,63 @@ components:
           paused_at: 2000-01-23T04:56:07.000+00:00
           paused_by: ""
           paused_reason: paused_reason
-          servers:
-          - deleted: true
+          targets:
+          - continue_on_failure: true
+            server_deleted: true
             server_id: 0
             server_name: server_name
-          - deleted: true
+            stack_name: stack_name
+            steps:
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
+          - continue_on_failure: true
+            server_deleted: true
             server_id: 0
             server_name: server_name
-          stack_name: stack_name
-          steps:
-          - arguments:
-            - arguments
-            - arguments
-            run_after_failure: true
-            server_ids:
-            - 0
-            - 0
-            service: service
-            settle_seconds: 5
-            timeout_seconds: 2
-            type: type
-          - arguments:
-            - arguments
-            - arguments
-            run_after_failure: true
-            server_ids:
-            - 0
-            - 0
-            service: service
-            settle_seconds: 5
-            timeout_seconds: 2
-            type: type
+            stack_name: stack_name
+            steps:
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
+            - arguments:
+              - arguments
+              - arguments
+              operation: operation
+              run_after_failure: true
+              services:
+              - services
+              - services
+              settle_seconds: 5
+              timeout_seconds: 5
+              type: type
           timezone: timezone
           updated_at: 2000-01-23T04:56:07.000+00:00
           window_end: window_end
@@ -18103,6 +18300,7 @@ components:
             reason: reason
             server_id: 0
             server_name: server_name
+            stack_name: stack_name
             state: state
             steps:
             - arguments:
@@ -18111,10 +18309,13 @@ components:
               exit_code: 5
               finished_at: 2000-01-23T04:56:07.000+00:00
               id: 0
+              operation: operation
               operation_log_id: 0
               reason: reason
               run_after_failure: true
-              service: service
+              services:
+              - services
+              - services
               started_at: 2000-01-23T04:56:07.000+00:00
               state: state
               type: type
@@ -18124,10 +18325,13 @@ components:
               exit_code: 5
               finished_at: 2000-01-23T04:56:07.000+00:00
               id: 0
+              operation: operation
               operation_log_id: 0
               reason: reason
               run_after_failure: true
-              service: service
+              services:
+              - services
+              - services
               started_at: 2000-01-23T04:56:07.000+00:00
               state: state
               type: type
@@ -18135,6 +18339,7 @@ components:
             reason: reason
             server_id: 0
             server_name: server_name
+            stack_name: stack_name
             state: state
             steps:
             - arguments:
@@ -18143,10 +18348,13 @@ components:
               exit_code: 5
               finished_at: 2000-01-23T04:56:07.000+00:00
               id: 0
+              operation: operation
               operation_log_id: 0
               reason: reason
               run_after_failure: true
-              service: service
+              services:
+              - services
+              - services
               started_at: 2000-01-23T04:56:07.000+00:00
               state: state
               type: type
@@ -18156,10 +18364,13 @@ components:
               exit_code: 5
               finished_at: 2000-01-23T04:56:07.000+00:00
               id: 0
+              operation: operation
               operation_log_id: 0
               reason: reason
               run_after_failure: true
-              service: service
+              services:
+              - services
+              - services
               started_at: 2000-01-23T04:56:07.000+00:00
               state: state
               type: type
@@ -19430,18 +19641,20 @@ components:
             name: name
             next_run_at: 2000-01-23T04:56:07.000+00:00
             paused: true
-            servers:
-            - servers
-            - servers
-            stack: stack
+            targets:
+            - server: server
+              stack: stack
+            - server: server
+              stack: stack
           - last_run: ""
             name: name
             next_run_at: 2000-01-23T04:56:07.000+00:00
             paused: true
-            servers:
-            - servers
-            - servers
-            stack: stack
+            targets:
+            - server: server
+              stack: stack
+            - server: server
+              stack: stack
           servers:
             collected_at: 2000-01-23T04:56:07.000+00:00
             servers:
@@ -24130,12 +24343,12 @@ components:
         arguments:
         - arguments
         - arguments
+        operation: operation
         run_after_failure: true
-        server_ids:
-        - 0
-        - 0
-        service: service
-        settle_seconds: 5
+        services:
+        - services
+        - services
+        settle_seconds: 1
         timeout_seconds: 5
         type: type
       properties:
@@ -24143,15 +24356,14 @@ components:
           items:
             type: string
           type: array
+        operation:
+          type: string
         run_after_failure:
           type: boolean
-        server_ids:
+        services:
           items:
-            minimum: 0
-            type: integer
+            type: string
           type: array
-        service:
-          type: string
         settle_seconds:
           type: integer
         timeout_seconds:
@@ -24281,6 +24493,52 @@ components:
           type: boolean
       required:
       - enabled
+      type: object
+    TargetRequest:
+      example:
+        continue_on_failure: true
+        server_id: 0
+        stack_name: stack_name
+        steps:
+        - arguments:
+          - arguments
+          - arguments
+          operation: operation
+          run_after_failure: true
+          services:
+          - services
+          - services
+          settle_seconds: 1
+          timeout_seconds: 5
+          type: type
+        - arguments:
+          - arguments
+          - arguments
+          operation: operation
+          run_after_failure: true
+          services:
+          - services
+          - services
+          settle_seconds: 1
+          timeout_seconds: 5
+          type: type
+      properties:
+        continue_on_failure:
+          type: boolean
+        server_id:
+          minimum: 0
+          type: integer
+        stack_name:
+          type: string
+        steps:
+          items:
+            $ref: "#/components/schemas/StepRequest"
+          type: array
+      required:
+      - continue_on_failure
+      - server_id
+      - stack_name
+      - steps
       type: object
     TerminalCloseMessage:
       properties:

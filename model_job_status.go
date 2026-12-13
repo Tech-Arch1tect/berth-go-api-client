@@ -26,8 +26,7 @@ type JobStatus struct {
 	Name string `json:"name"`
 	NextRunAt NullableTime `json:"next_run_at"`
 	Paused bool `json:"paused"`
-	Servers []string `json:"servers"`
-	Stack string `json:"stack"`
+	Targets []JobTargetStatus `json:"targets"`
 }
 
 type _JobStatus JobStatus
@@ -36,14 +35,13 @@ type _JobStatus JobStatus
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJobStatus(lastRun NullableJobRunStatus, name string, nextRunAt NullableTime, paused bool, servers []string, stack string) *JobStatus {
+func NewJobStatus(lastRun NullableJobRunStatus, name string, nextRunAt NullableTime, paused bool, targets []JobTargetStatus) *JobStatus {
 	this := JobStatus{}
 	this.LastRun = lastRun
 	this.Name = name
 	this.NextRunAt = nextRunAt
 	this.Paused = paused
-	this.Servers = servers
-	this.Stack = stack
+	this.Targets = targets
 	return &this
 }
 
@@ -155,52 +153,28 @@ func (o *JobStatus) SetPaused(v bool) {
 	o.Paused = v
 }
 
-// GetServers returns the Servers field value
-func (o *JobStatus) GetServers() []string {
+// GetTargets returns the Targets field value
+func (o *JobStatus) GetTargets() []JobTargetStatus {
 	if o == nil {
-		var ret []string
+		var ret []JobTargetStatus
 		return ret
 	}
 
-	return o.Servers
+	return o.Targets
 }
 
-// GetServersOk returns a tuple with the Servers field value
+// GetTargetsOk returns a tuple with the Targets field value
 // and a boolean to check if the value has been set.
-func (o *JobStatus) GetServersOk() ([]string, bool) {
+func (o *JobStatus) GetTargetsOk() ([]JobTargetStatus, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Servers, true
+	return o.Targets, true
 }
 
-// SetServers sets field value
-func (o *JobStatus) SetServers(v []string) {
-	o.Servers = v
-}
-
-// GetStack returns the Stack field value
-func (o *JobStatus) GetStack() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Stack
-}
-
-// GetStackOk returns a tuple with the Stack field value
-// and a boolean to check if the value has been set.
-func (o *JobStatus) GetStackOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Stack, true
-}
-
-// SetStack sets field value
-func (o *JobStatus) SetStack(v string) {
-	o.Stack = v
+// SetTargets sets field value
+func (o *JobStatus) SetTargets(v []JobTargetStatus) {
+	o.Targets = v
 }
 
 func (o JobStatus) MarshalJSON() ([]byte, error) {
@@ -217,8 +191,7 @@ func (o JobStatus) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	toSerialize["next_run_at"] = o.NextRunAt.Get()
 	toSerialize["paused"] = o.Paused
-	toSerialize["servers"] = o.Servers
-	toSerialize["stack"] = o.Stack
+	toSerialize["targets"] = o.Targets
 	return toSerialize, nil
 }
 
@@ -231,8 +204,7 @@ func (o *JobStatus) UnmarshalJSON(data []byte) (err error) {
 		"name",
 		"next_run_at",
 		"paused",
-		"servers",
-		"stack",
+		"targets",
 	}
 
 	allProperties := make(map[string]interface{})

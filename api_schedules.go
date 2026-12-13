@@ -35,7 +35,7 @@ func (r ApiApiV1SchedulesGetRequest) Execute() (*ResponseJobInfo, *http.Response
 /*
 ApiV1SchedulesGet List scheduled jobs
 
-Lists the scheduled jobs the caller can see: their own jobs, every job for an administrator, and jobs where the caller holds schedules.manage on the stack on every server of the job. API keys cannot use this route.
+Lists the scheduled jobs the caller can see: their own jobs, every job for an administrator, and jobs where the caller holds schedules.manage on the stack of every target of the job. API keys cannot use this route.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiApiV1SchedulesGetRequest
@@ -492,7 +492,7 @@ func (r ApiApiV1SchedulesIdPausePostRequest) Execute() (*ResponseJobInfo2, *http
 /*
 ApiV1SchedulesIdPausePost Pause a scheduled job
 
-Stops future runs and records who paused the job. A run in progress stops before its next server. Anyone who can see the job can pause it. API keys cannot use this route.
+Stops future runs and records who paused the job. A run in progress stops before its next target. Anyone who can see the job can pause it. API keys cannot use this route.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Job ID
@@ -643,7 +643,7 @@ type ApiApiV1SchedulesIdPutRequest struct {
 	jobRequest *JobRequest
 }
 
-// Job settings; server_ids gives the rollout order
+// Job settings; targets run in the order given
 func (r ApiApiV1SchedulesIdPutRequest) JobRequest(jobRequest JobRequest) ApiApiV1SchedulesIdPutRequest {
 	r.jobRequest = &jobRequest
 	return r
@@ -656,7 +656,7 @@ func (r ApiApiV1SchedulesIdPutRequest) Execute() (*ResponseJobInfo2, *http.Respo
 /*
 ApiV1SchedulesIdPut Change a scheduled job
 
-Replaces the job's settings and steps; at least one step is required. Only the owner or an administrator can change a job, and the caller needs the same permissions as for creating it. The owner does not change. A paused job stays paused. API keys cannot use this route.
+Replaces the job's settings and targets; every target needs at least one step. Only the owner or an administrator can change a job, and the caller needs the same permissions as for creating it. The owner does not change. A paused job stays paused. API keys cannot use this route.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Job ID
@@ -1160,7 +1160,7 @@ func (r ApiApiV1SchedulesIdRunsPostRequest) Execute() (*ResponseJobRunSummary, *
 /*
 ApiV1SchedulesIdRunsPost Run a scheduled job now
 
-Starts a run straight away, also for a paused job, and returns it while it continues in the background. The run uses the caller's permissions, checked again before each server, and its operations are recorded under the caller. It ignores the window end and does not change the next scheduled run. Only an administrator, or a caller with the permissions needed to create the job, can start one; the job's can_operate field says whether the caller can. API keys cannot use this route.
+Starts a run straight away, also for a paused job, and returns it while it continues in the background. The run uses the caller's permissions, checked again before each target, and its operations are recorded under the caller. It ignores the window end and does not change the next scheduled run. Only an administrator, or a caller with the permissions needed to create the job, can start one; the job's can_operate field says whether the caller can. API keys cannot use this route.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Job ID
@@ -1329,7 +1329,7 @@ func (r ApiApiV1SchedulesIdRunsRunidGetRequest) Execute() (*ResponseJobRunDetail
 /*
 ApiV1SchedulesIdRunsRunidGet Get a scheduled job run
 
-Returns one run of a visible job with the result for each server and each step, including the exit code and operation log ID of steps that ran an operation. API keys cannot use this route.
+Returns one run of a visible job with the result for each target and each step, including the exit code and operation log ID of steps that ran an operation. API keys cannot use this route.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Job ID
@@ -1800,7 +1800,7 @@ type ApiApiV1SchedulesPostRequest struct {
 	jobRequest *JobRequest
 }
 
-// Job settings; server_ids gives the rollout order
+// Job settings; targets run in the order given
 func (r ApiApiV1SchedulesPostRequest) JobRequest(jobRequest JobRequest) ApiApiV1SchedulesPostRequest {
 	r.jobRequest = &jobRequest
 	return r
@@ -1813,7 +1813,7 @@ func (r ApiApiV1SchedulesPostRequest) Execute() (*ResponseJobInfo2, *http.Respon
 /*
 ApiV1SchedulesPost Create a scheduled job
 
-Creates a job, owned by the caller, that runs its steps on one stack on each listed server in order and stops at the first server that fails. Steps are pull, up, backup, command (run in a service container with docker compose exec, arguments passed unchanged) and wait_healthy; each step can be limited to some of the job's servers, and a step with run_after_failure also runs after an earlier step on the same server failed. Without steps the job pulls, runs up and waits for the stack to be healthy. The caller needs schedules.manage and stacks.read on the stack on every listed server, plus stacks.manage where a pull, up or command step runs and backups.manage where a backup step runs. Each run checks these permissions again. API keys cannot use this route.
+Creates a job, owned by the caller, with an ordered list of targets. Each target is a stack on a server with its own steps, and targets run one at a time in order. When a target fails the run stops, unless that target has continue_on_failure, in which case the remaining targets still run and the run is reported as failed. Steps are pull, up, compose (docker compose up, down, start, stop, restart or pull with optional services and options; down cannot remove volumes), backup, command (run in one service container with docker compose exec, arguments passed unchanged) and wait_healthy (optionally limited to some services); a step with run_after_failure also runs after an earlier step of the same target failed. The same server and stack can appear in more than one target. The caller needs schedules.manage and stacks.read on the stack of every target, plus stacks.manage for targets with a pull, up, compose or command step and backups.manage for targets with a backup step. Each run checks these permissions again. API keys cannot use this route.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiApiV1SchedulesPostRequest

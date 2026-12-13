@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Arguments** | Pointer to **[]string** |  | [optional] 
+**Operation** | Pointer to **string** |  | [optional] 
 **RunAfterFailure** | **bool** |  | 
-**ServerIds** | Pointer to **[]int32** |  | [optional] 
-**Service** | Pointer to **string** |  | [optional] 
+**Services** | Pointer to **[]string** |  | [optional] 
 **SettleSeconds** | Pointer to **int32** |  | [optional] 
 **TimeoutSeconds** | Pointer to **int32** |  | [optional] 
 **Type** | **string** |  | 
@@ -56,6 +56,31 @@ SetArguments sets Arguments field to given value.
 
 HasArguments returns a boolean if a field has been set.
 
+### GetOperation
+
+`func (o *StepRequest) GetOperation() string`
+
+GetOperation returns the Operation field if non-nil, zero value otherwise.
+
+### GetOperationOk
+
+`func (o *StepRequest) GetOperationOk() (*string, bool)`
+
+GetOperationOk returns a tuple with the Operation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOperation
+
+`func (o *StepRequest) SetOperation(v string)`
+
+SetOperation sets Operation field to given value.
+
+### HasOperation
+
+`func (o *StepRequest) HasOperation() bool`
+
+HasOperation returns a boolean if a field has been set.
+
 ### GetRunAfterFailure
 
 `func (o *StepRequest) GetRunAfterFailure() bool`
@@ -76,55 +101,30 @@ and a boolean to check if the value has been set.
 SetRunAfterFailure sets RunAfterFailure field to given value.
 
 
-### GetServerIds
+### GetServices
 
-`func (o *StepRequest) GetServerIds() []int32`
+`func (o *StepRequest) GetServices() []string`
 
-GetServerIds returns the ServerIds field if non-nil, zero value otherwise.
+GetServices returns the Services field if non-nil, zero value otherwise.
 
-### GetServerIdsOk
+### GetServicesOk
 
-`func (o *StepRequest) GetServerIdsOk() (*[]int32, bool)`
+`func (o *StepRequest) GetServicesOk() (*[]string, bool)`
 
-GetServerIdsOk returns a tuple with the ServerIds field if it's non-nil, zero value otherwise
+GetServicesOk returns a tuple with the Services field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetServerIds
+### SetServices
 
-`func (o *StepRequest) SetServerIds(v []int32)`
+`func (o *StepRequest) SetServices(v []string)`
 
-SetServerIds sets ServerIds field to given value.
+SetServices sets Services field to given value.
 
-### HasServerIds
+### HasServices
 
-`func (o *StepRequest) HasServerIds() bool`
+`func (o *StepRequest) HasServices() bool`
 
-HasServerIds returns a boolean if a field has been set.
-
-### GetService
-
-`func (o *StepRequest) GetService() string`
-
-GetService returns the Service field if non-nil, zero value otherwise.
-
-### GetServiceOk
-
-`func (o *StepRequest) GetServiceOk() (*string, bool)`
-
-GetServiceOk returns a tuple with the Service field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetService
-
-`func (o *StepRequest) SetService(v string)`
-
-SetService sets Service field to given value.
-
-### HasService
-
-`func (o *StepRequest) HasService() bool`
-
-HasService returns a boolean if a field has been set.
+HasServices returns a boolean if a field has been set.
 
 ### GetSettleSeconds
 

@@ -22,9 +22,9 @@ var _ MappedNullable = &StepRequest{}
 // StepRequest struct for StepRequest
 type StepRequest struct {
 	Arguments []string `json:"arguments,omitempty"`
+	Operation *string `json:"operation,omitempty"`
 	RunAfterFailure bool `json:"run_after_failure"`
-	ServerIds []int32 `json:"server_ids,omitempty"`
-	Service *string `json:"service,omitempty"`
+	Services []string `json:"services,omitempty"`
 	SettleSeconds *int32 `json:"settle_seconds,omitempty"`
 	TimeoutSeconds *int32 `json:"timeout_seconds,omitempty"`
 	Type string `json:"type"`
@@ -83,6 +83,38 @@ func (o *StepRequest) SetArguments(v []string) {
 	o.Arguments = v
 }
 
+// GetOperation returns the Operation field value if set, zero value otherwise.
+func (o *StepRequest) GetOperation() string {
+	if o == nil || IsNil(o.Operation) {
+		var ret string
+		return ret
+	}
+	return *o.Operation
+}
+
+// GetOperationOk returns a tuple with the Operation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StepRequest) GetOperationOk() (*string, bool) {
+	if o == nil || IsNil(o.Operation) {
+		return nil, false
+	}
+	return o.Operation, true
+}
+
+// HasOperation returns a boolean if a field has been set.
+func (o *StepRequest) HasOperation() bool {
+	if o != nil && !IsNil(o.Operation) {
+		return true
+	}
+
+	return false
+}
+
+// SetOperation gets a reference to the given string and assigns it to the Operation field.
+func (o *StepRequest) SetOperation(v string) {
+	o.Operation = &v
+}
+
 // GetRunAfterFailure returns the RunAfterFailure field value
 func (o *StepRequest) GetRunAfterFailure() bool {
 	if o == nil {
@@ -107,68 +139,36 @@ func (o *StepRequest) SetRunAfterFailure(v bool) {
 	o.RunAfterFailure = v
 }
 
-// GetServerIds returns the ServerIds field value if set, zero value otherwise.
-func (o *StepRequest) GetServerIds() []int32 {
-	if o == nil || IsNil(o.ServerIds) {
-		var ret []int32
+// GetServices returns the Services field value if set, zero value otherwise.
+func (o *StepRequest) GetServices() []string {
+	if o == nil || IsNil(o.Services) {
+		var ret []string
 		return ret
 	}
-	return o.ServerIds
+	return o.Services
 }
 
-// GetServerIdsOk returns a tuple with the ServerIds field value if set, nil otherwise
+// GetServicesOk returns a tuple with the Services field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *StepRequest) GetServerIdsOk() ([]int32, bool) {
-	if o == nil || IsNil(o.ServerIds) {
+func (o *StepRequest) GetServicesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Services) {
 		return nil, false
 	}
-	return o.ServerIds, true
+	return o.Services, true
 }
 
-// HasServerIds returns a boolean if a field has been set.
-func (o *StepRequest) HasServerIds() bool {
-	if o != nil && !IsNil(o.ServerIds) {
+// HasServices returns a boolean if a field has been set.
+func (o *StepRequest) HasServices() bool {
+	if o != nil && !IsNil(o.Services) {
 		return true
 	}
 
 	return false
 }
 
-// SetServerIds gets a reference to the given []int32 and assigns it to the ServerIds field.
-func (o *StepRequest) SetServerIds(v []int32) {
-	o.ServerIds = v
-}
-
-// GetService returns the Service field value if set, zero value otherwise.
-func (o *StepRequest) GetService() string {
-	if o == nil || IsNil(o.Service) {
-		var ret string
-		return ret
-	}
-	return *o.Service
-}
-
-// GetServiceOk returns a tuple with the Service field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *StepRequest) GetServiceOk() (*string, bool) {
-	if o == nil || IsNil(o.Service) {
-		return nil, false
-	}
-	return o.Service, true
-}
-
-// HasService returns a boolean if a field has been set.
-func (o *StepRequest) HasService() bool {
-	if o != nil && !IsNil(o.Service) {
-		return true
-	}
-
-	return false
-}
-
-// SetService gets a reference to the given string and assigns it to the Service field.
-func (o *StepRequest) SetService(v string) {
-	o.Service = &v
+// SetServices gets a reference to the given []string and assigns it to the Services field.
+func (o *StepRequest) SetServices(v []string) {
+	o.Services = v
 }
 
 // GetSettleSeconds returns the SettleSeconds field value if set, zero value otherwise.
@@ -272,12 +272,12 @@ func (o StepRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Arguments) {
 		toSerialize["arguments"] = o.Arguments
 	}
-	toSerialize["run_after_failure"] = o.RunAfterFailure
-	if !IsNil(o.ServerIds) {
-		toSerialize["server_ids"] = o.ServerIds
+	if !IsNil(o.Operation) {
+		toSerialize["operation"] = o.Operation
 	}
-	if !IsNil(o.Service) {
-		toSerialize["service"] = o.Service
+	toSerialize["run_after_failure"] = o.RunAfterFailure
+	if !IsNil(o.Services) {
+		toSerialize["services"] = o.Services
 	}
 	if !IsNil(o.SettleSeconds) {
 		toSerialize["settle_seconds"] = o.SettleSeconds

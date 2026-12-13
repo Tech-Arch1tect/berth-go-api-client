@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Arguments** | **[]string** |  | 
+**Operation** | **string** |  | 
 **RunAfterFailure** | **bool** |  | 
-**ServerIds** | **[]int32** |  | 
-**Service** | **string** |  | 
+**Services** | **[]string** |  | 
 **SettleSeconds** | **int32** |  | 
 **TimeoutSeconds** | **int32** |  | 
 **Type** | **string** |  | 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewJobStepInfo
 
-`func NewJobStepInfo(arguments []string, runAfterFailure bool, serverIds []int32, service string, settleSeconds int32, timeoutSeconds int32, type_ string, ) *JobStepInfo`
+`func NewJobStepInfo(arguments []string, operation string, runAfterFailure bool, services []string, settleSeconds int32, timeoutSeconds int32, type_ string, ) *JobStepInfo`
 
 NewJobStepInfo instantiates a new JobStepInfo object
 This constructor will assign default values to properties that have it defined,
@@ -51,6 +51,26 @@ and a boolean to check if the value has been set.
 SetArguments sets Arguments field to given value.
 
 
+### GetOperation
+
+`func (o *JobStepInfo) GetOperation() string`
+
+GetOperation returns the Operation field if non-nil, zero value otherwise.
+
+### GetOperationOk
+
+`func (o *JobStepInfo) GetOperationOk() (*string, bool)`
+
+GetOperationOk returns a tuple with the Operation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOperation
+
+`func (o *JobStepInfo) SetOperation(v string)`
+
+SetOperation sets Operation field to given value.
+
+
 ### GetRunAfterFailure
 
 `func (o *JobStepInfo) GetRunAfterFailure() bool`
@@ -71,44 +91,24 @@ and a boolean to check if the value has been set.
 SetRunAfterFailure sets RunAfterFailure field to given value.
 
 
-### GetServerIds
+### GetServices
 
-`func (o *JobStepInfo) GetServerIds() []int32`
+`func (o *JobStepInfo) GetServices() []string`
 
-GetServerIds returns the ServerIds field if non-nil, zero value otherwise.
+GetServices returns the Services field if non-nil, zero value otherwise.
 
-### GetServerIdsOk
+### GetServicesOk
 
-`func (o *JobStepInfo) GetServerIdsOk() (*[]int32, bool)`
+`func (o *JobStepInfo) GetServicesOk() (*[]string, bool)`
 
-GetServerIdsOk returns a tuple with the ServerIds field if it's non-nil, zero value otherwise
+GetServicesOk returns a tuple with the Services field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetServerIds
+### SetServices
 
-`func (o *JobStepInfo) SetServerIds(v []int32)`
+`func (o *JobStepInfo) SetServices(v []string)`
 
-SetServerIds sets ServerIds field to given value.
-
-
-### GetService
-
-`func (o *JobStepInfo) GetService() string`
-
-GetService returns the Service field if non-nil, zero value otherwise.
-
-### GetServiceOk
-
-`func (o *JobStepInfo) GetServiceOk() (*string, bool)`
-
-GetServiceOk returns a tuple with the Service field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetService
-
-`func (o *JobStepInfo) SetService(v string)`
-
-SetService sets Service field to given value.
+SetServices sets Services field to given value.
 
 
 ### GetSettleSeconds

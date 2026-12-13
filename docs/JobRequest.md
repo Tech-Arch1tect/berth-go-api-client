@@ -8,9 +8,7 @@ Name | Type | Description | Notes
 **DestinationIds** | **[]int32** |  | 
 **Name** | **string** |  | 
 **NotifyOn** | **string** |  | 
-**ServerIds** | **[]int32** |  | 
-**StackName** | **string** |  | 
-**Steps** | [**[]StepRequest**](StepRequest.md) |  | 
+**Targets** | [**[]TargetRequest**](TargetRequest.md) |  | 
 **Timezone** | **string** |  | 
 **WindowEnd** | **string** |  | 
 
@@ -18,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewJobRequest
 
-`func NewJobRequest(cronExpression string, destinationIds []int32, name string, notifyOn string, serverIds []int32, stackName string, steps []StepRequest, timezone string, windowEnd string, ) *JobRequest`
+`func NewJobRequest(cronExpression string, destinationIds []int32, name string, notifyOn string, targets []TargetRequest, timezone string, windowEnd string, ) *JobRequest`
 
 NewJobRequest instantiates a new JobRequest object
 This constructor will assign default values to properties that have it defined,
@@ -113,64 +111,24 @@ and a boolean to check if the value has been set.
 SetNotifyOn sets NotifyOn field to given value.
 
 
-### GetServerIds
+### GetTargets
 
-`func (o *JobRequest) GetServerIds() []int32`
+`func (o *JobRequest) GetTargets() []TargetRequest`
 
-GetServerIds returns the ServerIds field if non-nil, zero value otherwise.
+GetTargets returns the Targets field if non-nil, zero value otherwise.
 
-### GetServerIdsOk
+### GetTargetsOk
 
-`func (o *JobRequest) GetServerIdsOk() (*[]int32, bool)`
+`func (o *JobRequest) GetTargetsOk() (*[]TargetRequest, bool)`
 
-GetServerIdsOk returns a tuple with the ServerIds field if it's non-nil, zero value otherwise
+GetTargetsOk returns a tuple with the Targets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetServerIds
+### SetTargets
 
-`func (o *JobRequest) SetServerIds(v []int32)`
+`func (o *JobRequest) SetTargets(v []TargetRequest)`
 
-SetServerIds sets ServerIds field to given value.
-
-
-### GetStackName
-
-`func (o *JobRequest) GetStackName() string`
-
-GetStackName returns the StackName field if non-nil, zero value otherwise.
-
-### GetStackNameOk
-
-`func (o *JobRequest) GetStackNameOk() (*string, bool)`
-
-GetStackNameOk returns a tuple with the StackName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStackName
-
-`func (o *JobRequest) SetStackName(v string)`
-
-SetStackName sets StackName field to given value.
-
-
-### GetSteps
-
-`func (o *JobRequest) GetSteps() []StepRequest`
-
-GetSteps returns the Steps field if non-nil, zero value otherwise.
-
-### GetStepsOk
-
-`func (o *JobRequest) GetStepsOk() (*[]StepRequest, bool)`
-
-GetStepsOk returns a tuple with the Steps field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSteps
-
-`func (o *JobRequest) SetSteps(v []StepRequest)`
-
-SetSteps sets Steps field to given value.
+SetTargets sets Targets field to given value.
 
 
 ### GetTimezone

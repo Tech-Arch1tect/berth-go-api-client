@@ -312,7 +312,7 @@ import (
 
 func main() {
 	id := int32(56) // int32 | Job ID
-	jobRequest := *openapiclient.NewJobRequest("CronExpression_example", []int32{int32(123)}, "Name_example", "NotifyOn_example", []int32{int32(123)}, "StackName_example", []openapiclient.StepRequest{*openapiclient.NewStepRequest(false, "Type_example")}, "Timezone_example", "WindowEnd_example") // JobRequest | Job settings; server_ids gives the rollout order
+	jobRequest := *openapiclient.NewJobRequest("CronExpression_example", []int32{int32(123)}, "Name_example", "NotifyOn_example", []openapiclient.TargetRequest{*openapiclient.NewTargetRequest(false, int32(123), "StackName_example", []openapiclient.StepRequest{*openapiclient.NewStepRequest(false, "Type_example")})}, "Timezone_example", "WindowEnd_example") // JobRequest | Job settings; targets run in the order given
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -342,7 +342,7 @@ Other parameters are passed through a pointer to a apiApiV1SchedulesIdPutRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **jobRequest** | [**JobRequest**](JobRequest.md) | Job settings; server_ids gives the rollout order | 
+ **jobRequest** | [**JobRequest**](JobRequest.md) | Job settings; targets run in the order given | 
 
 ### Return type
 
@@ -814,7 +814,7 @@ import (
 )
 
 func main() {
-	jobRequest := *openapiclient.NewJobRequest("CronExpression_example", []int32{int32(123)}, "Name_example", "NotifyOn_example", []int32{int32(123)}, "StackName_example", []openapiclient.StepRequest{*openapiclient.NewStepRequest(false, "Type_example")}, "Timezone_example", "WindowEnd_example") // JobRequest | Job settings; server_ids gives the rollout order
+	jobRequest := *openapiclient.NewJobRequest("CronExpression_example", []int32{int32(123)}, "Name_example", "NotifyOn_example", []openapiclient.TargetRequest{*openapiclient.NewTargetRequest(false, int32(123), "StackName_example", []openapiclient.StepRequest{*openapiclient.NewStepRequest(false, "Type_example")})}, "Timezone_example", "WindowEnd_example") // JobRequest | Job settings; targets run in the order given
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -839,7 +839,7 @@ Other parameters are passed through a pointer to a apiApiV1SchedulesPostRequest 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **jobRequest** | [**JobRequest**](JobRequest.md) | Job settings; server_ids gives the rollout order | 
+ **jobRequest** | [**JobRequest**](JobRequest.md) | Job settings; targets run in the order given | 
 
 ### Return type
 

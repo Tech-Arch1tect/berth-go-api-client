@@ -22,9 +22,9 @@ var _ MappedNullable = &JobStepInfo{}
 // JobStepInfo struct for JobStepInfo
 type JobStepInfo struct {
 	Arguments []string `json:"arguments"`
+	Operation string `json:"operation"`
 	RunAfterFailure bool `json:"run_after_failure"`
-	ServerIds []int32 `json:"server_ids"`
-	Service string `json:"service"`
+	Services []string `json:"services"`
 	SettleSeconds int32 `json:"settle_seconds"`
 	TimeoutSeconds int32 `json:"timeout_seconds"`
 	Type string `json:"type"`
@@ -36,12 +36,12 @@ type _JobStepInfo JobStepInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJobStepInfo(arguments []string, runAfterFailure bool, serverIds []int32, service string, settleSeconds int32, timeoutSeconds int32, type_ string) *JobStepInfo {
+func NewJobStepInfo(arguments []string, operation string, runAfterFailure bool, services []string, settleSeconds int32, timeoutSeconds int32, type_ string) *JobStepInfo {
 	this := JobStepInfo{}
 	this.Arguments = arguments
+	this.Operation = operation
 	this.RunAfterFailure = runAfterFailure
-	this.ServerIds = serverIds
-	this.Service = service
+	this.Services = services
 	this.SettleSeconds = settleSeconds
 	this.TimeoutSeconds = timeoutSeconds
 	this.Type = type_
@@ -80,6 +80,30 @@ func (o *JobStepInfo) SetArguments(v []string) {
 	o.Arguments = v
 }
 
+// GetOperation returns the Operation field value
+func (o *JobStepInfo) GetOperation() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Operation
+}
+
+// GetOperationOk returns a tuple with the Operation field value
+// and a boolean to check if the value has been set.
+func (o *JobStepInfo) GetOperationOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Operation, true
+}
+
+// SetOperation sets field value
+func (o *JobStepInfo) SetOperation(v string) {
+	o.Operation = v
+}
+
 // GetRunAfterFailure returns the RunAfterFailure field value
 func (o *JobStepInfo) GetRunAfterFailure() bool {
 	if o == nil {
@@ -104,52 +128,28 @@ func (o *JobStepInfo) SetRunAfterFailure(v bool) {
 	o.RunAfterFailure = v
 }
 
-// GetServerIds returns the ServerIds field value
-func (o *JobStepInfo) GetServerIds() []int32 {
+// GetServices returns the Services field value
+func (o *JobStepInfo) GetServices() []string {
 	if o == nil {
-		var ret []int32
+		var ret []string
 		return ret
 	}
 
-	return o.ServerIds
+	return o.Services
 }
 
-// GetServerIdsOk returns a tuple with the ServerIds field value
+// GetServicesOk returns a tuple with the Services field value
 // and a boolean to check if the value has been set.
-func (o *JobStepInfo) GetServerIdsOk() ([]int32, bool) {
+func (o *JobStepInfo) GetServicesOk() ([]string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.ServerIds, true
+	return o.Services, true
 }
 
-// SetServerIds sets field value
-func (o *JobStepInfo) SetServerIds(v []int32) {
-	o.ServerIds = v
-}
-
-// GetService returns the Service field value
-func (o *JobStepInfo) GetService() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Service
-}
-
-// GetServiceOk returns a tuple with the Service field value
-// and a boolean to check if the value has been set.
-func (o *JobStepInfo) GetServiceOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Service, true
-}
-
-// SetService sets field value
-func (o *JobStepInfo) SetService(v string) {
-	o.Service = v
+// SetServices sets field value
+func (o *JobStepInfo) SetServices(v []string) {
+	o.Services = v
 }
 
 // GetSettleSeconds returns the SettleSeconds field value
@@ -235,9 +235,9 @@ func (o JobStepInfo) MarshalJSON() ([]byte, error) {
 func (o JobStepInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["arguments"] = o.Arguments
+	toSerialize["operation"] = o.Operation
 	toSerialize["run_after_failure"] = o.RunAfterFailure
-	toSerialize["server_ids"] = o.ServerIds
-	toSerialize["service"] = o.Service
+	toSerialize["services"] = o.Services
 	toSerialize["settle_seconds"] = o.SettleSeconds
 	toSerialize["timeout_seconds"] = o.TimeoutSeconds
 	toSerialize["type"] = o.Type
@@ -250,9 +250,9 @@ func (o *JobStepInfo) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"arguments",
+		"operation",
 		"run_after_failure",
-		"server_ids",
-		"service",
+		"services",
 		"settle_seconds",
 		"timeout_seconds",
 		"type",

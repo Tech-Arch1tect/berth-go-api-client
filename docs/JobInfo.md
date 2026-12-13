@@ -18,9 +18,7 @@ Name | Type | Description | Notes
 **PausedAt** | **NullableTime** |  | 
 **PausedBy** | [**NullableUserRef**](UserRef.md) |  | 
 **PausedReason** | **string** |  | 
-**Servers** | [**[]JobServerInfo**](JobServerInfo.md) |  | 
-**StackName** | **string** |  | 
-**Steps** | [**[]JobStepInfo**](JobStepInfo.md) |  | 
+**Targets** | [**[]JobTargetInfo**](JobTargetInfo.md) |  | 
 **Timezone** | **string** |  | 
 **UpdatedAt** | **time.Time** |  | 
 **WindowEnd** | **string** |  | 
@@ -29,7 +27,7 @@ Name | Type | Description | Notes
 
 ### NewJobInfo
 
-`func NewJobInfo(canEdit bool, canOperate bool, createdAt time.Time, cronExpression string, destinations []DestinationOption, id int32, lastRun NullableJobRunSummary, name string, nextRuns []time.Time, notifyOn string, owner UserRef, pausedAt NullableTime, pausedBy NullableUserRef, pausedReason string, servers []JobServerInfo, stackName string, steps []JobStepInfo, timezone string, updatedAt time.Time, windowEnd string, ) *JobInfo`
+`func NewJobInfo(canEdit bool, canOperate bool, createdAt time.Time, cronExpression string, destinations []DestinationOption, id int32, lastRun NullableJobRunSummary, name string, nextRuns []time.Time, notifyOn string, owner UserRef, pausedAt NullableTime, pausedBy NullableUserRef, pausedReason string, targets []JobTargetInfo, timezone string, updatedAt time.Time, windowEnd string, ) *JobInfo`
 
 NewJobInfo instantiates a new JobInfo object
 This constructor will assign default values to properties that have it defined,
@@ -354,64 +352,24 @@ and a boolean to check if the value has been set.
 SetPausedReason sets PausedReason field to given value.
 
 
-### GetServers
+### GetTargets
 
-`func (o *JobInfo) GetServers() []JobServerInfo`
+`func (o *JobInfo) GetTargets() []JobTargetInfo`
 
-GetServers returns the Servers field if non-nil, zero value otherwise.
+GetTargets returns the Targets field if non-nil, zero value otherwise.
 
-### GetServersOk
+### GetTargetsOk
 
-`func (o *JobInfo) GetServersOk() (*[]JobServerInfo, bool)`
+`func (o *JobInfo) GetTargetsOk() (*[]JobTargetInfo, bool)`
 
-GetServersOk returns a tuple with the Servers field if it's non-nil, zero value otherwise
+GetTargetsOk returns a tuple with the Targets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetServers
+### SetTargets
 
-`func (o *JobInfo) SetServers(v []JobServerInfo)`
+`func (o *JobInfo) SetTargets(v []JobTargetInfo)`
 
-SetServers sets Servers field to given value.
-
-
-### GetStackName
-
-`func (o *JobInfo) GetStackName() string`
-
-GetStackName returns the StackName field if non-nil, zero value otherwise.
-
-### GetStackNameOk
-
-`func (o *JobInfo) GetStackNameOk() (*string, bool)`
-
-GetStackNameOk returns a tuple with the StackName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStackName
-
-`func (o *JobInfo) SetStackName(v string)`
-
-SetStackName sets StackName field to given value.
-
-
-### GetSteps
-
-`func (o *JobInfo) GetSteps() []JobStepInfo`
-
-GetSteps returns the Steps field if non-nil, zero value otherwise.
-
-### GetStepsOk
-
-`func (o *JobInfo) GetStepsOk() (*[]JobStepInfo, bool)`
-
-GetStepsOk returns a tuple with the Steps field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSteps
-
-`func (o *JobInfo) SetSteps(v []JobStepInfo)`
-
-SetSteps sets Steps field to given value.
+SetTargets sets Targets field to given value.
 
 
 ### GetTimezone

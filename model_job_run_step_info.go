@@ -26,10 +26,11 @@ type JobRunStepInfo struct {
 	ExitCode NullableInt32 `json:"exit_code"`
 	FinishedAt NullableTime `json:"finished_at"`
 	Id int32 `json:"id"`
+	Operation string `json:"operation"`
 	OperationLogId NullableInt32 `json:"operation_log_id"`
 	Reason string `json:"reason"`
 	RunAfterFailure bool `json:"run_after_failure"`
-	Service string `json:"service"`
+	Services []string `json:"services"`
 	StartedAt NullableTime `json:"started_at"`
 	State string `json:"state"`
 	Type string `json:"type"`
@@ -41,16 +42,17 @@ type _JobRunStepInfo JobRunStepInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJobRunStepInfo(arguments []string, exitCode NullableInt32, finishedAt NullableTime, id int32, operationLogId NullableInt32, reason string, runAfterFailure bool, service string, startedAt NullableTime, state string, type_ string) *JobRunStepInfo {
+func NewJobRunStepInfo(arguments []string, exitCode NullableInt32, finishedAt NullableTime, id int32, operation string, operationLogId NullableInt32, reason string, runAfterFailure bool, services []string, startedAt NullableTime, state string, type_ string) *JobRunStepInfo {
 	this := JobRunStepInfo{}
 	this.Arguments = arguments
 	this.ExitCode = exitCode
 	this.FinishedAt = finishedAt
 	this.Id = id
+	this.Operation = operation
 	this.OperationLogId = operationLogId
 	this.Reason = reason
 	this.RunAfterFailure = runAfterFailure
-	this.Service = service
+	this.Services = services
 	this.StartedAt = startedAt
 	this.State = state
 	this.Type = type_
@@ -165,6 +167,30 @@ func (o *JobRunStepInfo) SetId(v int32) {
 	o.Id = v
 }
 
+// GetOperation returns the Operation field value
+func (o *JobRunStepInfo) GetOperation() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Operation
+}
+
+// GetOperationOk returns a tuple with the Operation field value
+// and a boolean to check if the value has been set.
+func (o *JobRunStepInfo) GetOperationOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Operation, true
+}
+
+// SetOperation sets field value
+func (o *JobRunStepInfo) SetOperation(v string) {
+	o.Operation = v
+}
+
 // GetOperationLogId returns the OperationLogId field value
 // If the value is explicit nil, the zero value for int32 will be returned
 func (o *JobRunStepInfo) GetOperationLogId() int32 {
@@ -239,28 +265,28 @@ func (o *JobRunStepInfo) SetRunAfterFailure(v bool) {
 	o.RunAfterFailure = v
 }
 
-// GetService returns the Service field value
-func (o *JobRunStepInfo) GetService() string {
+// GetServices returns the Services field value
+func (o *JobRunStepInfo) GetServices() []string {
 	if o == nil {
-		var ret string
+		var ret []string
 		return ret
 	}
 
-	return o.Service
+	return o.Services
 }
 
-// GetServiceOk returns a tuple with the Service field value
+// GetServicesOk returns a tuple with the Services field value
 // and a boolean to check if the value has been set.
-func (o *JobRunStepInfo) GetServiceOk() (*string, bool) {
+func (o *JobRunStepInfo) GetServicesOk() ([]string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Service, true
+	return o.Services, true
 }
 
-// SetService sets field value
-func (o *JobRunStepInfo) SetService(v string) {
-	o.Service = v
+// SetServices sets field value
+func (o *JobRunStepInfo) SetServices(v []string) {
+	o.Services = v
 }
 
 // GetStartedAt returns the StartedAt field value
@@ -351,10 +377,11 @@ func (o JobRunStepInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["exit_code"] = o.ExitCode.Get()
 	toSerialize["finished_at"] = o.FinishedAt.Get()
 	toSerialize["id"] = o.Id
+	toSerialize["operation"] = o.Operation
 	toSerialize["operation_log_id"] = o.OperationLogId.Get()
 	toSerialize["reason"] = o.Reason
 	toSerialize["run_after_failure"] = o.RunAfterFailure
-	toSerialize["service"] = o.Service
+	toSerialize["services"] = o.Services
 	toSerialize["started_at"] = o.StartedAt.Get()
 	toSerialize["state"] = o.State
 	toSerialize["type"] = o.Type
@@ -370,10 +397,11 @@ func (o *JobRunStepInfo) UnmarshalJSON(data []byte) (err error) {
 		"exit_code",
 		"finished_at",
 		"id",
+		"operation",
 		"operation_log_id",
 		"reason",
 		"run_after_failure",
-		"service",
+		"services",
 		"started_at",
 		"state",
 		"type",

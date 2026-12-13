@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Reason** | **string** |  | 
 **ServerId** | **int32** |  | 
 **ServerName** | **string** |  | 
+**StackName** | **string** |  | 
 **State** | **string** |  | 
 **Steps** | [**[]JobRunStepInfo**](JobRunStepInfo.md) |  | 
 
@@ -15,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewJobRunTargetInfo
 
-`func NewJobRunTargetInfo(position int32, reason string, serverId int32, serverName string, state string, steps []JobRunStepInfo, ) *JobRunTargetInfo`
+`func NewJobRunTargetInfo(position int32, reason string, serverId int32, serverName string, stackName string, state string, steps []JobRunStepInfo, ) *JobRunTargetInfo`
 
 NewJobRunTargetInfo instantiates a new JobRunTargetInfo object
 This constructor will assign default values to properties that have it defined,
@@ -108,6 +109,26 @@ and a boolean to check if the value has been set.
 `func (o *JobRunTargetInfo) SetServerName(v string)`
 
 SetServerName sets ServerName field to given value.
+
+
+### GetStackName
+
+`func (o *JobRunTargetInfo) GetStackName() string`
+
+GetStackName returns the StackName field if non-nil, zero value otherwise.
+
+### GetStackNameOk
+
+`func (o *JobRunTargetInfo) GetStackNameOk() (*string, bool)`
+
+GetStackNameOk returns a tuple with the StackName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStackName
+
+`func (o *JobRunTargetInfo) SetStackName(v string)`
+
+SetStackName sets StackName field to given value.
 
 
 ### GetState

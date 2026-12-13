@@ -8,14 +8,13 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **NextRunAt** | **NullableTime** |  | 
 **Paused** | **bool** |  | 
-**Servers** | **[]string** |  | 
-**Stack** | **string** |  | 
+**Targets** | [**[]JobTargetStatus**](JobTargetStatus.md) |  | 
 
 ## Methods
 
 ### NewJobStatus
 
-`func NewJobStatus(lastRun NullableJobRunStatus, name string, nextRunAt NullableTime, paused bool, servers []string, stack string, ) *JobStatus`
+`func NewJobStatus(lastRun NullableJobRunStatus, name string, nextRunAt NullableTime, paused bool, targets []JobTargetStatus, ) *JobStatus`
 
 NewJobStatus instantiates a new JobStatus object
 This constructor will assign default values to properties that have it defined,
@@ -130,44 +129,24 @@ and a boolean to check if the value has been set.
 SetPaused sets Paused field to given value.
 
 
-### GetServers
+### GetTargets
 
-`func (o *JobStatus) GetServers() []string`
+`func (o *JobStatus) GetTargets() []JobTargetStatus`
 
-GetServers returns the Servers field if non-nil, zero value otherwise.
+GetTargets returns the Targets field if non-nil, zero value otherwise.
 
-### GetServersOk
+### GetTargetsOk
 
-`func (o *JobStatus) GetServersOk() (*[]string, bool)`
+`func (o *JobStatus) GetTargetsOk() (*[]JobTargetStatus, bool)`
 
-GetServersOk returns a tuple with the Servers field if it's non-nil, zero value otherwise
+GetTargetsOk returns a tuple with the Targets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetServers
+### SetTargets
 
-`func (o *JobStatus) SetServers(v []string)`
+`func (o *JobStatus) SetTargets(v []JobTargetStatus)`
 
-SetServers sets Servers field to given value.
-
-
-### GetStack
-
-`func (o *JobStatus) GetStack() string`
-
-GetStack returns the Stack field if non-nil, zero value otherwise.
-
-### GetStackOk
-
-`func (o *JobStatus) GetStackOk() (*string, bool)`
-
-GetStackOk returns a tuple with the Stack field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStack
-
-`func (o *JobStatus) SetStack(v string)`
-
-SetStack sets Stack field to given value.
+SetTargets sets Targets field to given value.
 
 
 

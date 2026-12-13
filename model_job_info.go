@@ -36,9 +36,7 @@ type JobInfo struct {
 	PausedAt NullableTime `json:"paused_at"`
 	PausedBy NullableUserRef `json:"paused_by"`
 	PausedReason string `json:"paused_reason"`
-	Servers []JobServerInfo `json:"servers"`
-	StackName string `json:"stack_name"`
-	Steps []JobStepInfo `json:"steps"`
+	Targets []JobTargetInfo `json:"targets"`
 	Timezone string `json:"timezone"`
 	UpdatedAt time.Time `json:"updated_at"`
 	WindowEnd string `json:"window_end"`
@@ -50,7 +48,7 @@ type _JobInfo JobInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewJobInfo(canEdit bool, canOperate bool, createdAt time.Time, cronExpression string, destinations []DestinationOption, id int32, lastRun NullableJobRunSummary, name string, nextRuns []time.Time, notifyOn string, owner UserRef, pausedAt NullableTime, pausedBy NullableUserRef, pausedReason string, servers []JobServerInfo, stackName string, steps []JobStepInfo, timezone string, updatedAt time.Time, windowEnd string) *JobInfo {
+func NewJobInfo(canEdit bool, canOperate bool, createdAt time.Time, cronExpression string, destinations []DestinationOption, id int32, lastRun NullableJobRunSummary, name string, nextRuns []time.Time, notifyOn string, owner UserRef, pausedAt NullableTime, pausedBy NullableUserRef, pausedReason string, targets []JobTargetInfo, timezone string, updatedAt time.Time, windowEnd string) *JobInfo {
 	this := JobInfo{}
 	this.CanEdit = canEdit
 	this.CanOperate = canOperate
@@ -66,9 +64,7 @@ func NewJobInfo(canEdit bool, canOperate bool, createdAt time.Time, cronExpressi
 	this.PausedAt = pausedAt
 	this.PausedBy = pausedBy
 	this.PausedReason = pausedReason
-	this.Servers = servers
-	this.StackName = stackName
-	this.Steps = steps
+	this.Targets = targets
 	this.Timezone = timezone
 	this.UpdatedAt = updatedAt
 	this.WindowEnd = windowEnd
@@ -425,76 +421,28 @@ func (o *JobInfo) SetPausedReason(v string) {
 	o.PausedReason = v
 }
 
-// GetServers returns the Servers field value
-func (o *JobInfo) GetServers() []JobServerInfo {
+// GetTargets returns the Targets field value
+func (o *JobInfo) GetTargets() []JobTargetInfo {
 	if o == nil {
-		var ret []JobServerInfo
+		var ret []JobTargetInfo
 		return ret
 	}
 
-	return o.Servers
+	return o.Targets
 }
 
-// GetServersOk returns a tuple with the Servers field value
+// GetTargetsOk returns a tuple with the Targets field value
 // and a boolean to check if the value has been set.
-func (o *JobInfo) GetServersOk() ([]JobServerInfo, bool) {
+func (o *JobInfo) GetTargetsOk() ([]JobTargetInfo, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Servers, true
+	return o.Targets, true
 }
 
-// SetServers sets field value
-func (o *JobInfo) SetServers(v []JobServerInfo) {
-	o.Servers = v
-}
-
-// GetStackName returns the StackName field value
-func (o *JobInfo) GetStackName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.StackName
-}
-
-// GetStackNameOk returns a tuple with the StackName field value
-// and a boolean to check if the value has been set.
-func (o *JobInfo) GetStackNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.StackName, true
-}
-
-// SetStackName sets field value
-func (o *JobInfo) SetStackName(v string) {
-	o.StackName = v
-}
-
-// GetSteps returns the Steps field value
-func (o *JobInfo) GetSteps() []JobStepInfo {
-	if o == nil {
-		var ret []JobStepInfo
-		return ret
-	}
-
-	return o.Steps
-}
-
-// GetStepsOk returns a tuple with the Steps field value
-// and a boolean to check if the value has been set.
-func (o *JobInfo) GetStepsOk() ([]JobStepInfo, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Steps, true
-}
-
-// SetSteps sets field value
-func (o *JobInfo) SetSteps(v []JobStepInfo) {
-	o.Steps = v
+// SetTargets sets field value
+func (o *JobInfo) SetTargets(v []JobTargetInfo) {
+	o.Targets = v
 }
 
 // GetTimezone returns the Timezone field value
@@ -593,9 +541,7 @@ func (o JobInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["paused_at"] = o.PausedAt.Get()
 	toSerialize["paused_by"] = o.PausedBy.Get()
 	toSerialize["paused_reason"] = o.PausedReason
-	toSerialize["servers"] = o.Servers
-	toSerialize["stack_name"] = o.StackName
-	toSerialize["steps"] = o.Steps
+	toSerialize["targets"] = o.Targets
 	toSerialize["timezone"] = o.Timezone
 	toSerialize["updated_at"] = o.UpdatedAt
 	toSerialize["window_end"] = o.WindowEnd
@@ -621,9 +567,7 @@ func (o *JobInfo) UnmarshalJSON(data []byte) (err error) {
 		"paused_at",
 		"paused_by",
 		"paused_reason",
-		"servers",
-		"stack_name",
-		"steps",
+		"targets",
 		"timezone",
 		"updated_at",
 		"window_end",
