@@ -12,13 +12,14 @@ Name | Type | Description | Notes
 **RunningContainers** | **int32** |  | 
 **ServerId** | **int32** |  | 
 **ServerName** | **string** |  | 
+**Status** | **string** |  | 
 **TotalContainers** | **int32** |  | 
 
 ## Methods
 
 ### NewStack
 
-`func NewStack(composeFile string, isHealthy bool, name string, path string, runningContainers int32, serverId int32, serverName string, totalContainers int32, ) *Stack`
+`func NewStack(composeFile string, isHealthy bool, name string, path string, runningContainers int32, serverId int32, serverName string, status string, totalContainers int32, ) *Stack`
 
 NewStack instantiates a new Stack object
 This constructor will assign default values to properties that have it defined,
@@ -206,6 +207,26 @@ and a boolean to check if the value has been set.
 `func (o *Stack) SetServerName(v string)`
 
 SetServerName sets ServerName field to given value.
+
+
+### GetStatus
+
+`func (o *Stack) GetStatus() string`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *Stack) GetStatusOk() (*string, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *Stack) SetStatus(v string)`
+
+SetStatus sets Status field to given value.
 
 
 ### GetTotalContainers

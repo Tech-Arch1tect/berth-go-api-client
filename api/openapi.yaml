@@ -10044,9 +10044,12 @@ components:
           working_dir: working_dir
         image: image
         name: name
+        one_shot: true
+        optional: true
         ports:
         - ports
         - ports
+        state: state
       properties:
         containers:
           items:
@@ -10056,13 +10059,22 @@ components:
           type: string
         name:
           type: string
+        one_shot:
+          type: boolean
+        optional:
+          type: boolean
         ports:
           items:
             type: string
           type: array
+        state:
+          type: string
       required:
       - containers
       - name
+      - one_shot
+      - optional
+      - state
       type: object
     ConfigConfig:
       properties:
@@ -14226,6 +14238,7 @@ components:
           running_containers: 0
           server_id: 0
           server_name: server_name
+          status: status
           total_containers: 1
         - compose_file: compose_file
           health_details: ""
@@ -14235,6 +14248,7 @@ components:
           running_containers: 0
           server_id: 0
           server_name: server_name
+          status: status
           total_containers: 1
       properties:
         stacks:
@@ -15642,15 +15656,19 @@ components:
             stacks:
             - healthy: true
               name: name
+              status: status
             - healthy: true
               name: name
+              status: status
             state: state
           - name: name
             stacks:
             - healthy: true
               name: name
+              status: status
             - healthy: true
               name: name
+              status: status
             state: state
         vulnerabilities:
         - critical: 6
@@ -18812,6 +18830,7 @@ components:
             running_containers: 0
             server_id: 0
             server_name: server_name
+            status: status
             total_containers: 1
           - compose_file: compose_file
             health_details: ""
@@ -18821,6 +18840,7 @@ components:
             running_containers: 0
             server_id: 0
             server_name: server_name
+            status: status
             total_containers: 1
         error: ""
         meta: ""
@@ -19662,15 +19682,19 @@ components:
               stacks:
               - healthy: true
                 name: name
+                status: status
               - healthy: true
                 name: name
+                status: status
               state: state
             - name: name
               stacks:
               - healthy: true
                 name: name
+                status: status
               - healthy: true
                 name: name
+                status: status
               state: state
           vulnerabilities:
           - critical: 6
@@ -20162,8 +20186,9 @@ components:
         data:
           statistics:
             healthy_stacks: 0
-            total_stacks: 6
-            unhealthy_stacks: 1
+            starting_stacks: 6
+            total_stacks: 1
+            unhealthy_stacks: 5
         error: ""
         meta: ""
         success: true
@@ -20332,9 +20357,12 @@ components:
               working_dir: working_dir
             image: image
             name: name
+            one_shot: true
+            optional: true
             ports:
             - ports
             - ports
+            state: state
           - containers:
             - command:
               - command
@@ -20450,9 +20478,13 @@ components:
               working_dir: working_dir
             image: image
             name: name
+            one_shot: true
+            optional: true
             ports:
             - ports
             - ports
+            state: state
+          status: status
         error: ""
         meta: ""
         success: true
@@ -22715,15 +22747,19 @@ components:
           stacks:
           - healthy: true
             name: name
+            status: status
           - healthy: true
             name: name
+            status: status
           state: state
         - name: name
           stacks:
           - healthy: true
             name: name
+            status: status
           - healthy: true
             name: name
+            status: status
           state: state
       properties:
         collected_at:
@@ -22741,8 +22777,9 @@ components:
       example:
         statistics:
           healthy_stacks: 0
-          total_stacks: 6
-          unhealthy_stacks: 1
+          starting_stacks: 6
+          total_stacks: 1
+          unhealthy_stacks: 5
       properties:
         statistics:
           $ref: "#/components/schemas/StackStatistics"
@@ -22755,8 +22792,10 @@ components:
         stacks:
         - healthy: true
           name: name
+          status: status
         - healthy: true
           name: name
+          status: status
         state: state
       properties:
         name:
@@ -23093,6 +23132,7 @@ components:
         running_containers: 0
         server_id: 0
         server_name: server_name
+        status: status
         total_containers: 1
       properties:
         compose_file:
@@ -23114,6 +23154,8 @@ components:
           type: integer
         server_name:
           type: string
+        status:
+          type: string
         total_containers:
           type: integer
       required:
@@ -23124,6 +23166,7 @@ components:
       - running_containers
       - server_id
       - server_name
+      - status
       - total_containers
       type: object
     StackBackupSummary:
@@ -23276,9 +23319,12 @@ components:
             working_dir: working_dir
           image: image
           name: name
+          one_shot: true
+          optional: true
           ports:
           - ports
           - ports
+          state: state
         - containers:
           - command:
             - command
@@ -23394,9 +23440,13 @@ components:
             working_dir: working_dir
           image: image
           name: name
+          one_shot: true
+          optional: true
           ports:
           - ports
           - ports
+          state: state
+        status: status
       properties:
         compose_file:
           type: string
@@ -23413,6 +23463,8 @@ components:
           items:
             $ref: "#/components/schemas/ComposeService"
           type: array
+        status:
+          type: string
       required:
       - compose_file
       - name
@@ -23420,6 +23472,7 @@ components:
       - server_id
       - server_name
       - services
+      - status
       type: object
     StackEnvironmentData:
       example:
@@ -23465,10 +23518,14 @@ components:
           type: integer
         percentage:
           type: integer
+        ready_services:
+          type: integer
         reasons:
           items:
             type: string
           type: array
+        required_services:
+          type: integer
         stopped_count:
           type: integer
         unhealthy_count:
@@ -23476,7 +23533,9 @@ components:
       required:
       - healthy_count
       - percentage
+      - ready_services
       - reasons
+      - required_services
       - stopped_count
       - unhealthy_count
       type: object
@@ -23718,10 +23777,13 @@ components:
     StackStatistics:
       example:
         healthy_stacks: 0
-        total_stacks: 6
-        unhealthy_stacks: 1
+        starting_stacks: 6
+        total_stacks: 1
+        unhealthy_stacks: 5
       properties:
         healthy_stacks:
+          type: integer
+        starting_stacks:
           type: integer
         total_stacks:
           type: integer
@@ -23729,6 +23791,7 @@ components:
           type: integer
       required:
       - healthy_stacks
+      - starting_stacks
       - total_stacks
       - unhealthy_stacks
       type: object
@@ -23915,14 +23978,18 @@ components:
       example:
         healthy: true
         name: name
+        status: status
       properties:
         healthy:
           type: boolean
         name:
           type: string
+        status:
+          type: string
       required:
       - healthy
       - name
+      - status
       type: object
     StackStatusEvent:
       properties:

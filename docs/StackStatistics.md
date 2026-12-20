@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **HealthyStacks** | **int32** |  | 
+**StartingStacks** | **int32** |  | 
 **TotalStacks** | **int32** |  | 
 **UnhealthyStacks** | **int32** |  | 
 
@@ -12,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewStackStatistics
 
-`func NewStackStatistics(healthyStacks int32, totalStacks int32, unhealthyStacks int32, ) *StackStatistics`
+`func NewStackStatistics(healthyStacks int32, startingStacks int32, totalStacks int32, unhealthyStacks int32, ) *StackStatistics`
 
 NewStackStatistics instantiates a new StackStatistics object
 This constructor will assign default values to properties that have it defined,
@@ -45,6 +46,26 @@ and a boolean to check if the value has been set.
 `func (o *StackStatistics) SetHealthyStacks(v int32)`
 
 SetHealthyStacks sets HealthyStacks field to given value.
+
+
+### GetStartingStacks
+
+`func (o *StackStatistics) GetStartingStacks() int32`
+
+GetStartingStacks returns the StartingStacks field if non-nil, zero value otherwise.
+
+### GetStartingStacksOk
+
+`func (o *StackStatistics) GetStartingStacksOk() (*int32, bool)`
+
+GetStartingStacksOk returns a tuple with the StartingStacks field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStartingStacks
+
+`func (o *StackStatistics) SetStartingStacks(v int32)`
+
+SetStartingStacks sets StartingStacks field to given value.
 
 
 ### GetTotalStacks

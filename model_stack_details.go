@@ -27,6 +27,7 @@ type StackDetails struct {
 	ServerId int32 `json:"server_id"`
 	ServerName string `json:"server_name"`
 	Services []ComposeService `json:"services"`
+	Status string `json:"status"`
 }
 
 type _StackDetails StackDetails
@@ -35,7 +36,7 @@ type _StackDetails StackDetails
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStackDetails(composeFile string, name string, path string, serverId int32, serverName string, services []ComposeService) *StackDetails {
+func NewStackDetails(composeFile string, name string, path string, serverId int32, serverName string, services []ComposeService, status string) *StackDetails {
 	this := StackDetails{}
 	this.ComposeFile = composeFile
 	this.Name = name
@@ -43,6 +44,7 @@ func NewStackDetails(composeFile string, name string, path string, serverId int3
 	this.ServerId = serverId
 	this.ServerName = serverName
 	this.Services = services
+	this.Status = status
 	return &this
 }
 
@@ -198,6 +200,30 @@ func (o *StackDetails) SetServices(v []ComposeService) {
 	o.Services = v
 }
 
+// GetStatus returns the Status field value
+func (o *StackDetails) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *StackDetails) GetStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *StackDetails) SetStatus(v string) {
+	o.Status = v
+}
+
 func (o StackDetails) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -214,6 +240,7 @@ func (o StackDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize["server_id"] = o.ServerId
 	toSerialize["server_name"] = o.ServerName
 	toSerialize["services"] = o.Services
+	toSerialize["status"] = o.Status
 	return toSerialize, nil
 }
 
@@ -228,6 +255,7 @@ func (o *StackDetails) UnmarshalJSON(data []byte) (err error) {
 		"server_id",
 		"server_name",
 		"services",
+		"status",
 	}
 
 	allProperties := make(map[string]interface{})

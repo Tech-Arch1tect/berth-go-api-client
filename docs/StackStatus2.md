@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Healthy** | **bool** |  | 
 **Name** | **string** |  | 
+**Status** | **string** |  | 
 
 ## Methods
 
 ### NewStackStatus2
 
-`func NewStackStatus2(healthy bool, name string, ) *StackStatus2`
+`func NewStackStatus2(healthy bool, name string, status string, ) *StackStatus2`
 
 NewStackStatus2 instantiates a new StackStatus2 object
 This constructor will assign default values to properties that have it defined,
@@ -64,6 +65,26 @@ and a boolean to check if the value has been set.
 `func (o *StackStatus2) SetName(v string)`
 
 SetName sets Name field to given value.
+
+
+### GetStatus
+
+`func (o *StackStatus2) GetStatus() string`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *StackStatus2) GetStatusOk() (*string, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *StackStatus2) SetStatus(v string)`
+
+SetStatus sets Status field to given value.
 
 
 

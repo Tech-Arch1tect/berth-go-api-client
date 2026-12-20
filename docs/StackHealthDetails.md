@@ -6,7 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **HealthyCount** | **int32** |  | 
 **Percentage** | **int32** |  | 
+**ReadyServices** | **int32** |  | 
 **Reasons** | **[]string** |  | 
+**RequiredServices** | **int32** |  | 
 **StoppedCount** | **int32** |  | 
 **UnhealthyCount** | **int32** |  | 
 
@@ -14,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewStackHealthDetails
 
-`func NewStackHealthDetails(healthyCount int32, percentage int32, reasons []string, stoppedCount int32, unhealthyCount int32, ) *StackHealthDetails`
+`func NewStackHealthDetails(healthyCount int32, percentage int32, readyServices int32, reasons []string, requiredServices int32, stoppedCount int32, unhealthyCount int32, ) *StackHealthDetails`
 
 NewStackHealthDetails instantiates a new StackHealthDetails object
 This constructor will assign default values to properties that have it defined,
@@ -69,6 +71,26 @@ and a boolean to check if the value has been set.
 SetPercentage sets Percentage field to given value.
 
 
+### GetReadyServices
+
+`func (o *StackHealthDetails) GetReadyServices() int32`
+
+GetReadyServices returns the ReadyServices field if non-nil, zero value otherwise.
+
+### GetReadyServicesOk
+
+`func (o *StackHealthDetails) GetReadyServicesOk() (*int32, bool)`
+
+GetReadyServicesOk returns a tuple with the ReadyServices field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReadyServices
+
+`func (o *StackHealthDetails) SetReadyServices(v int32)`
+
+SetReadyServices sets ReadyServices field to given value.
+
+
 ### GetReasons
 
 `func (o *StackHealthDetails) GetReasons() []string`
@@ -87,6 +109,26 @@ and a boolean to check if the value has been set.
 `func (o *StackHealthDetails) SetReasons(v []string)`
 
 SetReasons sets Reasons field to given value.
+
+
+### GetRequiredServices
+
+`func (o *StackHealthDetails) GetRequiredServices() int32`
+
+GetRequiredServices returns the RequiredServices field if non-nil, zero value otherwise.
+
+### GetRequiredServicesOk
+
+`func (o *StackHealthDetails) GetRequiredServicesOk() (*int32, bool)`
+
+GetRequiredServicesOk returns a tuple with the RequiredServices field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRequiredServices
+
+`func (o *StackHealthDetails) SetRequiredServices(v int32)`
+
+SetRequiredServices sets RequiredServices field to given value.
 
 
 ### GetStoppedCount

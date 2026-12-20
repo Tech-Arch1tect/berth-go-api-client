@@ -7,13 +7,16 @@ Name | Type | Description | Notes
 **Containers** | [**[]Container**](Container.md) |  | 
 **Image** | Pointer to **string** |  | [optional] 
 **Name** | **string** |  | 
+**OneShot** | **bool** |  | 
+**Optional** | **bool** |  | 
 **Ports** | Pointer to **[]string** |  | [optional] 
+**State** | **string** |  | 
 
 ## Methods
 
 ### NewComposeService
 
-`func NewComposeService(containers []Container, name string, ) *ComposeService`
+`func NewComposeService(containers []Container, name string, oneShot bool, optional bool, state string, ) *ComposeService`
 
 NewComposeService instantiates a new ComposeService object
 This constructor will assign default values to properties that have it defined,
@@ -93,6 +96,46 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetOneShot
+
+`func (o *ComposeService) GetOneShot() bool`
+
+GetOneShot returns the OneShot field if non-nil, zero value otherwise.
+
+### GetOneShotOk
+
+`func (o *ComposeService) GetOneShotOk() (*bool, bool)`
+
+GetOneShotOk returns a tuple with the OneShot field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOneShot
+
+`func (o *ComposeService) SetOneShot(v bool)`
+
+SetOneShot sets OneShot field to given value.
+
+
+### GetOptional
+
+`func (o *ComposeService) GetOptional() bool`
+
+GetOptional returns the Optional field if non-nil, zero value otherwise.
+
+### GetOptionalOk
+
+`func (o *ComposeService) GetOptionalOk() (*bool, bool)`
+
+GetOptionalOk returns a tuple with the Optional field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOptional
+
+`func (o *ComposeService) SetOptional(v bool)`
+
+SetOptional sets Optional field to given value.
+
+
 ### GetPorts
 
 `func (o *ComposeService) GetPorts() []string`
@@ -117,6 +160,26 @@ SetPorts sets Ports field to given value.
 `func (o *ComposeService) HasPorts() bool`
 
 HasPorts returns a boolean if a field has been set.
+
+### GetState
+
+`func (o *ComposeService) GetState() string`
+
+GetState returns the State field if non-nil, zero value otherwise.
+
+### GetStateOk
+
+`func (o *ComposeService) GetStateOk() (*string, bool)`
+
+GetStateOk returns a tuple with the State field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetState
+
+`func (o *ComposeService) SetState(v string)`
+
+SetState sets State field to given value.
+
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

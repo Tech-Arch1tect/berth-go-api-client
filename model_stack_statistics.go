@@ -22,6 +22,7 @@ var _ MappedNullable = &StackStatistics{}
 // StackStatistics struct for StackStatistics
 type StackStatistics struct {
 	HealthyStacks int32 `json:"healthy_stacks"`
+	StartingStacks int32 `json:"starting_stacks"`
 	TotalStacks int32 `json:"total_stacks"`
 	UnhealthyStacks int32 `json:"unhealthy_stacks"`
 }
@@ -32,9 +33,10 @@ type _StackStatistics StackStatistics
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStackStatistics(healthyStacks int32, totalStacks int32, unhealthyStacks int32) *StackStatistics {
+func NewStackStatistics(healthyStacks int32, startingStacks int32, totalStacks int32, unhealthyStacks int32) *StackStatistics {
 	this := StackStatistics{}
 	this.HealthyStacks = healthyStacks
+	this.StartingStacks = startingStacks
 	this.TotalStacks = totalStacks
 	this.UnhealthyStacks = unhealthyStacks
 	return &this
@@ -70,6 +72,30 @@ func (o *StackStatistics) GetHealthyStacksOk() (*int32, bool) {
 // SetHealthyStacks sets field value
 func (o *StackStatistics) SetHealthyStacks(v int32) {
 	o.HealthyStacks = v
+}
+
+// GetStartingStacks returns the StartingStacks field value
+func (o *StackStatistics) GetStartingStacks() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.StartingStacks
+}
+
+// GetStartingStacksOk returns a tuple with the StartingStacks field value
+// and a boolean to check if the value has been set.
+func (o *StackStatistics) GetStartingStacksOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.StartingStacks, true
+}
+
+// SetStartingStacks sets field value
+func (o *StackStatistics) SetStartingStacks(v int32) {
+	o.StartingStacks = v
 }
 
 // GetTotalStacks returns the TotalStacks field value
@@ -131,6 +157,7 @@ func (o StackStatistics) MarshalJSON() ([]byte, error) {
 func (o StackStatistics) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["healthy_stacks"] = o.HealthyStacks
+	toSerialize["starting_stacks"] = o.StartingStacks
 	toSerialize["total_stacks"] = o.TotalStacks
 	toSerialize["unhealthy_stacks"] = o.UnhealthyStacks
 	return toSerialize, nil
@@ -142,6 +169,7 @@ func (o *StackStatistics) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"healthy_stacks",
+		"starting_stacks",
 		"total_stacks",
 		"unhealthy_stacks",
 	}

@@ -24,7 +24,10 @@ type ComposeService struct {
 	Containers []Container `json:"containers"`
 	Image *string `json:"image,omitempty"`
 	Name string `json:"name"`
+	OneShot bool `json:"one_shot"`
+	Optional bool `json:"optional"`
 	Ports []string `json:"ports,omitempty"`
+	State string `json:"state"`
 }
 
 type _ComposeService ComposeService
@@ -33,10 +36,13 @@ type _ComposeService ComposeService
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewComposeService(containers []Container, name string) *ComposeService {
+func NewComposeService(containers []Container, name string, oneShot bool, optional bool, state string) *ComposeService {
 	this := ComposeService{}
 	this.Containers = containers
 	this.Name = name
+	this.OneShot = oneShot
+	this.Optional = optional
+	this.State = state
 	return &this
 }
 
@@ -128,6 +134,54 @@ func (o *ComposeService) SetName(v string) {
 	o.Name = v
 }
 
+// GetOneShot returns the OneShot field value
+func (o *ComposeService) GetOneShot() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.OneShot
+}
+
+// GetOneShotOk returns a tuple with the OneShot field value
+// and a boolean to check if the value has been set.
+func (o *ComposeService) GetOneShotOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.OneShot, true
+}
+
+// SetOneShot sets field value
+func (o *ComposeService) SetOneShot(v bool) {
+	o.OneShot = v
+}
+
+// GetOptional returns the Optional field value
+func (o *ComposeService) GetOptional() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Optional
+}
+
+// GetOptionalOk returns a tuple with the Optional field value
+// and a boolean to check if the value has been set.
+func (o *ComposeService) GetOptionalOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Optional, true
+}
+
+// SetOptional sets field value
+func (o *ComposeService) SetOptional(v bool) {
+	o.Optional = v
+}
+
 // GetPorts returns the Ports field value if set, zero value otherwise.
 func (o *ComposeService) GetPorts() []string {
 	if o == nil || IsNil(o.Ports) {
@@ -160,6 +214,30 @@ func (o *ComposeService) SetPorts(v []string) {
 	o.Ports = v
 }
 
+// GetState returns the State field value
+func (o *ComposeService) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *ComposeService) GetStateOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *ComposeService) SetState(v string) {
+	o.State = v
+}
+
 func (o ComposeService) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -175,9 +253,12 @@ func (o ComposeService) ToMap() (map[string]interface{}, error) {
 		toSerialize["image"] = o.Image
 	}
 	toSerialize["name"] = o.Name
+	toSerialize["one_shot"] = o.OneShot
+	toSerialize["optional"] = o.Optional
 	if !IsNil(o.Ports) {
 		toSerialize["ports"] = o.Ports
 	}
+	toSerialize["state"] = o.State
 	return toSerialize, nil
 }
 
@@ -188,6 +269,9 @@ func (o *ComposeService) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"containers",
 		"name",
+		"one_shot",
+		"optional",
+		"state",
 	}
 
 	allProperties := make(map[string]interface{})

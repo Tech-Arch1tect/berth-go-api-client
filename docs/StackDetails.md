@@ -10,12 +10,13 @@ Name | Type | Description | Notes
 **ServerId** | **int32** |  | 
 **ServerName** | **string** |  | 
 **Services** | [**[]ComposeService**](ComposeService.md) |  | 
+**Status** | **string** |  | 
 
 ## Methods
 
 ### NewStackDetails
 
-`func NewStackDetails(composeFile string, name string, path string, serverId int32, serverName string, services []ComposeService, ) *StackDetails`
+`func NewStackDetails(composeFile string, name string, path string, serverId int32, serverName string, services []ComposeService, status string, ) *StackDetails`
 
 NewStackDetails instantiates a new StackDetails object
 This constructor will assign default values to properties that have it defined,
@@ -148,6 +149,26 @@ and a boolean to check if the value has been set.
 `func (o *StackDetails) SetServices(v []ComposeService)`
 
 SetServices sets Services field to given value.
+
+
+### GetStatus
+
+`func (o *StackDetails) GetStatus() string`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *StackDetails) GetStatusOk() (*string, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *StackDetails) SetStatus(v string)`
+
+SetStatus sets Status field to given value.
 
 
 

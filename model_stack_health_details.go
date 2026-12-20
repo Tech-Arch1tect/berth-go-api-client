@@ -23,7 +23,9 @@ var _ MappedNullable = &StackHealthDetails{}
 type StackHealthDetails struct {
 	HealthyCount int32 `json:"healthy_count"`
 	Percentage int32 `json:"percentage"`
+	ReadyServices int32 `json:"ready_services"`
 	Reasons []string `json:"reasons"`
+	RequiredServices int32 `json:"required_services"`
 	StoppedCount int32 `json:"stopped_count"`
 	UnhealthyCount int32 `json:"unhealthy_count"`
 }
@@ -34,11 +36,13 @@ type _StackHealthDetails StackHealthDetails
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStackHealthDetails(healthyCount int32, percentage int32, reasons []string, stoppedCount int32, unhealthyCount int32) *StackHealthDetails {
+func NewStackHealthDetails(healthyCount int32, percentage int32, readyServices int32, reasons []string, requiredServices int32, stoppedCount int32, unhealthyCount int32) *StackHealthDetails {
 	this := StackHealthDetails{}
 	this.HealthyCount = healthyCount
 	this.Percentage = percentage
+	this.ReadyServices = readyServices
 	this.Reasons = reasons
+	this.RequiredServices = requiredServices
 	this.StoppedCount = stoppedCount
 	this.UnhealthyCount = unhealthyCount
 	return &this
@@ -100,6 +104,30 @@ func (o *StackHealthDetails) SetPercentage(v int32) {
 	o.Percentage = v
 }
 
+// GetReadyServices returns the ReadyServices field value
+func (o *StackHealthDetails) GetReadyServices() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ReadyServices
+}
+
+// GetReadyServicesOk returns a tuple with the ReadyServices field value
+// and a boolean to check if the value has been set.
+func (o *StackHealthDetails) GetReadyServicesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ReadyServices, true
+}
+
+// SetReadyServices sets field value
+func (o *StackHealthDetails) SetReadyServices(v int32) {
+	o.ReadyServices = v
+}
+
 // GetReasons returns the Reasons field value
 func (o *StackHealthDetails) GetReasons() []string {
 	if o == nil {
@@ -122,6 +150,30 @@ func (o *StackHealthDetails) GetReasonsOk() ([]string, bool) {
 // SetReasons sets field value
 func (o *StackHealthDetails) SetReasons(v []string) {
 	o.Reasons = v
+}
+
+// GetRequiredServices returns the RequiredServices field value
+func (o *StackHealthDetails) GetRequiredServices() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.RequiredServices
+}
+
+// GetRequiredServicesOk returns a tuple with the RequiredServices field value
+// and a boolean to check if the value has been set.
+func (o *StackHealthDetails) GetRequiredServicesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.RequiredServices, true
+}
+
+// SetRequiredServices sets field value
+func (o *StackHealthDetails) SetRequiredServices(v int32) {
+	o.RequiredServices = v
 }
 
 // GetStoppedCount returns the StoppedCount field value
@@ -184,7 +236,9 @@ func (o StackHealthDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["healthy_count"] = o.HealthyCount
 	toSerialize["percentage"] = o.Percentage
+	toSerialize["ready_services"] = o.ReadyServices
 	toSerialize["reasons"] = o.Reasons
+	toSerialize["required_services"] = o.RequiredServices
 	toSerialize["stopped_count"] = o.StoppedCount
 	toSerialize["unhealthy_count"] = o.UnhealthyCount
 	return toSerialize, nil
@@ -197,7 +251,9 @@ func (o *StackHealthDetails) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"healthy_count",
 		"percentage",
+		"ready_services",
 		"reasons",
+		"required_services",
 		"stopped_count",
 		"unhealthy_count",
 	}

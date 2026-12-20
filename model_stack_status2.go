@@ -23,6 +23,7 @@ var _ MappedNullable = &StackStatus2{}
 type StackStatus2 struct {
 	Healthy bool `json:"healthy"`
 	Name string `json:"name"`
+	Status string `json:"status"`
 }
 
 type _StackStatus2 StackStatus2
@@ -31,10 +32,11 @@ type _StackStatus2 StackStatus2
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStackStatus2(healthy bool, name string) *StackStatus2 {
+func NewStackStatus2(healthy bool, name string, status string) *StackStatus2 {
 	this := StackStatus2{}
 	this.Healthy = healthy
 	this.Name = name
+	this.Status = status
 	return &this
 }
 
@@ -94,6 +96,30 @@ func (o *StackStatus2) SetName(v string) {
 	o.Name = v
 }
 
+// GetStatus returns the Status field value
+func (o *StackStatus2) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *StackStatus2) GetStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *StackStatus2) SetStatus(v string) {
+	o.Status = v
+}
+
 func (o StackStatus2) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -106,6 +132,7 @@ func (o StackStatus2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["healthy"] = o.Healthy
 	toSerialize["name"] = o.Name
+	toSerialize["status"] = o.Status
 	return toSerialize, nil
 }
 
@@ -116,6 +143,7 @@ func (o *StackStatus2) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"healthy",
 		"name",
+		"status",
 	}
 
 	allProperties := make(map[string]interface{})

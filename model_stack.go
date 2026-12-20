@@ -29,6 +29,7 @@ type Stack struct {
 	RunningContainers int32 `json:"running_containers"`
 	ServerId int32 `json:"server_id"`
 	ServerName string `json:"server_name"`
+	Status string `json:"status"`
 	TotalContainers int32 `json:"total_containers"`
 }
 
@@ -38,7 +39,7 @@ type _Stack Stack
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStack(composeFile string, isHealthy bool, name string, path string, runningContainers int32, serverId int32, serverName string, totalContainers int32) *Stack {
+func NewStack(composeFile string, isHealthy bool, name string, path string, runningContainers int32, serverId int32, serverName string, status string, totalContainers int32) *Stack {
 	this := Stack{}
 	this.ComposeFile = composeFile
 	this.IsHealthy = isHealthy
@@ -47,6 +48,7 @@ func NewStack(composeFile string, isHealthy bool, name string, path string, runn
 	this.RunningContainers = runningContainers
 	this.ServerId = serverId
 	this.ServerName = serverName
+	this.Status = status
 	this.TotalContainers = totalContainers
 	return &this
 }
@@ -269,6 +271,30 @@ func (o *Stack) SetServerName(v string) {
 	o.ServerName = v
 }
 
+// GetStatus returns the Status field value
+func (o *Stack) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *Stack) GetStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *Stack) SetStatus(v string) {
+	o.Status = v
+}
+
 // GetTotalContainers returns the TotalContainers field value
 func (o *Stack) GetTotalContainers() int32 {
 	if o == nil {
@@ -313,6 +339,7 @@ func (o Stack) ToMap() (map[string]interface{}, error) {
 	toSerialize["running_containers"] = o.RunningContainers
 	toSerialize["server_id"] = o.ServerId
 	toSerialize["server_name"] = o.ServerName
+	toSerialize["status"] = o.Status
 	toSerialize["total_containers"] = o.TotalContainers
 	return toSerialize, nil
 }
@@ -329,6 +356,7 @@ func (o *Stack) UnmarshalJSON(data []byte) (err error) {
 		"running_containers",
 		"server_id",
 		"server_name",
+		"status",
 		"total_containers",
 	}
 
